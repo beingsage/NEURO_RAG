@@ -1,0 +1,124 @@
+{
+  "evidence_status": {
+    "full_split_required": true,
+    "minimum_candidate_count": 0,
+    "minimum_independent_cluster_count": 10,
+    "minimum_query_count": 100,
+    "minimum_seed_count": 3,
+    "requires_public_dataset": true,
+    "status": "insufficient_for_strong_claims",
+    "task": "LoCoMo-10",
+    "warnings": [
+      "Evaluated query count below review threshold: 25 < 100.",
+      "The full official evaluation split was not confirmed for this run.",
+      "Method reproductions are still weak or approximate controls: dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval."
+    ],
+    "weak_method_names": [
+      "dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval"
+    ]
+  },
+  "files": [
+    "summary.json",
+    "summary.md",
+    "episodes.jsonl",
+    "queries.jsonl"
+  ],
+  "metadata": {
+    "answerable_query_count": 25,
+    "candidate_count_per_conversation": {
+      "conv-26": 19,
+      "conv-30": 19,
+      "conv-41": 32,
+      "conv-42": 29,
+      "conv-43": 29,
+      "conv-44": 28,
+      "conv-47": 31,
+      "conv-48": 30,
+      "conv-49": 25,
+      "conv-50": 30
+    },
+    "candidate_unit": "conversation session, relevant when it contains an annotated evidence dia_id",
+    "code_revision": "10c03ed",
+    "conversation_count": 10,
+    "dataset": "LoCoMo-10",
+    "dataset_repository": "https://github.com/snap-research/locomo",
+    "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "dataset_source": "https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json",
+    "dataset_version": "official locomo10.json artifact; checksum recorded per run",
+    "evaluation_source_sha256": "b3621a8dab57693c1ab2598da8d0b1d57c41fdea5e4aa3ba1703d381b5727cb8",
+    "evidence_status": {
+      "full_split_required": true,
+      "minimum_candidate_count": 0,
+      "minimum_independent_cluster_count": 10,
+      "minimum_query_count": 100,
+      "minimum_seed_count": 3,
+      "requires_public_dataset": true,
+      "status": "insufficient_for_strong_claims",
+      "task": "LoCoMo-10",
+      "warnings": [
+        "Evaluated query count below review threshold: 25 < 100.",
+        "The full official evaluation split was not confirmed for this run.",
+        "Method reproductions are still weak or approximate controls: dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval."
+      ],
+      "weak_method_names": [
+        "dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval"
+      ]
+    },
+    "granularity": "session",
+    "method_representations": {
+      "bm25": "BM25 over the same candidate text at the selected granularity",
+      "dense_vector_rag": "exact cosine ranking over the same unigram-count candidate vectors",
+      "semantic_vector_rag": "exact cosine ranking over frozen sentence-transformers/all-MiniLM-L6-v2 embeddings at revision c21050a7ef692090620a6d037dd736908f9c7cf6",
+      "spiking_multimodal_memory": "full CA3 retrieval; text encoder uses deterministic character n-gram fallback"
+    },
+    "method_reproductions": {
+      "bm25": {
+        "approximation_status": "paper_standard",
+        "evidence_grade": "strong_standard_baseline",
+        "protocol": "BM25 over the same candidate text representation and query tokenization",
+        "reference": "https://en.wikipedia.org/wiki/Okapi_BM25",
+        "reproduction_status": "standard_baseline"
+      },
+      "dense_vector_rag": {
+        "approximation_status": "paper_standard",
+        "evidence_grade": "strong_standard_baseline",
+        "protocol": "exact cosine retrieval over tf-idf or unigram-count vectors with no learned encoder",
+        "reference": "https://arxiv.org/abs/2004.04265",
+        "reproduction_status": "standard_baseline"
+      },
+      "semantic_vector_rag": {
+        "approximation_status": "backbone_match",
+        "evidence_grade": "review_usable_public_backbone",
+        "protocol": "exact cosine retrieval over frozen MiniLM sentence embeddings with pinned revision",
+        "reference": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+        "reproduction_status": "public_backbone_retrieval"
+      },
+      "spiking_multimodal_memory": {
+        "approximation_status": "paper_implementation",
+        "evidence_grade": "primary_method",
+        "protocol": "full retriever implementation with CA3/DG/CA1 memory stack and deterministic evidence scoring",
+        "reference": null,
+        "reproduction_status": "core_method_implementation"
+      }
+    },
+    "methods": [
+      "spiking_multimodal_memory",
+      "bm25",
+      "dense_vector_rag",
+      "semantic_vector_rag"
+    ],
+    "modality_track": "dialogue text plus released BLIP image captions",
+    "paper": "Maharana et al., ACL 2024, Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "query_count": 25,
+    "query_limit": 25,
+    "raw_images_used": false,
+    "relevance_protocol": "LoCoMo QA evidence dialog IDs map to relevant stored session candidates; no answer text is given to retrievers",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "unanswerable_query_count": 0
+  },
+  "run_dir": "/media/sagesujal/DEV1/bytes/research/outputs/public_benchmarks/locomo/20261002T182531_685590Z"
+}

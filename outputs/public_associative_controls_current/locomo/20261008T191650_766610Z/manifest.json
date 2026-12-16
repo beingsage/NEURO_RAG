@@ -1,0 +1,141 @@
+{
+  "files": [
+    "summary.json",
+    "summary.md",
+    "episodes.jsonl",
+    "queries.jsonl"
+  ],
+  "metadata": {
+    "answerable_query_count": 11,
+    "available_query_count": 1986,
+    "ca3_neuron_backend": "python",
+    "candidate_count_per_conversation": {
+      "conv-26": 19,
+      "conv-41": 32,
+      "conv-42": 29,
+      "conv-43": 29,
+      "conv-44": 28,
+      "conv-47": 31,
+      "conv-48": 30,
+      "conv-49": 25,
+      "conv-50": 30
+    },
+    "candidate_unit": "conversation session, relevant when it contains an annotated evidence dia_id",
+    "code_revision": "10c03ed",
+    "conversation_count": 9,
+    "corruption_scope": "spiking and spiking-hybrid adapters only; lexical controls receive unchanged cues",
+    "dataset": "LoCoMo-10",
+    "dataset_repository": "https://github.com/snap-research/locomo",
+    "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "dataset_source": "https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json",
+    "dataset_version": "official locomo10.json artifact; checksum recorded per run",
+    "evaluated_fraction": 0.006042296072507553,
+    "evaluation_source_sha256": "55af752315501d376ea18596d9fbdc238f4423785425c6f85fee695b7d1c7252",
+    "evidence_status": {
+      "full_split_required": true,
+      "minimum_candidate_count": 0,
+      "minimum_independent_cluster_count": 10,
+      "minimum_query_count": 100,
+      "minimum_seed_count": 3,
+      "requires_public_dataset": true,
+      "status": "insufficient_for_strong_claims",
+      "task": "LoCoMo-10",
+      "warnings": [
+        "Evaluated query count below review threshold: 12 < 100.",
+        "Independent evaluation clusters below review threshold: 9 < 10.",
+        "The full official evaluation split was not confirmed for this run.",
+        "Method reproductions are still weak or approximate controls: willshaw_associative:algorithmic_adaptation_fixed_representation|partial_reproduction, storkey_hopfield:algorithmic_adaptation_fixed_representation|partial_reproduction, sparse_distributed_memory:algorithmic_adaptation_fixed_representation|partial_reproduction, kanerva_machine_fixed_feature:algorithmic_adaptation_fixed_representation|partial_reproduction, flyhash_associative:algorithmic_adaptation_fixed_representation|partial_reproduction."
+      ],
+      "weak_method_names": [
+        "willshaw_associative:algorithmic_adaptation_fixed_representation|partial_reproduction",
+        "storkey_hopfield:algorithmic_adaptation_fixed_representation|partial_reproduction",
+        "sparse_distributed_memory:algorithmic_adaptation_fixed_representation|partial_reproduction",
+        "kanerva_machine_fixed_feature:algorithmic_adaptation_fixed_representation|partial_reproduction",
+        "flyhash_associative:algorithmic_adaptation_fixed_representation|partial_reproduction"
+      ]
+    },
+    "full_split_evaluated": false,
+    "granularity": "session",
+    "independent_cluster_count": 9,
+    "method_representations": {
+      "bm25": "BM25 over the same candidate text at the selected granularity",
+      "dense_vector_rag": "exact cosine ranking over the same unigram-count candidate vectors",
+      "semantic_vector_rag": "exact cosine ranking over frozen sentence-transformers/all-MiniLM-L6-v2 embeddings at revision c21050a7ef692090620a6d037dd736908f9c7cf6",
+      "spiking_multimodal_memory": "full CA3 retrieval; text encoder uses deterministic character n-gram fallback"
+    },
+    "method_reproductions": {
+      "bm25": {
+        "approximation_status": "paper_standard",
+        "evidence_grade": "strong_standard_baseline",
+        "protocol": "Okapi BM25 over the shared candidate text; k1=1.5, b=0.75, Robertson-Sparck Jones IDF",
+        "reference": "https://doi.org/10.1561/1500000019",
+        "reproduction_status": "standard_baseline"
+      },
+      "flyhash_associative": {
+        "approximation_status": "partial_reproduction",
+        "evidence_grade": "partial_algorithmic_control",
+        "protocol": "seeded sparse random projection followed by fixed winner-take-all hashing; candidate codes ranked by binary overlap",
+        "reference": "https://arxiv.org/abs/2001.04907",
+        "reproduction_status": "algorithmic_adaptation_fixed_representation"
+      },
+      "kanerva_machine_fixed_feature": {
+        "approximation_status": "partial_reproduction",
+        "evidence_grade": "partial_algorithmic_control",
+        "protocol": "seeded binary hard locations with distributed address writes and distance-weighted episode votes; fixed hashed features, not a learned Kanerva Machine encoder",
+        "reference": "https://arxiv.org/abs/1804.01756",
+        "reproduction_status": "algorithmic_adaptation_fixed_representation"
+      },
+      "sparse_distributed_memory": {
+        "approximation_status": "partial_reproduction",
+        "evidence_grade": "partial_algorithmic_control",
+        "protocol": "seeded random binary hard locations; nearest-address writes and weighted neighborhood reads into episode votes",
+        "reference": "https://ntrs.nasa.gov/citations/19890017031",
+        "reproduction_status": "algorithmic_adaptation_fixed_representation"
+      },
+      "storkey_hopfield": {
+        "approximation_status": "partial_reproduction",
+        "evidence_grade": "partial_algorithmic_control",
+        "protocol": "bipolar hashed candidate patterns; symmetric Storkey local-field updates; three synchronous retrieval steps; no learned encoder",
+        "reference": "https://doi.org/10.1049/el:19971233",
+        "reproduction_status": "algorithmic_adaptation_fixed_representation"
+      },
+      "willshaw_associative": {
+        "approximation_status": "partial_reproduction",
+        "evidence_grade": "partial_algorithmic_control",
+        "protocol": "binary feature-hashed Willshaw matrix; feature bits address one-hot episode outputs; threshold-free vote ranking",
+        "reference": "https://doi.org/10.1038/222960a0",
+        "reproduction_status": "algorithmic_adaptation_fixed_representation"
+      }
+    },
+    "methods": [
+      "bm25",
+      "willshaw_associative",
+      "storkey_hopfield",
+      "sparse_distributed_memory",
+      "kanerva_machine_fixed_feature",
+      "flyhash_associative"
+    ],
+    "modality_track": "dialogue text plus released BLIP image captions",
+    "neural_retrieval_corruption": {
+      "input_spike_dropout": 0.0,
+      "input_spike_jitter_ms": 0.0,
+      "input_value_noise_std": 0.0,
+      "noise_seed": 0
+    },
+    "paper": "Maharana et al., ACL 2024, Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "query_count": 12,
+    "query_limit": 12,
+    "raw_images_used": false,
+    "reader_context_seed_policy": null,
+    "reader_context_top_k": 0,
+    "reader_contexts_exported": false,
+    "relevance_protocol": "LoCoMo QA evidence dialog IDs map to relevant stored session candidates; no answer text is given to retrievers",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "unanswerable_query_count": 1
+  },
+  "run_dir": "/media/sagesujal/DEV1/bytes/research/outputs/public_associative_controls_current/locomo/20261008T191650_766610Z"
+}

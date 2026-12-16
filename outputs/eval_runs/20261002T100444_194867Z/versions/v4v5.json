@@ -1,0 +1,66 @@
+{
+  "episodes": [
+    {
+      "episode_id": 0,
+      "predecessor_episode_id": null,
+      "successor_episode_id": 1,
+      "text": "Alice joins Google"
+    },
+    {
+      "episode_id": 1,
+      "predecessor_episode_id": 0,
+      "successor_episode_id": 2,
+      "text": "Alice becomes manager"
+    },
+    {
+      "episode_id": 2,
+      "predecessor_episode_id": 1,
+      "successor_episode_id": 3,
+      "text": "Alice moves to Microsoft"
+    },
+    {
+      "episode_id": 3,
+      "predecessor_episode_id": 2,
+      "successor_episode_id": null,
+      "text": "Alice becomes CTO"
+    }
+  ],
+  "metrics": {
+    "completion_curve": {
+      "curve": {
+        "0.2": 0.55,
+        "0.4": 0.8875,
+        "0.6": 0.7375,
+        "0.8": 0.7250000000000001
+      },
+      "mean_completion": 0.725
+    },
+    "continuity": {
+      "adjacent_overlap_mean": 0.9166666666666666,
+      "continuity_margin_mean": 0.08333333333333326,
+      "link_consistency": 0.75,
+      "non_adjacent_overlap_mean": 0.8333333333333334
+    },
+    "interference": {
+      "mean_retention": 0.775,
+      "newest_retention": 1.0,
+      "oldest_retention": 0.6,
+      "retention": [
+        0.6,
+        0.75,
+        0.75,
+        1.0
+      ]
+    },
+    "separation": {
+      "best_impostor_overlap_mean": 0.8875,
+      "false_retrieval_rate": 0.75,
+      "max_pairwise_assembly_overlap": 1.0,
+      "mean_pairwise_assembly_overlap": 0.875,
+      "num_records": 4,
+      "separation_margin_mean": -0.11250000000000002,
+      "separation_top1_accuracy": 0.25,
+      "target_overlap_mean": 0.775
+    }
+  }
+}

@@ -95,6 +95,13 @@ PRESETS: Dict[str, Dict[str, Any]] = {
     },
 }
 
+ABLATION_CONDITIONS = (
+    "full_model", "no_delay", "random_delay", "no_stdp",
+    "no_assembly_reinforcement", "no_dg_bridge_learning", "no_dg",
+    "no_ca3_recurrence", "no_replay", "record_replay", "spontaneous_replay",
+)
+DEFAULT_ABLATION_CONDITIONS = ABLATION_CONDITIONS[:8]
+
 
 @dataclass(frozen=True)
 class EpisodeSpec:
@@ -215,6 +222,41 @@ def _iter_corpus(size: int, seed: int = 42, use_text: bool = True) -> Iterable[E
         yield _make_episode(index, rng, use_text=use_text)
 
 
+def _iter_capacity_corpus(size: int, seed: int = 42, use_text: bool = True) -> Iterable[EpisodeSpec]:
+    """Generate a higher-diversity synthetic corpus for exact capacity runs.
+
+    This intentionally keeps the same modalities and SQL schema as the compact
+    generator while expanding the entity, relation, categorical-value, and
+    text-token vocabularies. It remains synthetic evidence and must not be
+    presented as a public benchmark.
+    """
+    rng = np.random.RandomState(seed)
+    relation_count = 16
+    entity_count = 4096
+    for index in range(size):
+        src = index % entity_count
+        offset = int(rng.randint(1, entity_count))
+        tgt = (src + offset) % entity_count
+        relation = f"REL_{index % relation_count:02d}"
+        org_id = int(rng.randint(0, 8192))
+        city_id = int(rng.randint(0, 96))
+        sql_row = {
+            "age": int(rng.randint(18, 91)),
+            "salary": int(rng.randint(30_000, 350_001)),
+            "city": f"city_{city_id:03d}",
+            "role": f"role_{index % 16:02d}",
+            "dept": f"dept_{(index * 7) % 12:02d}",
+        }
+        text = (
+            f"entity_{src:04d} has {relation.lower()} with entity_{tgt:04d} "
+            f"at organization_{org_id:04d}"
+            if use_text else None
+        )
+        # Relations have deterministic graph codes; schema categories keep the
+        # SQL feature space comparable to the compact generator.
+        yield EpisodeSpec(sql_row=sql_row, graph_edge=(src, relation, tgt), text=text)
+
+
 def _memory_kwargs(preset: str = "baseline") -> Dict[str, Any]:
     if preset not in PRESETS:
         raise ValueError(f"Unknown preset: {preset}")
@@ -269,7 +311,12 @@ def build_memory(seed: int = 42, use_text: bool = True, preset: str = "baseline"
 
 
 def _bridge_synapses(memory: MultiModalMemory):
-    return [syn for pre_id, group in memory.ca3.input_synapses.items() if str(pre_id).startswith("dg:") for syn in group]
+    return [
+        syn
+        for pre_id, group in memory.ca3.input_synapses.items()
+        if str(pre_id).startswith(("dg:", "ec_sql:", "ec_graph:", "ec_text:"))
+        for syn in group
+    ]
 
 
 def _apply_bridge_delay_mode(memory: MultiModalMemory, mode: str, seed: int = 0) -> None:
@@ -515,8 +562,13 @@ def _condition_config(name: str) -> Dict[str, Any]:
         "no_delay": {"enable_stdp": True, "use_dg_bridge": True, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "zero"},
         "random_delay": {"enable_stdp": True, "use_dg_bridge": True, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "random"},
         "no_stdp": {"enable_stdp": False, "use_dg_bridge": True, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "structured"},
+        "no_assembly_reinforcement": {"enable_stdp": True, "use_dg_bridge": True, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "structured", "enable_assembly_reinforcement": False},
+        "no_dg_bridge_learning": {"enable_stdp": True, "use_dg_bridge": True, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "structured", "enable_dg_bridge_learning": False},
         "no_dg": {"enable_stdp": True, "use_dg_bridge": False, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "structured"},
         "no_ca3_recurrence": {"enable_stdp": True, "use_dg_bridge": True, "ca3_recurrent_scale": 0.0, "bridge_delay_mode": "structured"},
+        "no_replay": {"enable_stdp": True, "use_dg_bridge": True, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "structured", "replay_mode": "none"},
+        "record_replay": {"enable_stdp": True, "use_dg_bridge": True, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "structured", "replay_mode": "record"},
+        "spontaneous_replay": {"enable_stdp": True, "use_dg_bridge": True, "ca3_recurrent_scale": 1.0, "bridge_delay_mode": "structured", "replay_mode": "spontaneous"},
     }
     if name not in conditions:
         raise ValueError(f"Unknown ablation condition: {name}")
@@ -526,7 +578,7 @@ def _condition_config(name: str) -> Dict[str, Any]:
 def run_ablation_suite(seeds: Sequence[int], corpus_size: int = 64, preset: str = "tuned",
                        use_text: bool = True, text_use_pretrained: bool = False,
                        consolidate: bool = True, cue_fraction: float = 0.4,
-                       conditions: Sequence[str] = ("full_model", "no_delay", "random_delay", "no_stdp", "no_dg", "no_ca3_recurrence"),
+                       conditions: Sequence[str] = DEFAULT_ABLATION_CONDITIONS,
                        memory_overrides: Optional[Dict[str, Any]] = None,
                        output_dir: Optional[Path] = None) -> Dict[str, Any]:
     seeds = [int(s) for s in seeds]
@@ -546,10 +598,14 @@ def run_ablation_suite(seeds: Sequence[int], corpus_size: int = 64, preset: str 
                 "enable_stdp": config.pop("enable_stdp"),
                 "use_dg_bridge": config.pop("use_dg_bridge"),
                 "ca3_recurrent_scale": config.pop("ca3_recurrent_scale"),
+                "enable_assembly_reinforcement": config.pop("enable_assembly_reinforcement", True),
+                "enable_dg_bridge_learning": config.pop("enable_dg_bridge_learning", True),
             }
             memory_config.update(memory_overrides or {})
             memory = build_memory(**memory_config)
             delay_mode = config.pop("bridge_delay_mode", "structured")
+            replay_mode = config.pop("replay_mode", "none")
+            matched_replay_condition = condition in {"no_replay", "record_replay", "spontaneous_replay"}
             if delay_mode != "structured":
                 _apply_bridge_delay_mode(memory, delay_mode, seed=seed + 101)
 
@@ -559,12 +615,27 @@ def run_ablation_suite(seeds: Sequence[int], corpus_size: int = 64, preset: str 
                     episode.graph_edge,
                     text=episode.text,
                     episode_time=float(episode_index),
-                    consolidate=consolidate,
+                    consolidate=(consolidate and not matched_replay_condition),
+                )
+
+            replay_report = None
+            if replay_mode != "none":
+                replay_passes = len(memory.episode_records)
+                replay_report = memory.consolidate(
+                    replay_passes=replay_passes,
+                    replay_duration=5.0,
+                    replay_mode=replay_mode,
                 )
 
             eval_records = list(memory.episode_records)
             metrics = _evaluate_record_set(memory, eval_records, cue_fraction=cue_fraction)
             metrics["seed"] = seed
+            metrics["explicit_replay"] = replay_report or {
+                "mode": "none",
+                "replayed": 0,
+                "episode_record_cues_used": False,
+            }
+            metrics["online_consolidation_enabled"] = bool(consolidate and not matched_replay_condition)
             per_condition[condition].append(metrics)
 
     summary: Dict[str, Any] = {
@@ -577,14 +648,34 @@ def run_ablation_suite(seeds: Sequence[int], corpus_size: int = 64, preset: str 
             "consolidate": consolidate,
             "cue_fraction": cue_fraction,
             "conditions": list(conditions),
+            "condition_definitions": {
+                name: {
+                    **_condition_config(name),
+                    "online_consolidation_enabled": bool(
+                        consolidate and name not in {"no_replay", "record_replay", "spontaneous_replay"}
+                    ),
+                }
+                for name in conditions
+            },
+            "explicit_replay_scope": "matched replay arms encode the same corpus without per-episode consolidation; record and spontaneous activity each use one pass per stored episode, but spontaneous activity is not validated biological SWR",
+            "matched_replay_conditions": {
+                "conditions": [name for name in conditions if name in {"no_replay", "record_replay", "spontaneous_replay"}],
+                "online_consolidation": False,
+                "record_replay_passes": "one replay per stored episode",
+                "spontaneous_replay_passes": "same pass count as record replay",
+            },
         },
         "conditions": {},
         "paired_tests": {},
     }
 
-    baseline = per_condition.get("full_model", [])
+    baseline_name = "full_model" if per_condition.get("full_model") else (
+        "no_replay" if per_condition.get("no_replay") else None
+    )
+    baseline = per_condition.get(baseline_name, []) if baseline_name else []
     baseline_relation = [float(item["relation_accuracy"]) for item in baseline]
     baseline_cera = [float(item["cera_mean"]) for item in baseline]
+    summary["metadata"]["paired_test_reference_condition"] = baseline_name
 
     for condition, runs in per_condition.items():
         relation = [float(item["relation_accuracy"]) for item in runs]
@@ -600,11 +691,25 @@ def run_ablation_suite(seeds: Sequence[int], corpus_size: int = 64, preset: str 
             "separation_margin_mean": _summarise_distribution(separation, seed=53),
             "mean_retention": _summarise_distribution(retention, seed=67),
         }
-        if condition != "full_model":
-            summary["paired_tests"][condition] = {
-                "relation_vs_full": _paired_t_test(relation, baseline_relation),
-                "cera_vs_full": _paired_t_test(cera, baseline_cera),
+        reference_name = (
+            "no_replay"
+            if condition in {"record_replay", "spontaneous_replay"}
+            and per_condition.get("no_replay")
+            else baseline_name
+        )
+        if reference_name and condition != reference_name:
+            reference_runs = per_condition[reference_name]
+            reference_relation = [float(item["relation_accuracy"]) for item in reference_runs]
+            reference_cera = [float(item["cera_mean"]) for item in reference_runs]
+            tests = {
+                "reference_condition": reference_name,
+                "relation_vs_reference": _paired_t_test(relation, reference_relation),
+                "cera_vs_reference": _paired_t_test(cera, reference_cera),
             }
+            if reference_name == "full_model":
+                tests["relation_vs_full"] = tests["relation_vs_reference"]
+                tests["cera_vs_full"] = tests["cera_vs_reference"]
+            summary["paired_tests"][condition] = tests
 
     if output_dir is not None:
         _write_json(output_dir / "ablation.json", summary)
@@ -647,6 +752,35 @@ def _run_writeup(capacity: Dict[str, Any], ablation: Dict[str, Any], output_dir:
     lines.append("")
     conditions = ablation.get("conditions", {})
     if conditions:
+        definitions = ablation.get("metadata", {}).get("condition_definitions", {})
+        if definitions:
+            lines.append("### Condition definitions")
+            lines.append("")
+            lines.append("| Condition | Changes from full model |")
+            lines.append("| --- | --- |")
+            for condition, definition in definitions.items():
+                changes = []
+                if definition.get("bridge_delay_mode", "structured") != "structured":
+                    changes.append(f"graph delay = {definition['bridge_delay_mode']}")
+                if definition.get("enable_stdp", True) is False:
+                    changes.append("STDP and iSTDP disabled")
+                if definition.get("enable_assembly_reinforcement", True) is False:
+                    changes.append("assembly reinforcement disabled")
+                if definition.get("enable_dg_bridge_learning", True) is False:
+                    changes.append("DG-bridge learning disabled")
+                if definition.get("use_dg_bridge", True) is False:
+                    changes.append("DG bridge disabled")
+                if definition.get("ca3_recurrent_scale", 1.0) == 0.0:
+                    changes.append("CA3 recurrence disabled")
+                if definition.get("online_consolidation_enabled") is False:
+                    changes.append("per-episode consolidation disabled")
+                replay_mode = definition.get("replay_mode", "none")
+                if replay_mode != "none":
+                    changes.append(f"post-storage {replay_mode} replay")
+                lines.append(
+                    f"| `{condition}` | {', '.join(changes) if changes else 'none'} |"
+                )
+            lines.append("")
         lines.append("| Condition | Relation acc. | CERA | False retrieval | Separation margin |")
         lines.append("| --- | --- | --- | --- | --- |")
         for condition, payload in conditions.items():
@@ -661,10 +795,11 @@ def _run_writeup(capacity: Dict[str, Any], ablation: Dict[str, Any], output_dir:
         lines.append("## Significance")
         lines.append("")
         for condition, payload in ablation.get("paired_tests", {}).items():
-            rel = payload["relation_vs_full"]
-            cera = payload["cera_vs_full"]
+            rel = payload.get("relation_vs_reference", payload.get("relation_vs_full", {}))
+            cera = payload.get("cera_vs_reference", payload.get("cera_vs_full", {}))
+            reference_condition = payload.get("reference_condition", "full_model")
             lines.append(
-                f"- `{condition}` vs `full_model`: relation diff {rel['mean_diff']:.3f}, t={rel['t_stat']:.3f}, p={rel['p_value']:.4g}; CERA diff {cera['mean_diff']:.3f}, t={cera['t_stat']:.3f}, p={cera['p_value']:.4g}."
+                f"- `{condition}` vs `{reference_condition}`: relation diff {rel.get('mean_diff', 'n/a')}, t={rel.get('t_stat', 'n/a')}, p={rel.get('p_value', 'n/a')}; CERA diff {cera.get('mean_diff', 'n/a')}, t={cera.get('t_stat', 'n/a')}, p={cera.get('p_value', 'n/a')}."
             )
         lines.append("")
     else:
@@ -782,9 +917,32 @@ def main() -> None:
     p_ablation.add_argument("--text-pretrained", action="store_true", help="Enable pretrained text encoder if available.")
     p_ablation.add_argument("--consolidate", action="store_true", default=True)
     p_ablation.add_argument("--no-consolidate", action="store_true", help="Disable replay consolidation.")
+    p_ablation.add_argument("--conditions", nargs="+", choices=ABLATION_CONDITIONS,
+                            help="Ablations to run; replay conditions are opt-in because they add CA3 simulations.")
     p_ablation.add_argument("--override", action="append", default=[], metavar="KEY=VALUE",
                             help="Override a memory config field, e.g. dg_bridge_lr=0.01 or dg_target_sparsity=0.01.")
     p_ablation.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
+
+    p_baselines = subparsers.add_parser("baseline-comparison", help="Compare the core method against standard retrieval baselines on the same episodes and queries.")
+    p_baselines.add_argument("--corpus-size", type=int, default=64)
+    p_baselines.add_argument("--seeds", nargs="+", type=int, default=[0])
+    p_baselines.add_argument("--cue-fraction", type=float, default=0.4)
+    p_baselines.add_argument("--use-text", action="store_true", default=True)
+    p_baselines.add_argument("--no-text", action="store_true", help="Disable text modality in synthetic episode generation.")
+    p_baselines.add_argument("--semantic-baseline", action="store_true", help="Include pinned MiniLM retrieval and the MiniLM→CA1 hybrid (downloads model weights on first use).")
+    p_baselines.add_argument("--hybrid-candidate-top-k", type=int, default=100,
+                             help="Number of BM25/MiniLM candidates whose CA1 readouts are decoded by the hybrid reranker.")
+    p_baselines.add_argument("--neural-spike-dropout", type=float, default=0.0,
+                             help="Seeded spike deletion applied only to the spiking retriever input.")
+    p_baselines.add_argument("--neural-timing-jitter-ms", type=float, default=0.0,
+                             help="Seeded timing jitter in milliseconds applied only to spiking retriever input.")
+    p_baselines.add_argument("--neural-value-noise-std", type=float, default=0.0,
+                             help="Relative numeric cue noise applied only to the spiking retriever input.")
+    p_baselines.add_argument("--neural-noise-seed", type=int, default=0,
+                             help="Base seed for deterministic neural input corruption.")
+    p_baselines.add_argument("--ca3-neuron-backend", choices=("python", "numpy"), default="python",
+                             help="LIF membrane backend for spiking and hybrid retrieval adapters.")
+    p_baselines.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
 
     p_report = subparsers.add_parser("report", help="Generate a markdown report from prior experiment JSON outputs.")
     p_report.add_argument("--input-root", type=Path, required=True, help="Directory containing capacity.json and ablation.json.")
@@ -801,6 +959,8 @@ def main() -> None:
     p_all.add_argument("--ablation-preset", type=str, default="tuned", choices=sorted(PRESETS.keys()))
     p_all.add_argument("--ablation-consolidate", action="store_true", default=True)
     p_all.add_argument("--ablation-no-consolidate", action="store_true")
+    p_all.add_argument("--ablation-conditions", nargs="+", choices=ABLATION_CONDITIONS,
+                       help="Ablations to run; replay conditions are opt-in because they add CA3 simulations.")
     p_all.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
     p_all.add_argument("--use-text", action="store_true", default=True)
     p_all.add_argument("--no-text", action="store_true")
@@ -809,6 +969,19 @@ def main() -> None:
                        help="Override a memory config field for both capacity and ablation runs.")
 
     args = parser.parse_args()
+
+    if args.mode == "baseline-comparison" and args.hybrid_candidate_top_k <= 0:
+        parser.error("--hybrid-candidate-top-k must be positive")
+    if (args.mode == "baseline-comparison"
+            and (not math.isfinite(args.neural_spike_dropout)
+                 or not 0.0 <= args.neural_spike_dropout <= 1.0)):
+        parser.error("--neural-spike-dropout must be in [0, 1]")
+    if (args.mode == "baseline-comparison"
+            and (not math.isfinite(args.neural_timing_jitter_ms)
+                 or not math.isfinite(args.neural_value_noise_std)
+                 or args.neural_timing_jitter_ms < 0.0
+                 or args.neural_value_noise_std < 0.0)):
+        parser.error("neural timing jitter and value noise must be nonnegative")
 
     output_root = Path(args.output_root)
     output_root.mkdir(parents=True, exist_ok=True)
@@ -855,6 +1028,7 @@ def main() -> None:
             text_use_pretrained=bool(args.text_pretrained),
             consolidate=consolidate,
             cue_fraction=args.sample_cue_fraction,
+            conditions=tuple(args.conditions) if args.conditions else DEFAULT_ABLATION_CONDITIONS,
             memory_overrides=memory_overrides,
             output_dir=run_dir,
         )
@@ -863,6 +1037,29 @@ def main() -> None:
         _write_json(run_dir / "manifest.json", manifest)
         _write_text(run_dir / "summary.md", report_path.read_text(encoding="utf-8"))
         print(json.dumps({"run_dir": str(run_dir), "ablation_conditions": list(ablation["conditions"].keys())}, indent=2))
+        return
+
+    if args.mode == "baseline-comparison":
+        from benchmark import run_baseline_comparison
+        use_text = bool(args.use_text) and not bool(args.no_text)
+        baseline_summary = run_baseline_comparison(
+            corpus_size=args.corpus_size,
+            seeds=tuple(args.seeds),
+            cue_fraction=args.cue_fraction,
+            use_text=use_text,
+            output_root=run_dir,
+            include_semantic=bool(args.semantic_baseline),
+            hybrid_candidate_top_k=int(args.hybrid_candidate_top_k),
+            neural_ca3_neuron_backend=str(args.ca3_neuron_backend),
+            neural_retrieval_noise={
+                "input_spike_dropout": float(args.neural_spike_dropout),
+                "input_spike_jitter_ms": float(args.neural_timing_jitter_ms),
+                "input_value_noise_std": float(args.neural_value_noise_std),
+                "noise_seed": int(args.neural_noise_seed),
+            },
+        )
+        _write_json(run_dir / "manifest.json", manifest)
+        print(json.dumps({"run_dir": str(run_dir), "baseline_comparison": baseline_summary["metadata"]}, indent=2))
         return
 
     if args.mode == "report":
@@ -896,6 +1093,7 @@ def main() -> None:
             use_text=use_text,
             text_use_pretrained=bool(args.text_pretrained),
             consolidate=consolidate,
+            conditions=tuple(args.ablation_conditions) if args.ablation_conditions else DEFAULT_ABLATION_CONDITIONS,
             memory_overrides=memory_overrides,
             output_dir=run_dir,
         )

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,41 +41,83 @@ def metric_row(name: str, metric_value: str, result: str) -> str:
 
 
 def build_overview(run_dir: Path, summary: dict) -> str:
-    evaluations = summary.get("evaluations", {})
+    run_manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
 
-    def metric(name: str, key: str):
-        entry = evaluations.get(name, {})
-        if not entry:
-            return None
-        result = entry.get("passed")
-        if result is None and isinstance(entry, dict):
-            for nested_key, nested_value in entry.items():
-                if isinstance(nested_value, dict):
-                    if isinstance(nested_value.get("passed"), bool):
-                        result = nested_value.get("passed")
-                        break
-        return result
+    summary_rows = summary.get("summary_rows")
+    if isinstance(summary_rows, list) and summary_rows:
+        rows = []
+        for row in summary_rows:
+            if not isinstance(row, dict):
+                continue
+            name = str(row.get("evaluation") or row.get("name") or "Metric")
+            key_metric = row.get("key_metric") or row.get("metric") or "n/a"
+            result_value = row.get("result") or row.get("status") or "REPORT"
+            rows.append(metric_row(name, str(key_metric), str(result_value)))
+    else:
+        evaluations = summary.get("evaluations", {})
+        source_path = ROOT / "spiking_multimodal_memory.py"
+        current_source_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
+        current_source = run_manifest.get("source_sha256") == current_source_hash
+        recorded_hashes = run_manifest.get("source_hashes")
+        if isinstance(recorded_hashes, dict):
+            required_hashes = {"spiking_multimodal_memory.py", "benchmark.py"}
+            current_hashes = {}
+            for relative_path in recorded_hashes:
+                source_file = ROOT / relative_path
+                current_hashes[relative_path] = (
+                    hashlib.sha256(source_file.read_bytes()).hexdigest()
+                    if source_file.is_file() else None
+                )
+            current_source = current_source and required_hashes.issubset(recorded_hashes) and all(
+                current_hashes.get(path) == digest
+                for path, digest in recorded_hashes.items()
+            )
+        else:
+            current_source = False
 
-    pattern_completion = evaluations.get("pattern_completion", {})
-    engram_stability = evaluations.get("engram_stability", {})
-    polychronous_binding = evaluations.get("polychronous_binding", {})
-    stdp_causality = evaluations.get("stdp_causality", {})
-    encoder = evaluations.get("encoder_reconstructibility", {})
+        def result(name: str, entry: dict) -> str:
+            if not isinstance(entry, dict):
+                return "ERROR"
+            if entry.get("error"):
+                return "ERROR"
+            if not current_source:
+                return "HISTORICAL / SOURCE MISMATCH"
+            status = entry.get("status")
+            if status == "NOT_VALIDATED":
+                return "NOT VALIDATED"
+            if status == "DIAGNOSTIC_ONLY":
+                return "DIAGNOSTIC"
+            return "REPORT"
 
-    rows = [
-        metric_row("Pattern completion", f"acc={pattern_completion.get('accuracy', 'n/a')}, overlap={pattern_completion.get('mean_target_overlap', 'n/a')}", "PASS" if pattern_completion.get("passed") else "FAIL"),
-        metric_row("Engram stability", f"mean_jaccard={engram_stability.get('mean_jaccard', 'n/a')}", "PASS" if engram_stability.get("passed") else "FAIL"),
-        metric_row("Polychronous binding", f"mean_abs_error_ms={polychronous_binding.get('mean_abs_error_ms', 'n/a')}", "PASS" if polychronous_binding.get("passed") else "FAIL"),
-        metric_row("STDP causality", f"real_minus_shuffled={stdp_causality.get('real_minus_shuffled', 'n/a')}", "PASS" if stdp_causality.get("passed") else "FAIL"),
-        metric_row("Encoder reconstructibility", f"age_err={encoder.get('age_abs_error', 'n/a')}, delay_err={encoder.get('graph_delay_abs_error_ms', 'n/a')}ms", "PASS" if encoder.get("passed") else "FAIL"),
-    ]
+        purity = evaluations.get("architecture_purity", {})
+        stdp = evaluations.get("stdp_causality", {})
+        separation = evaluations.get("pattern_separation", {})
+        completion = evaluations.get("system_metrics", {}).get("completion_curve", {})
+        polychronous = evaluations.get("polychronous_binding", {})
+        cera = evaluations.get("cera", {})
+        binding = evaluations.get("binding_index", {})
+        temporal_context = evaluations.get("temporal_context", {})
+        sequential_context = temporal_context.get("sequential_context", {}) if isinstance(temporal_context, dict) else {}
+        shuffled_context = temporal_context.get("shuffled_context_control", {}) if isinstance(temporal_context, dict) else {}
+        rows = [
+            metric_row("Architecture purity", f"pathways={','.join(purity.get('ca3_input_sources', []))}; delivered={purity.get('ca3_synapse_event_count', 'n/a')} synapse events", result("Architecture purity", purity)),
+            metric_row("STDP causality", f"real_minus_shuffled={stdp.get('real_minus_shuffled', 'n/a')}; modes={','.join(stdp.get('per_mode_mean_delta_w', {}).keys())}", result("STDP causality", stdp)),
+            metric_row("Pattern separation", f"CA3/DG gain={separation.get('separation_gain_mean', 'n/a')}", result("Pattern separation", separation)),
+            metric_row("Completion curve", f"mean={completion.get('mean_completion', 'n/a')}; randomized fields", "REPORT" if current_source else "HISTORICAL / SOURCE MISMATCH"),
+            metric_row("Polychronous binding", f"alignment error={polychronous.get('mean_abs_error_ms', 'n/a')}ms", result("Polychronous binding", polychronous)),
+            metric_row("CERA", f"heldout episodes={cera.get('heldout_episode_count', 0)}", result("CERA", cera)),
+            metric_row("Binding index", f"heldout shuffled-target control; pairs={len(binding.get('binding_index', {}))}", result("Binding index", binding)),
+            metric_row("Temporal context", f"sequential MRR={sequential_context.get('mrr', 'n/a')}; shuffled MRR={shuffled_context.get('mrr', 'n/a')}", result("Temporal context", temporal_context)),
+        ]
 
     return "\n".join([
         "## Latest benchmark results",
         "",
         f"- Run ID: `{run_dir.name}`",
-        f"- Date: `{json.loads((run_dir / 'manifest.json').read_text(encoding='utf-8')).get('timestamp_utc', 'unknown')}`",
-        f"- Git SHA: `{json.loads((run_dir / 'manifest.json').read_text(encoding='utf-8')).get('git_sha', 'unknown')}`",
+        f"- Date: `{run_manifest.get('timestamp_utc', 'unknown')}`",
+        f"- Git SHA: `{run_manifest.get('git_sha', 'unknown')}`",
+        f"- Source SHA-256: `{run_manifest.get('source_sha256', 'not recorded (legacy run)')}`",
+        f"- Evaluation source SHA-256: `{run_manifest.get('evaluation_source_sha256', 'not recorded (legacy run)')}`",
         "",
         "| Evaluation | Key metric | Result |",
         "| --- | --- | --- |",
@@ -122,107 +165,6 @@ def build_readme() -> str:
     summary = load_summary(run_dir)
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
 
-    top = """# Polychronous Multimodal Spiking Memory
-
-A biologically inspired research project for episodic memory and multimodal binding using spiking neural dynamics, recurrent attractor networks, and polychronous spike timing behavior.
-
-This repository explores how structured data (SQL), relational knowledge (graph), and text can be bound into a unified memory representation using a CA3-like recurrent architecture with delay-based synapses, sparse coding, and STDP-driven consolidation.
-
-## Demo video
-
-https://github.com/user-attachments/assets/df940053-5017-4940-bec4-19834507f77e
-
-## Project overview
-
-The system models a spiking-memory pipeline inspired by hippocampal computation:
-
-- SQL records are encoded as sparse spike patterns
-- Graph relationships are processed as relational edge events
-- Text inputs are converted into semantic activation patterns
-- Entorhinal and dentate-like layers perform convergence and sparse separation
-- CA3 recurrent dynamics bind the multimodal signals into a shared episodic engram
-- CA1-like readout reconstructs or retrieves associated representations
-
-The implementation is centered around the main model in `spiking_multimodal_memory.py`, with supporting research notes, benchmarks, and evaluation runs in the repository.
-
-## Key capabilities
-
-- Multimodal memory binding across structured, relational, and textual inputs
-- Sparse and recurrent attractor dynamics in CA3
-- Delay-based synaptic integration and polychronous activation patterns
-- Engram storage, familiarity detection, and replay-style memory updates
-- Evaluation scripts for stability, reconstruction quality, and binding performance
-- Research outputs and result summaries under the `outputs/` directory
-
-<!-- AUTO-GENERATED:START -->
-"""
-    bottom = """
-<!-- AUTO-GENERATED:END -->
-
-## Repository structure
-
-- `spiking_multimodal_memory.py` — core memory model and neural implementation
-- `benchmark.py` — benchmark and evaluation utilities
-- `run_experiments.py` — experiment orchestration and evaluation pipeline
-- `SPIKING_MEMORY_SPEC.md` — engineering specification and design notes
-- `misc/` — research documents and video assets
-- `outputs/` — experiment summaries, figures, and JSON metrics
-- `tools/` — helper scripts for sweeps and visualization
-- `web/` — browser-based visualization assets
-
-## Quick start
-
-### 1. Create and activate a virtual environment
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 2. Install dependencies
-
-```bash
-pip install numpy matplotlib seaborn
-```
-
-### 3. Run the benchmark or experiments
-
-```bash
-python benchmark.py
-python run_experiments.py
-```
-
-### 4. Visualize results
-
-```bash
-python tools/visualize_latest_run.py
-```
-
-## Research notes
-
-A set of technical and conceptual notes are available in the `misc/` folder, including:
-
-- `misc/research.md`
-- `misc/polychronous_multimodal_memory_extracted_methodology.md`
-- `misc/NOVEL_RESEARCH_REFRAMING.md`
-- `misc/NOVELTY_CAUSALITY.md`
-- `misc/COMMANDS.MD`
-
-These documents explain the design rationale, experimental framing, and method-level details behind the spiking memory model.
-
-## Outputs
-
-The `outputs/` directory contains experiment run summaries, JSON metrics, manifest files, and generated figures. These are useful for comparing runs, validating engram stability, and exploring the memory system’s behavioral trends.
-
-## Notes
-
-This project is primarily a research prototype and an experimental architecture for multimodal episodic memory. It is intended for exploration, evaluation, and extension rather than as a production-grade application system.
-
-## License
-
-This repository does not currently declare a license file. Please check with the project owner before reusing or redistributing the code or research artifacts for external publication or commercial use.
-"""
-
     generated_section = "\n".join([
         build_overview(run_dir, summary),
         "",
@@ -233,7 +175,21 @@ This repository does not currently declare a license file. Please check with the
         "",
     ])
 
-    return top + generated_section + bottom
+    current = README_PATH.read_text(encoding="utf-8")
+    start_marker = "<!-- AUTO-GENERATED:START -->"
+    end_marker = "<!-- AUTO-GENERATED:END -->"
+    start = current.find(start_marker)
+    end = current.find(end_marker, start + len(start_marker)) if start >= 0 else -1
+    if start < 0 or end < 0:
+        raise ValueError("README must contain the auto-generated section markers before it can be refreshed.")
+    return (
+        current[:start]
+        + start_marker
+        + "\n"
+        + generated_section
+        + end_marker
+        + current[end + len(end_marker):]
+    )
 
 
 def main() -> None:

@@ -1,0 +1,99 @@
+{
+  "command": [
+    "python",
+    "-c",
+    "print(\"energy measurement probe\")"
+  ],
+  "counter_access_errors": [
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl-mmio/intel-rapl-mmio:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl-mmio/intel-rapl-mmio:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl-mmio/intel-rapl-mmio:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl-mmio/intel-rapl-mmio:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl-mmio/intel-rapl-mmio:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl-mmio/intel-rapl-mmio:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl-mmio/intel-rapl-mmio:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl-mmio/intel-rapl-mmio:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0"
+    },
+    {
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1/energy_uj'",
+      "path": "/sys/devices/virtual/powercap/intel-rapl/intel-rapl:0/intel-rapl:0:1"
+    }
+  ],
+  "domains": {},
+  "exit_code": null,
+  "generated_at_utc": "2026-10-08T20:16:40.947389+00:00",
+  "host": {
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "python": "3.13.13"
+  },
+  "measurement": {
+    "idle_baseline_subtracted": false,
+    "process_energy_attribution": false,
+    "provider": "Linux powercap RAPL sysfs",
+    "sampling_interval_seconds": 0.1,
+    "scope": "whole hardware domain; includes unrelated processes and background activity"
+  },
+  "reason": "No readable RAPL energy counters; command was not started.",
+  "schema_version": 1,
+  "status": "blocked",
+  "wall_seconds": null
+}

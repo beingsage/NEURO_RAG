@@ -1,0 +1,480 @@
+{
+  "absolute_confidence_intervals": {
+    "distmult": {
+      "hits_at_1": [
+        0.07333333333333333,
+        0.26666666666666666
+      ],
+      "hits_at_10": [
+        0.24666666666666667,
+        0.5133333333333333
+      ],
+      "hits_at_3": [
+        0.16,
+        0.4266666666666667
+      ],
+      "mrr": [
+        0.14646924849402185,
+        0.35280465852995085
+      ],
+      "precision_at_1": [
+        0.07333333333333333,
+        0.26666666666666666
+      ],
+      "precision_at_10": [
+        0.024000000000000004,
+        0.05133333333333333
+      ],
+      "precision_at_5": [
+        0.034666666666666665,
+        0.09069999999999952
+      ],
+      "recall_at_1": [
+        0.07333333333333333,
+        0.26666666666666666
+      ],
+      "recall_at_10": [
+        0.24666666666666667,
+        0.5066666666666667
+      ],
+      "recall_at_5": [
+        0.17333333333333334,
+        0.46
+      ],
+      "retrieval_accuracy": [
+        0.07333333333333333,
+        0.26666666666666666
+      ]
+    },
+    "relation_frequency": {
+      "hits_at_1": [
+        0.18,
+        0.44
+      ],
+      "hits_at_10": [
+        0.32,
+        0.58
+      ],
+      "hits_at_3": [
+        0.26,
+        0.54
+      ],
+      "mrr": [
+        0.24284514689652995,
+        0.4944517359478272
+      ],
+      "precision_at_1": [
+        0.18,
+        0.44
+      ],
+      "precision_at_10": [
+        0.032,
+        0.056000000000000015
+      ],
+      "precision_at_5": [
+        0.056000000000000015,
+        0.112
+      ],
+      "recall_at_1": [
+        0.18,
+        0.44
+      ],
+      "recall_at_10": [
+        0.32,
+        0.56
+      ],
+      "recall_at_5": [
+        0.28,
+        0.56
+      ],
+      "retrieval_accuracy": [
+        0.18,
+        0.44
+      ]
+    }
+  },
+  "evidence_status": {
+    "full_split_required": true,
+    "minimum_candidate_count": 0,
+    "minimum_independent_cluster_count": 10,
+    "minimum_query_count": 100,
+    "minimum_seed_count": 3,
+    "requires_public_dataset": true,
+    "status": "insufficient_for_strong_claims",
+    "task": "FB15k-237",
+    "warnings": [
+      "Evaluated query count below review threshold: 50 < 100.",
+      "The full official evaluation split was not confirmed for this run.",
+      "Method reproductions are still weak or approximate controls: distmult:published_score_function_with_local_training_protocol|partial_reproduction, relation_frequency:heuristic_control|frequency_only_control."
+    ],
+    "weak_method_names": [
+      "distmult:published_score_function_with_local_training_protocol|partial_reproduction",
+      "relation_frequency:heuristic_control|frequency_only_control"
+    ]
+  },
+  "metadata": {
+    "code_revision": "10c03ed",
+    "dataset": "FB15k-237",
+    "dataset_sha256": "7eb9b9393f880f4ee04676696901300958cb62d8a2079f21f6fd3e897487ef67",
+    "dataset_source": "https://raw.githubusercontent.com/TimDettmers/ConvE/master/FB15k-237.tar.gz",
+    "dataset_version": "official train/valid/test text splits; combined split checksum recorded",
+    "entity_count": 14541,
+    "evaluated_test_triples": 25,
+    "evaluation_source_sha256": "92e903a5e4bbc4bcabea5c2bb75e25f5a59989f379b8967ef535f45168b4647d",
+    "evidence_status": {
+      "full_split_required": true,
+      "minimum_candidate_count": 0,
+      "minimum_independent_cluster_count": 10,
+      "minimum_query_count": 100,
+      "minimum_seed_count": 3,
+      "requires_public_dataset": true,
+      "status": "insufficient_for_strong_claims",
+      "task": "FB15k-237",
+      "warnings": [
+        "Evaluated query count below review threshold: 50 < 100.",
+        "The full official evaluation split was not confirmed for this run.",
+        "Method reproductions are still weak or approximate controls: distmult:published_score_function_with_local_training_protocol|partial_reproduction, relation_frequency:heuristic_control|frequency_only_control."
+      ],
+      "weak_method_names": [
+        "distmult:published_score_function_with_local_training_protocol|partial_reproduction",
+        "relation_frequency:heuristic_control|frequency_only_control"
+      ]
+    },
+    "methods": [
+      "distmult",
+      "relation_frequency"
+    ],
+    "model": {
+      "batch_size": 1024,
+      "dimension": 100,
+      "epochs": 20,
+      "evaluation_batch_size": 256,
+      "learning_rate": 0.001,
+      "name": "DistMult",
+      "negative_samples": 16,
+      "optimizer": "Adam"
+    },
+    "models": {
+      "distmult": {
+        "batch_size": 1024,
+        "dimension": 100,
+        "epochs": 20,
+        "evaluation_batch_size": 256,
+        "learning_rate": 0.001,
+        "name": "DistMult",
+        "negative_samples": 16,
+        "optimizer": "Adam",
+        "reference": "https://arxiv.org/abs/1412.6575",
+        "reproduction_status": "published_score_function_with_local_training_protocol",
+        "training_objective": "uniform head/tail negative sampling with logistic softplus loss"
+      }
+    },
+    "per_query_results_file": "rankings.jsonl",
+    "query_count": 50,
+    "rank_tie_policy": "midrank among exactly tied scores",
+    "ranking_protocol": "all-entity head and tail prediction; filter every other known true triple across train, valid, and test; preserve target candidate",
+    "relation_count": 237,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split": "train for fitting; valid and test positives included only in filtered candidate removal; test for reported ranks",
+    "statistics": "per-query 95% bootstrap intervals and paired triple-cluster sign-flip tests; BH correction across shared ranking metrics",
+    "test_triples": 20466,
+    "train_triples": 272115,
+    "valid_triples": 17535
+  },
+  "results": {
+    "distmult": [
+      {
+        "aggregate": {
+          "fit_seconds": 184.5581253019991,
+          "hits_at_1": 0.18,
+          "hits_at_10": 0.38,
+          "hits_at_3": 0.32,
+          "hits_at_5": 0.34,
+          "latency_ms": 2.023633040007553,
+          "mrr": 0.26590052238703643,
+          "precision_at_1": 0.18,
+          "precision_at_10": 0.038000000000000006,
+          "precision_at_5": 0.068,
+          "query_count": 50,
+          "recall_at_1": 0.18,
+          "recall_at_10": 0.38,
+          "recall_at_5": 0.34,
+          "retrieval_accuracy": 0.18
+        },
+        "baseline_metadata": {
+          "approximation_status": "partial_reproduction",
+          "evidence_grade": "partial_replication",
+          "protocol": "published scoring function; local uniform negative sampling and logistic softplus training objective",
+          "reference": "https://arxiv.org/abs/1412.6575",
+          "reproduction_status": "published_score_function_with_local_training_protocol"
+        },
+        "method": "distmult",
+        "seed": 0,
+        "training_loss": 0.11199550140172915
+      },
+      {
+        "aggregate": {
+          "fit_seconds": 273.0137347050004,
+          "hits_at_1": 0.16,
+          "hits_at_10": 0.38,
+          "hits_at_3": 0.28,
+          "hits_at_5": 0.32,
+          "latency_ms": 0.6594414400387905,
+          "mrr": 0.23996932185903727,
+          "precision_at_1": 0.16,
+          "precision_at_10": 0.038000000000000006,
+          "precision_at_5": 0.06400000000000002,
+          "query_count": 50,
+          "recall_at_1": 0.16,
+          "recall_at_10": 0.38,
+          "recall_at_5": 0.32,
+          "retrieval_accuracy": 0.16
+        },
+        "baseline_metadata": {
+          "approximation_status": "partial_reproduction",
+          "evidence_grade": "partial_replication",
+          "protocol": "published scoring function; local uniform negative sampling and logistic softplus training objective",
+          "reference": "https://arxiv.org/abs/1412.6575",
+          "reproduction_status": "published_score_function_with_local_training_protocol"
+        },
+        "method": "distmult",
+        "seed": 1,
+        "training_loss": 0.11274922888417889
+      },
+      {
+        "aggregate": {
+          "fit_seconds": 165.23182506099874,
+          "hits_at_1": 0.14,
+          "hits_at_10": 0.36,
+          "hits_at_3": 0.26,
+          "hits_at_5": 0.28,
+          "latency_ms": 1.1321414600024582,
+          "mrr": 0.21888066105043003,
+          "precision_at_1": 0.14,
+          "precision_at_10": 0.036000000000000004,
+          "precision_at_5": 0.056000000000000015,
+          "query_count": 50,
+          "recall_at_1": 0.14,
+          "recall_at_10": 0.36,
+          "recall_at_5": 0.28,
+          "retrieval_accuracy": 0.14
+        },
+        "baseline_metadata": {
+          "approximation_status": "partial_reproduction",
+          "evidence_grade": "partial_replication",
+          "protocol": "published scoring function; local uniform negative sampling and logistic softplus training objective",
+          "reference": "https://arxiv.org/abs/1412.6575",
+          "reproduction_status": "published_score_function_with_local_training_protocol"
+        },
+        "method": "distmult",
+        "seed": 2,
+        "training_loss": 0.11302625936897177
+      }
+    ],
+    "relation_frequency": [
+      {
+        "aggregate": {
+          "fit_seconds": 0.0,
+          "hits_at_1": 0.3,
+          "hits_at_10": 0.44,
+          "hits_at_3": 0.4,
+          "hits_at_5": 0.42,
+          "latency_ms": 0.2833757998087094,
+          "mrr": 0.36265766127430266,
+          "precision_at_1": 0.3,
+          "precision_at_10": 0.044000000000000004,
+          "precision_at_5": 0.084,
+          "query_count": 50,
+          "recall_at_1": 0.3,
+          "recall_at_10": 0.44,
+          "recall_at_5": 0.42,
+          "retrieval_accuracy": 0.3
+        },
+        "baseline_metadata": {
+          "approximation_status": "frequency_only_control",
+          "evidence_grade": "weak_control",
+          "protocol": "train-split entity frequency conditioned on relation and prediction direction",
+          "reference": null,
+          "reproduction_status": "heuristic_control"
+        },
+        "method": "relation_frequency",
+        "seed": 0
+      },
+      {
+        "aggregate": {
+          "fit_seconds": 0.0,
+          "hits_at_1": 0.3,
+          "hits_at_10": 0.44,
+          "hits_at_3": 0.4,
+          "hits_at_5": 0.42,
+          "latency_ms": 0.25783914021303644,
+          "mrr": 0.36265766127430266,
+          "precision_at_1": 0.3,
+          "precision_at_10": 0.044000000000000004,
+          "precision_at_5": 0.084,
+          "query_count": 50,
+          "recall_at_1": 0.3,
+          "recall_at_10": 0.44,
+          "recall_at_5": 0.42,
+          "retrieval_accuracy": 0.3
+        },
+        "baseline_metadata": {
+          "approximation_status": "frequency_only_control",
+          "evidence_grade": "weak_control",
+          "protocol": "train-split entity frequency conditioned on relation and prediction direction",
+          "reference": null,
+          "reproduction_status": "heuristic_control"
+        },
+        "method": "relation_frequency",
+        "seed": 1
+      },
+      {
+        "aggregate": {
+          "fit_seconds": 0.0,
+          "hits_at_1": 0.3,
+          "hits_at_10": 0.44,
+          "hits_at_3": 0.4,
+          "hits_at_5": 0.42,
+          "latency_ms": 0.1352616399890394,
+          "mrr": 0.36265766127430266,
+          "precision_at_1": 0.3,
+          "precision_at_10": 0.044000000000000004,
+          "precision_at_5": 0.084,
+          "query_count": 50,
+          "recall_at_1": 0.3,
+          "recall_at_10": 0.44,
+          "recall_at_5": 0.42,
+          "retrieval_accuracy": 0.3
+        },
+        "baseline_metadata": {
+          "approximation_status": "frequency_only_control",
+          "evidence_grade": "weak_control",
+          "protocol": "train-split entity frequency conditioned on relation and prediction direction",
+          "reference": null,
+          "reproduction_status": "heuristic_control"
+        },
+        "method": "relation_frequency",
+        "seed": 2
+      }
+    ]
+  },
+  "statistical_comparisons": {
+    "cluster_unit": "explicit cluster_id, then source_id, then query_id",
+    "comparisons": {
+      "relation_frequency": {
+        "mrr": {
+          "ci95": [
+            0.032690670097239576,
+            0.2171318179987518
+          ],
+          "mean_delta": 0.12107415950880146,
+          "n_paired_clusters": 25,
+          "n_paired_observations": 150,
+          "n_paired_queries": 50,
+          "p_value": 0.014985014985014986,
+          "p_value_bh": 0.04395604395604396,
+          "reference_method": "distmult"
+        },
+        "precision_at_1": {
+          "ci95": [
+            0.04,
+            0.24683333333333243
+          ],
+          "mean_delta": 0.14,
+          "n_paired_clusters": 25,
+          "n_paired_observations": 150,
+          "n_paired_queries": 50,
+          "p_value": 0.015984015984015984,
+          "p_value_bh": 0.04395604395604396,
+          "reference_method": "distmult"
+        },
+        "precision_at_10": {
+          "ci95": [
+            -0.005333333333333334,
+            0.018016666666666577
+          ],
+          "mean_delta": 0.006666666666666667,
+          "n_paired_clusters": 25,
+          "n_paired_observations": 150,
+          "n_paired_queries": 50,
+          "p_value": 0.3306693306693307,
+          "p_value_bh": 0.3306693306693307,
+          "reference_method": "distmult"
+        },
+        "precision_at_5": {
+          "ci95": [
+            -0.006666666666666667,
+            0.04933333333333333
+          ],
+          "mean_delta": 0.021333333333333336,
+          "n_paired_clusters": 25,
+          "n_paired_observations": 150,
+          "n_paired_queries": 50,
+          "p_value": 0.18281718281718282,
+          "p_value_bh": 0.24375624375624375,
+          "reference_method": "distmult"
+        },
+        "recall_at_1": {
+          "ci95": [
+            0.04666666666666666,
+            0.2533333333333333
+          ],
+          "mean_delta": 0.14,
+          "n_paired_clusters": 25,
+          "n_paired_observations": 150,
+          "n_paired_queries": 50,
+          "p_value": 0.02197802197802198,
+          "p_value_bh": 0.04395604395604396,
+          "reference_method": "distmult"
+        },
+        "recall_at_10": {
+          "ci95": [
+            -0.04000000000000001,
+            0.18016666666666575
+          ],
+          "mean_delta": 0.06666666666666667,
+          "n_paired_clusters": 25,
+          "n_paired_observations": 150,
+          "n_paired_queries": 50,
+          "p_value": 0.3126873126873127,
+          "p_value_bh": 0.3306693306693307,
+          "reference_method": "distmult"
+        },
+        "recall_at_5": {
+          "ci95": [
+            -0.026666666666666665,
+            0.2534999999999991
+          ],
+          "mean_delta": 0.10666666666666667,
+          "n_paired_clusters": 25,
+          "n_paired_observations": 150,
+          "n_paired_queries": 50,
+          "p_value": 0.18181818181818182,
+          "p_value_bh": 0.24375624375624375,
+          "reference_method": "distmult"
+        },
+        "retrieval_accuracy": {
+          "ci95": [
+            0.04650000000000001,
+            0.2533333333333333
+          ],
+          "mean_delta": 0.14,
+          "n_paired_clusters": 25,
+          "n_paired_observations": 150,
+          "n_paired_queries": 50,
+          "p_value": 0.016983016983016984,
+          "p_value_bh": 0.04395604395604396,
+          "reference_method": "distmult"
+        }
+      }
+    },
+    "confidence_interval": "95% percentile paired-cluster bootstrap",
+    "multiple_testing_correction": "Benjamini-Hochberg across methods and metrics",
+    "reference_method": "distmult",
+    "test": "two-sided paired sign-flip permutation over independent clusters"
+  }
+}

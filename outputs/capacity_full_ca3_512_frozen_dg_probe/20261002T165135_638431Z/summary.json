@@ -1,0 +1,1757 @@
+{
+  "ca3_capacity_only": true,
+  "checkpoints": [
+    30
+  ],
+  "consolidate": false,
+  "corpus": "diverse_entities",
+  "cue_conditions": [
+    "full_multimodal",
+    "partial_sql_40",
+    "partial_sql_40_plus_graph",
+    "graph_only",
+    "text_only"
+  ],
+  "episode_history_enabled": true,
+  "git_sha": "10c03ed",
+  "memory_overrides": {
+    "ca3_exc": 512,
+    "ca3_inh": 128,
+    "ca3_recurrent_scale": 0.0,
+    "dg_bridge_fanout": 8,
+    "dg_bridge_gain": 60,
+    "dg_bridge_random_probability": 0.001,
+    "dg_output_dim": 2400,
+    "dg_target_sparsity": 0.005,
+    "familiarity_jaccard_threshold": 0.4,
+    "familiarity_min_intersection": 8,
+    "learn_dg_dictionary": false
+  },
+  "model_path": "full_multimodal_memory_exact",
+  "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+  "preset": "fast",
+  "python_version": "3.13.13",
+  "results": {
+    "30": {
+      "conditions": {
+        "full_multimodal": {
+          "mean_margin": {
+            "bootstrap_ci95": null,
+            "mean": 0.20416666666666672,
+            "per_seed": [
+              0.20416666666666672
+            ],
+            "std": 0.0
+          },
+          "mean_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 818.7515932497718,
+            "per_seed": [
+              818.7515932497718
+            ],
+            "std": 0.0
+          },
+          "mean_retrieved_active_neurons": {
+            "bootstrap_ci95": null,
+            "mean": 2.875,
+            "per_seed": [
+              2.875
+            ],
+            "std": 0.0
+          },
+          "mean_target_jaccard": {
+            "bootstrap_ci95": null,
+            "mean": 0.5916666666666666,
+            "per_seed": [
+              0.5916666666666666
+            ],
+            "std": 0.0
+          },
+          "mrr": {
+            "bootstrap_ci95": null,
+            "mean": 0.6517857142857143,
+            "per_seed": [
+              0.6517857142857143
+            ],
+            "std": 0.0
+          },
+          "p95_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 851.7301891497482,
+            "per_seed": [
+              851.7301891497482
+            ],
+            "std": 0.0
+          },
+          "per_seed_candidate_engram_count": [
+            30
+          ],
+          "per_seed_false_retrieval_rate": [
+            0.5
+          ],
+          "per_seed_query_count": [
+            8
+          ],
+          "per_seed_top1_accuracy": [
+            0.5
+          ],
+          "recall_at_1": {
+            "bootstrap_ci95": null,
+            "mean": 0.5,
+            "per_seed": [
+              0.5
+            ],
+            "std": 0.0
+          },
+          "recall_at_10": {
+            "bootstrap_ci95": null,
+            "mean": 0.875,
+            "per_seed": [
+              0.875
+            ],
+            "std": 0.0
+          },
+          "recall_at_5": {
+            "bootstrap_ci95": null,
+            "mean": 0.75,
+            "per_seed": [
+              0.75
+            ],
+            "std": 0.0
+          },
+          "retrieval_accuracy": {
+            "bootstrap_ci95": null,
+            "mean": 0.5,
+            "per_seed": [
+              0.5
+            ],
+            "std": 0.0
+          }
+        },
+        "graph_only": {
+          "mean_margin": {
+            "bootstrap_ci95": null,
+            "mean": 0.14583333333333334,
+            "per_seed": [
+              0.14583333333333334
+            ],
+            "std": 0.0
+          },
+          "mean_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 833.4251006251634,
+            "per_seed": [
+              833.4251006251634
+            ],
+            "std": 0.0
+          },
+          "mean_retrieved_active_neurons": {
+            "bootstrap_ci95": null,
+            "mean": 1.125,
+            "per_seed": [
+              1.125
+            ],
+            "std": 0.0
+          },
+          "mean_target_jaccard": {
+            "bootstrap_ci95": null,
+            "mean": 0.1875,
+            "per_seed": [
+              0.1875
+            ],
+            "std": 0.0
+          },
+          "mrr": {
+            "bootstrap_ci95": null,
+            "mean": 0.35520341318038684,
+            "per_seed": [
+              0.35520341318038684
+            ],
+            "std": 0.0
+          },
+          "p95_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 886.4256287510216,
+            "per_seed": [
+              886.4256287510216
+            ],
+            "std": 0.0
+          },
+          "per_seed_candidate_engram_count": [
+            30
+          ],
+          "per_seed_false_retrieval_rate": [
+            0.75
+          ],
+          "per_seed_query_count": [
+            8
+          ],
+          "per_seed_top1_accuracy": [
+            0.25
+          ],
+          "recall_at_1": {
+            "bootstrap_ci95": null,
+            "mean": 0.25,
+            "per_seed": [
+              0.25
+            ],
+            "std": 0.0
+          },
+          "recall_at_10": {
+            "bootstrap_ci95": null,
+            "mean": 0.5,
+            "per_seed": [
+              0.5
+            ],
+            "std": 0.0
+          },
+          "recall_at_5": {
+            "bootstrap_ci95": null,
+            "mean": 0.375,
+            "per_seed": [
+              0.375
+            ],
+            "std": 0.0
+          },
+          "retrieval_accuracy": {
+            "bootstrap_ci95": null,
+            "mean": 0.25,
+            "per_seed": [
+              0.25
+            ],
+            "std": 0.0
+          }
+        },
+        "partial_sql_40": {
+          "mean_margin": {
+            "bootstrap_ci95": null,
+            "mean": -0.27083333333333337,
+            "per_seed": [
+              -0.27083333333333337
+            ],
+            "std": 0.0
+          },
+          "mean_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 831.1445964995983,
+            "per_seed": [
+              831.1445964995983
+            ],
+            "std": 0.0
+          },
+          "mean_retrieved_active_neurons": {
+            "bootstrap_ci95": null,
+            "mean": 0.875,
+            "per_seed": [
+              0.875
+            ],
+            "std": 0.0
+          },
+          "mean_target_jaccard": {
+            "bootstrap_ci95": null,
+            "mean": 0.041666666666666664,
+            "per_seed": [
+              0.041666666666666664
+            ],
+            "std": 0.0
+          },
+          "mrr": {
+            "bootstrap_ci95": null,
+            "mean": 0.10645766377540826,
+            "per_seed": [
+              0.10645766377540826
+            ],
+            "std": 0.0
+          },
+          "p95_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 893.772836349126,
+            "per_seed": [
+              893.772836349126
+            ],
+            "std": 0.0
+          },
+          "per_seed_candidate_engram_count": [
+            30
+          ],
+          "per_seed_false_retrieval_rate": [
+            1.0
+          ],
+          "per_seed_query_count": [
+            8
+          ],
+          "per_seed_top1_accuracy": [
+            0.0
+          ],
+          "recall_at_1": {
+            "bootstrap_ci95": null,
+            "mean": 0.0,
+            "per_seed": [
+              0.0
+            ],
+            "std": 0.0
+          },
+          "recall_at_10": {
+            "bootstrap_ci95": null,
+            "mean": 0.25,
+            "per_seed": [
+              0.25
+            ],
+            "std": 0.0
+          },
+          "recall_at_5": {
+            "bootstrap_ci95": null,
+            "mean": 0.25,
+            "per_seed": [
+              0.25
+            ],
+            "std": 0.0
+          },
+          "retrieval_accuracy": {
+            "bootstrap_ci95": null,
+            "mean": 0.0,
+            "per_seed": [
+              0.0
+            ],
+            "std": 0.0
+          }
+        },
+        "partial_sql_40_plus_graph": {
+          "mean_margin": {
+            "bootstrap_ci95": null,
+            "mean": -0.07083333333333333,
+            "per_seed": [
+              -0.07083333333333333
+            ],
+            "std": 0.0
+          },
+          "mean_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 833.6819345004187,
+            "per_seed": [
+              833.6819345004187
+            ],
+            "std": 0.0
+          },
+          "mean_retrieved_active_neurons": {
+            "bootstrap_ci95": null,
+            "mean": 1.25,
+            "per_seed": [
+              1.25
+            ],
+            "std": 0.0
+          },
+          "mean_target_jaccard": {
+            "bootstrap_ci95": null,
+            "mean": 0.041666666666666664,
+            "per_seed": [
+              0.041666666666666664
+            ],
+            "std": 0.0
+          },
+          "mrr": {
+            "bootstrap_ci95": null,
+            "mean": 0.24757215554912923,
+            "per_seed": [
+              0.24757215554912923
+            ],
+            "std": 0.0
+          },
+          "p95_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 882.794350500717,
+            "per_seed": [
+              882.794350500717
+            ],
+            "std": 0.0
+          },
+          "per_seed_candidate_engram_count": [
+            30
+          ],
+          "per_seed_false_retrieval_rate": [
+            0.875
+          ],
+          "per_seed_query_count": [
+            8
+          ],
+          "per_seed_top1_accuracy": [
+            0.125
+          ],
+          "recall_at_1": {
+            "bootstrap_ci95": null,
+            "mean": 0.125,
+            "per_seed": [
+              0.125
+            ],
+            "std": 0.0
+          },
+          "recall_at_10": {
+            "bootstrap_ci95": null,
+            "mean": 0.375,
+            "per_seed": [
+              0.375
+            ],
+            "std": 0.0
+          },
+          "recall_at_5": {
+            "bootstrap_ci95": null,
+            "mean": 0.375,
+            "per_seed": [
+              0.375
+            ],
+            "std": 0.0
+          },
+          "retrieval_accuracy": {
+            "bootstrap_ci95": null,
+            "mean": 0.125,
+            "per_seed": [
+              0.125
+            ],
+            "std": 0.0
+          }
+        },
+        "text_only": {
+          "mean_margin": {
+            "bootstrap_ci95": null,
+            "mean": -0.23333333333333334,
+            "per_seed": [
+              -0.23333333333333334
+            ],
+            "std": 0.0
+          },
+          "mean_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 851.126857750387,
+            "per_seed": [
+              851.126857750387
+            ],
+            "std": 0.0
+          },
+          "mean_retrieved_active_neurons": {
+            "bootstrap_ci95": null,
+            "mean": 2.625,
+            "per_seed": [
+              2.625
+            ],
+            "std": 0.0
+          },
+          "mean_target_jaccard": {
+            "bootstrap_ci95": null,
+            "mean": 0.14583333333333331,
+            "per_seed": [
+              0.14583333333333331
+            ],
+            "std": 0.0
+          },
+          "mrr": {
+            "bootstrap_ci95": null,
+            "mean": 0.3235660173160173,
+            "per_seed": [
+              0.3235660173160173
+            ],
+            "std": 0.0
+          },
+          "p95_query_latency_ms": {
+            "bootstrap_ci95": null,
+            "mean": 924.6362698006124,
+            "per_seed": [
+              924.6362698006124
+            ],
+            "std": 0.0
+          },
+          "per_seed_candidate_engram_count": [
+            30
+          ],
+          "per_seed_false_retrieval_rate": [
+            0.75
+          ],
+          "per_seed_query_count": [
+            8
+          ],
+          "per_seed_top1_accuracy": [
+            0.25
+          ],
+          "recall_at_1": {
+            "bootstrap_ci95": null,
+            "mean": 0.25,
+            "per_seed": [
+              0.25
+            ],
+            "std": 0.0
+          },
+          "recall_at_10": {
+            "bootstrap_ci95": null,
+            "mean": 0.5,
+            "per_seed": [
+              0.5
+            ],
+            "std": 0.0
+          },
+          "recall_at_5": {
+            "bootstrap_ci95": null,
+            "mean": 0.375,
+            "per_seed": [
+              0.375
+            ],
+            "std": 0.0
+          },
+          "retrieval_accuracy": {
+            "bootstrap_ci95": null,
+            "mean": 0.25,
+            "per_seed": [
+              0.25
+            ],
+            "std": 0.0
+          }
+        }
+      },
+      "resources": {
+        "distinct_ca3_assemblies": {
+          "bootstrap_ci95": null,
+          "mean": 18.0,
+          "per_seed": [
+            18.0
+          ],
+          "std": 0.0
+        },
+        "distinct_graph_entities": {
+          "bootstrap_ci95": null,
+          "mean": 60.0,
+          "per_seed": [
+            60.0
+          ],
+          "std": 0.0
+        },
+        "distinct_graph_relations": {
+          "bootstrap_ci95": null,
+          "mean": 16.0,
+          "per_seed": [
+            16.0
+          ],
+          "std": 0.0
+        },
+        "distinct_input_signatures": {
+          "bootstrap_ci95": null,
+          "mean": 30.0,
+          "per_seed": [
+            30.0
+          ],
+          "std": 0.0
+        },
+        "encoding_wall_seconds": {
+          "bootstrap_ci95": null,
+          "mean": 29.412508897999942,
+          "per_seed": [
+            29.412508897999942
+          ],
+          "std": 0.0
+        },
+        "engram_fraction": {
+          "bootstrap_ci95": null,
+          "mean": 1.0,
+          "per_seed": [
+            1.0
+          ],
+          "std": 0.0
+        },
+        "episodes_per_second": {
+          "bootstrap_ci95": null,
+          "mean": 1.019974192070368,
+          "per_seed": [
+            1.019974192070368
+          ],
+          "std": 0.0
+        },
+        "evaluation_wall_seconds": {
+          "bootstrap_ci95": null,
+          "mean": 33.35717968600147,
+          "per_seed": [
+            33.35717968600147
+          ],
+          "std": 0.0
+        },
+        "mean_ca3_assembly_size": {
+          "bootstrap_ci95": null,
+          "mean": 1.8333333333333333,
+          "per_seed": [
+            1.8333333333333333
+          ],
+          "std": 0.0
+        },
+        "nonempty_distinct_ca3_assemblies": {
+          "bootstrap_ci95": null,
+          "mean": 17.0,
+          "per_seed": [
+            17.0
+          ],
+          "std": 0.0
+        },
+        "peak_rss_mb": {
+          "bootstrap_ci95": null,
+          "mean": 263.1171875,
+          "per_seed": [
+            263.1171875
+          ],
+          "std": 0.0
+        },
+        "processed_episode_events": {
+          "bootstrap_ci95": null,
+          "mean": 30.0,
+          "per_seed": [
+            30.0
+          ],
+          "std": 0.0
+        },
+        "stored_episode_records": {
+          "bootstrap_ci95": null,
+          "mean": 30.0,
+          "per_seed": [
+            30.0
+          ],
+          "std": 0.0
+        },
+        "unique_engram_count": {
+          "bootstrap_ci95": null,
+          "mean": 30.0,
+          "per_seed": [
+            30.0
+          ],
+          "std": 0.0
+        }
+      },
+      "seed_runs": [
+        {
+          "conditions": {
+            "full_multimodal": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 0.5,
+              "mean_best_impostor_jaccard": 0.38749999999999996,
+              "mean_margin": 0.20416666666666672,
+              "mean_query_latency_ms": 818.7515932497718,
+              "mean_retrieved_active_neurons": 2.875,
+              "mean_target_jaccard": 0.5916666666666666,
+              "mrr": 0.6517857142857143,
+              "p95_query_latency_ms": 851.7301891497482,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 1,
+                  "latency_ms": 769.1872260002128,
+                  "margin": -0.3333333333333333,
+                  "rank": 6,
+                  "reciprocal_rank": 0.16666666666666666,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 4,
+                  "latency_ms": 801.5870310009632,
+                  "margin": 1.0,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 4,
+                  "target_jaccard": 1.0
+                },
+                {
+                  "best_impostor_jaccard": 0.6666666666666666,
+                  "episode_index": 8,
+                  "latency_ms": 826.7134359994088,
+                  "margin": -0.6666666666666666,
+                  "rank": 21,
+                  "reciprocal_rank": 0.047619047619047616,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.6,
+                  "episode_index": 12,
+                  "latency_ms": 832.4417960011488,
+                  "margin": -0.19999999999999996,
+                  "rank": 2,
+                  "reciprocal_rank": 0.5,
+                  "retrieved_active_neurons": 5,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.4
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 15,
+                  "latency_ms": 831.8754509982682,
+                  "margin": 0.6666666666666667,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 15,
+                  "target_jaccard": 1.0
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 18,
+                  "latency_ms": 795.155474999774,
+                  "margin": 0.0,
+                  "rank": 2,
+                  "reciprocal_rank": 0.5,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.3333333333333333
+                },
+                {
+                  "best_impostor_jaccard": 0.5,
+                  "episode_index": 25,
+                  "latency_ms": 862.116246998994,
+                  "margin": 0.5,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 25,
+                  "target_jaccard": 1.0
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 28,
+                  "latency_ms": 830.9360839994042,
+                  "margin": 0.6666666666666667,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 28,
+                  "target_jaccard": 1.0
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.5,
+              "recall_at_10": 0.875,
+              "recall_at_5": 0.75,
+              "retrieval_accuracy": 0.5,
+              "top1_accuracy": 0.5
+            },
+            "graph_only": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 0.75,
+              "mean_best_impostor_jaccard": 0.041666666666666664,
+              "mean_margin": 0.14583333333333334,
+              "mean_query_latency_ms": 833.4251006251634,
+              "mean_retrieved_active_neurons": 1.125,
+              "mean_target_jaccard": 0.1875,
+              "mrr": 0.35520341318038684,
+              "p95_query_latency_ms": 886.4256287510216,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 1,
+                  "latency_ms": 894.548616000975,
+                  "margin": 0.0,
+                  "rank": 2,
+                  "reciprocal_rank": 0.5,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 4,
+                  "latency_ms": 805.1135140012775,
+                  "margin": 1.0,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 4,
+                  "target_jaccard": 1.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 8,
+                  "latency_ms": 802.4024719998124,
+                  "margin": 0.0,
+                  "rank": 9,
+                  "reciprocal_rank": 0.1111111111111111,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 12,
+                  "latency_ms": 802.1447769988299,
+                  "margin": 0.0,
+                  "rank": 13,
+                  "reciprocal_rank": 0.07692307692307693,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 15,
+                  "latency_ms": 813.0551649992412,
+                  "margin": 0.0,
+                  "rank": 16,
+                  "reciprocal_rank": 0.0625,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 15,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 18,
+                  "latency_ms": 832.4117859992839,
+                  "margin": 0.0,
+                  "rank": 19,
+                  "reciprocal_rank": 0.05263157894736842,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 25,
+                  "latency_ms": 846.3843940007791,
+                  "margin": 0.0,
+                  "rank": 26,
+                  "reciprocal_rank": 0.038461538461538464,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 25,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 28,
+                  "latency_ms": 871.340081001108,
+                  "margin": 0.16666666666666669,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 28,
+                  "target_jaccard": 0.5
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.25,
+              "recall_at_10": 0.5,
+              "recall_at_5": 0.375,
+              "retrieval_accuracy": 0.25,
+              "top1_accuracy": 0.25
+            },
+            "partial_sql_40": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 1.0,
+              "mean_best_impostor_jaccard": 0.3125,
+              "mean_margin": -0.27083333333333337,
+              "mean_query_latency_ms": 831.1445964995983,
+              "mean_retrieved_active_neurons": 0.875,
+              "mean_target_jaccard": 0.041666666666666664,
+              "mrr": 0.10645766377540826,
+              "p95_query_latency_ms": 893.772836349126,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 1.0,
+                  "episode_index": 1,
+                  "latency_ms": 810.524317999807,
+                  "margin": -1.0,
+                  "rank": 17,
+                  "reciprocal_rank": 0.058823529411764705,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 4,
+                  "latency_ms": 918.9300589987397,
+                  "margin": 0.0,
+                  "rank": 5,
+                  "reciprocal_rank": 0.2,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 4,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 1.0,
+                  "episode_index": 8,
+                  "latency_ms": 818.250877000537,
+                  "margin": -1.0,
+                  "rank": 14,
+                  "reciprocal_rank": 0.07142857142857142,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.5,
+                  "episode_index": 12,
+                  "latency_ms": 799.893630999577,
+                  "margin": -0.16666666666666669,
+                  "rank": 3,
+                  "reciprocal_rank": 0.3333333333333333,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.3333333333333333
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 15,
+                  "latency_ms": 823.9058729996032,
+                  "margin": 0.0,
+                  "rank": 16,
+                  "reciprocal_rank": 0.0625,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 15,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 18,
+                  "latency_ms": 805.653531999269,
+                  "margin": 0.0,
+                  "rank": 19,
+                  "reciprocal_rank": 0.05263157894736842,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 25,
+                  "latency_ms": 824.9462019994098,
+                  "margin": 0.0,
+                  "rank": 26,
+                  "reciprocal_rank": 0.038461538461538464,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 25,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 28,
+                  "latency_ms": 847.0522799998434,
+                  "margin": 0.0,
+                  "rank": 29,
+                  "reciprocal_rank": 0.034482758620689655,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 28,
+                  "target_jaccard": 0.0
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.0,
+              "recall_at_10": 0.25,
+              "recall_at_5": 0.25,
+              "retrieval_accuracy": 0.0,
+              "top1_accuracy": 0.0
+            },
+            "partial_sql_40_plus_graph": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 0.875,
+              "mean_best_impostor_jaccard": 0.1125,
+              "mean_margin": -0.07083333333333333,
+              "mean_query_latency_ms": 833.6819345004187,
+              "mean_retrieved_active_neurons": 1.25,
+              "mean_target_jaccard": 0.041666666666666664,
+              "mrr": 0.24757215554912923,
+              "p95_query_latency_ms": 882.794350500717,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 1,
+                  "latency_ms": 807.446845999948,
+                  "margin": 0.0,
+                  "rank": 2,
+                  "reciprocal_rank": 0.5,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 4,
+                  "latency_ms": 892.358545001116,
+                  "margin": 0.0,
+                  "rank": 5,
+                  "reciprocal_rank": 0.2,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 4,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.5,
+                  "episode_index": 8,
+                  "latency_ms": 812.2511350011337,
+                  "margin": -0.5,
+                  "rank": 14,
+                  "reciprocal_rank": 0.07142857142857142,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.4,
+                  "episode_index": 12,
+                  "latency_ms": 832.7309890009928,
+                  "margin": -0.4,
+                  "rank": 18,
+                  "reciprocal_rank": 0.05555555555555555,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 15,
+                  "latency_ms": 810.1793080004427,
+                  "margin": 0.0,
+                  "rank": 16,
+                  "reciprocal_rank": 0.0625,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 15,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 18,
+                  "latency_ms": 792.9757029996836,
+                  "margin": 0.0,
+                  "rank": 19,
+                  "reciprocal_rank": 0.05263157894736842,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 25,
+                  "latency_ms": 865.0322749999759,
+                  "margin": 0.0,
+                  "rank": 26,
+                  "reciprocal_rank": 0.038461538461538464,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 25,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 28,
+                  "latency_ms": 856.4806750000571,
+                  "margin": 0.3333333333333333,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 28,
+                  "target_jaccard": 0.3333333333333333
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.125,
+              "recall_at_10": 0.375,
+              "recall_at_5": 0.375,
+              "retrieval_accuracy": 0.125,
+              "top1_accuracy": 0.125
+            },
+            "text_only": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 0.75,
+              "mean_best_impostor_jaccard": 0.37916666666666665,
+              "mean_margin": -0.23333333333333334,
+              "mean_query_latency_ms": 851.126857750387,
+              "mean_retrieved_active_neurons": 2.625,
+              "mean_target_jaccard": 0.14583333333333331,
+              "mrr": 0.3235660173160173,
+              "p95_query_latency_ms": 924.6362698006124,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 0.5,
+                  "episode_index": 1,
+                  "latency_ms": 830.5494380001619,
+                  "margin": -0.5,
+                  "rank": 4,
+                  "reciprocal_rank": 0.25,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.2,
+                  "episode_index": 4,
+                  "latency_ms": 947.8338120006811,
+                  "margin": 0.1333333333333333,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 4,
+                  "target_jaccard": 0.3333333333333333
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 8,
+                  "latency_ms": 821.2553440007468,
+                  "margin": 0.0,
+                  "rank": 9,
+                  "reciprocal_rank": 0.1111111111111111,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.4,
+                  "episode_index": 12,
+                  "latency_ms": 828.6860890002572,
+                  "margin": 0.09999999999999998,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.5
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 15,
+                  "latency_ms": 813.7330080007814,
+                  "margin": -0.3333333333333333,
+                  "rank": 18,
+                  "reciprocal_rank": 0.05555555555555555,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 15,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.25,
+                  "episode_index": 18,
+                  "latency_ms": 881.5551200004847,
+                  "margin": -0.25,
+                  "rank": 21,
+                  "reciprocal_rank": 0.047619047619047616,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.75,
+                  "episode_index": 25,
+                  "latency_ms": 834.6934370001691,
+                  "margin": -0.4166666666666667,
+                  "rank": 11,
+                  "reciprocal_rank": 0.09090909090909091,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 25,
+                  "target_jaccard": 0.3333333333333333
+                },
+                {
+                  "best_impostor_jaccard": 0.6,
+                  "episode_index": 28,
+                  "latency_ms": 850.7086139998137,
+                  "margin": -0.6,
+                  "rank": 30,
+                  "reciprocal_rank": 0.03333333333333333,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 28,
+                  "target_jaccard": 0.0
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.25,
+              "recall_at_10": 0.5,
+              "recall_at_5": 0.375,
+              "retrieval_accuracy": 0.25,
+              "top1_accuracy": 0.25
+            }
+          },
+          "corpus": "diverse_entities",
+          "distinct_ca3_assemblies": 18,
+          "distinct_graph_entities": 60,
+          "distinct_graph_relations": 16,
+          "distinct_input_signatures": 30,
+          "encoding_wall_seconds": 29.412508897999942,
+          "engram_fraction": 1.0,
+          "episodes_per_second": 1.019974192070368,
+          "evaluation_wall_seconds": 33.35717968600147,
+          "mean_ca3_assembly_size": 1.8333333333333333,
+          "nonempty_distinct_ca3_assemblies": 17,
+          "peak_rss_mb": 263.1171875,
+          "processed_episode_events": 30,
+          "seed": 0,
+          "stored_episode_records": 30,
+          "unique_engram_count": 30
+        }
+      ]
+    }
+  },
+  "run_id": "20261002T165135_638431Z",
+  "run_wall_seconds": 63.6992103499997,
+  "sample_size": 8,
+  "seed_runs": [
+    {
+      "checkpoints": {
+        "30": {
+          "conditions": {
+            "full_multimodal": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 0.5,
+              "mean_best_impostor_jaccard": 0.38749999999999996,
+              "mean_margin": 0.20416666666666672,
+              "mean_query_latency_ms": 818.7515932497718,
+              "mean_retrieved_active_neurons": 2.875,
+              "mean_target_jaccard": 0.5916666666666666,
+              "mrr": 0.6517857142857143,
+              "p95_query_latency_ms": 851.7301891497482,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 1,
+                  "latency_ms": 769.1872260002128,
+                  "margin": -0.3333333333333333,
+                  "rank": 6,
+                  "reciprocal_rank": 0.16666666666666666,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 4,
+                  "latency_ms": 801.5870310009632,
+                  "margin": 1.0,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 4,
+                  "target_jaccard": 1.0
+                },
+                {
+                  "best_impostor_jaccard": 0.6666666666666666,
+                  "episode_index": 8,
+                  "latency_ms": 826.7134359994088,
+                  "margin": -0.6666666666666666,
+                  "rank": 21,
+                  "reciprocal_rank": 0.047619047619047616,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.6,
+                  "episode_index": 12,
+                  "latency_ms": 832.4417960011488,
+                  "margin": -0.19999999999999996,
+                  "rank": 2,
+                  "reciprocal_rank": 0.5,
+                  "retrieved_active_neurons": 5,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.4
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 15,
+                  "latency_ms": 831.8754509982682,
+                  "margin": 0.6666666666666667,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 15,
+                  "target_jaccard": 1.0
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 18,
+                  "latency_ms": 795.155474999774,
+                  "margin": 0.0,
+                  "rank": 2,
+                  "reciprocal_rank": 0.5,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.3333333333333333
+                },
+                {
+                  "best_impostor_jaccard": 0.5,
+                  "episode_index": 25,
+                  "latency_ms": 862.116246998994,
+                  "margin": 0.5,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 25,
+                  "target_jaccard": 1.0
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 28,
+                  "latency_ms": 830.9360839994042,
+                  "margin": 0.6666666666666667,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 28,
+                  "target_jaccard": 1.0
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.5,
+              "recall_at_10": 0.875,
+              "recall_at_5": 0.75,
+              "retrieval_accuracy": 0.5,
+              "top1_accuracy": 0.5
+            },
+            "graph_only": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 0.75,
+              "mean_best_impostor_jaccard": 0.041666666666666664,
+              "mean_margin": 0.14583333333333334,
+              "mean_query_latency_ms": 833.4251006251634,
+              "mean_retrieved_active_neurons": 1.125,
+              "mean_target_jaccard": 0.1875,
+              "mrr": 0.35520341318038684,
+              "p95_query_latency_ms": 886.4256287510216,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 1,
+                  "latency_ms": 894.548616000975,
+                  "margin": 0.0,
+                  "rank": 2,
+                  "reciprocal_rank": 0.5,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 4,
+                  "latency_ms": 805.1135140012775,
+                  "margin": 1.0,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 4,
+                  "target_jaccard": 1.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 8,
+                  "latency_ms": 802.4024719998124,
+                  "margin": 0.0,
+                  "rank": 9,
+                  "reciprocal_rank": 0.1111111111111111,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 12,
+                  "latency_ms": 802.1447769988299,
+                  "margin": 0.0,
+                  "rank": 13,
+                  "reciprocal_rank": 0.07692307692307693,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 15,
+                  "latency_ms": 813.0551649992412,
+                  "margin": 0.0,
+                  "rank": 16,
+                  "reciprocal_rank": 0.0625,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 15,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 18,
+                  "latency_ms": 832.4117859992839,
+                  "margin": 0.0,
+                  "rank": 19,
+                  "reciprocal_rank": 0.05263157894736842,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 25,
+                  "latency_ms": 846.3843940007791,
+                  "margin": 0.0,
+                  "rank": 26,
+                  "reciprocal_rank": 0.038461538461538464,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 25,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 28,
+                  "latency_ms": 871.340081001108,
+                  "margin": 0.16666666666666669,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 28,
+                  "target_jaccard": 0.5
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.25,
+              "recall_at_10": 0.5,
+              "recall_at_5": 0.375,
+              "retrieval_accuracy": 0.25,
+              "top1_accuracy": 0.25
+            },
+            "partial_sql_40": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 1.0,
+              "mean_best_impostor_jaccard": 0.3125,
+              "mean_margin": -0.27083333333333337,
+              "mean_query_latency_ms": 831.1445964995983,
+              "mean_retrieved_active_neurons": 0.875,
+              "mean_target_jaccard": 0.041666666666666664,
+              "mrr": 0.10645766377540826,
+              "p95_query_latency_ms": 893.772836349126,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 1.0,
+                  "episode_index": 1,
+                  "latency_ms": 810.524317999807,
+                  "margin": -1.0,
+                  "rank": 17,
+                  "reciprocal_rank": 0.058823529411764705,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 4,
+                  "latency_ms": 918.9300589987397,
+                  "margin": 0.0,
+                  "rank": 5,
+                  "reciprocal_rank": 0.2,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 4,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 1.0,
+                  "episode_index": 8,
+                  "latency_ms": 818.250877000537,
+                  "margin": -1.0,
+                  "rank": 14,
+                  "reciprocal_rank": 0.07142857142857142,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.5,
+                  "episode_index": 12,
+                  "latency_ms": 799.893630999577,
+                  "margin": -0.16666666666666669,
+                  "rank": 3,
+                  "reciprocal_rank": 0.3333333333333333,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.3333333333333333
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 15,
+                  "latency_ms": 823.9058729996032,
+                  "margin": 0.0,
+                  "rank": 16,
+                  "reciprocal_rank": 0.0625,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 15,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 18,
+                  "latency_ms": 805.653531999269,
+                  "margin": 0.0,
+                  "rank": 19,
+                  "reciprocal_rank": 0.05263157894736842,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 25,
+                  "latency_ms": 824.9462019994098,
+                  "margin": 0.0,
+                  "rank": 26,
+                  "reciprocal_rank": 0.038461538461538464,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 25,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 28,
+                  "latency_ms": 847.0522799998434,
+                  "margin": 0.0,
+                  "rank": 29,
+                  "reciprocal_rank": 0.034482758620689655,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 28,
+                  "target_jaccard": 0.0
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.0,
+              "recall_at_10": 0.25,
+              "recall_at_5": 0.25,
+              "retrieval_accuracy": 0.0,
+              "top1_accuracy": 0.0
+            },
+            "partial_sql_40_plus_graph": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 0.875,
+              "mean_best_impostor_jaccard": 0.1125,
+              "mean_margin": -0.07083333333333333,
+              "mean_query_latency_ms": 833.6819345004187,
+              "mean_retrieved_active_neurons": 1.25,
+              "mean_target_jaccard": 0.041666666666666664,
+              "mrr": 0.24757215554912923,
+              "p95_query_latency_ms": 882.794350500717,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 1,
+                  "latency_ms": 807.446845999948,
+                  "margin": 0.0,
+                  "rank": 2,
+                  "reciprocal_rank": 0.5,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 4,
+                  "latency_ms": 892.358545001116,
+                  "margin": 0.0,
+                  "rank": 5,
+                  "reciprocal_rank": 0.2,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 4,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.5,
+                  "episode_index": 8,
+                  "latency_ms": 812.2511350011337,
+                  "margin": -0.5,
+                  "rank": 14,
+                  "reciprocal_rank": 0.07142857142857142,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.4,
+                  "episode_index": 12,
+                  "latency_ms": 832.7309890009928,
+                  "margin": -0.4,
+                  "rank": 18,
+                  "reciprocal_rank": 0.05555555555555555,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 15,
+                  "latency_ms": 810.1793080004427,
+                  "margin": 0.0,
+                  "rank": 16,
+                  "reciprocal_rank": 0.0625,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 15,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 18,
+                  "latency_ms": 792.9757029996836,
+                  "margin": 0.0,
+                  "rank": 19,
+                  "reciprocal_rank": 0.05263157894736842,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 25,
+                  "latency_ms": 865.0322749999759,
+                  "margin": 0.0,
+                  "rank": 26,
+                  "reciprocal_rank": 0.038461538461538464,
+                  "retrieved_active_neurons": 0,
+                  "target_engram_id": 25,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 28,
+                  "latency_ms": 856.4806750000571,
+                  "margin": 0.3333333333333333,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 28,
+                  "target_jaccard": 0.3333333333333333
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.125,
+              "recall_at_10": 0.375,
+              "recall_at_5": 0.375,
+              "retrieval_accuracy": 0.125,
+              "top1_accuracy": 0.125
+            },
+            "text_only": {
+              "candidate_engram_count": 30,
+              "false_retrieval_rate": 0.75,
+              "mean_best_impostor_jaccard": 0.37916666666666665,
+              "mean_margin": -0.23333333333333334,
+              "mean_query_latency_ms": 851.126857750387,
+              "mean_retrieved_active_neurons": 2.625,
+              "mean_target_jaccard": 0.14583333333333331,
+              "mrr": 0.3235660173160173,
+              "p95_query_latency_ms": 924.6362698006124,
+              "per_query": [
+                {
+                  "best_impostor_jaccard": 0.5,
+                  "episode_index": 1,
+                  "latency_ms": 830.5494380001619,
+                  "margin": -0.5,
+                  "rank": 4,
+                  "reciprocal_rank": 0.25,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 1,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.2,
+                  "episode_index": 4,
+                  "latency_ms": 947.8338120006811,
+                  "margin": 0.1333333333333333,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 3,
+                  "target_engram_id": 4,
+                  "target_jaccard": 0.3333333333333333
+                },
+                {
+                  "best_impostor_jaccard": 0.0,
+                  "episode_index": 8,
+                  "latency_ms": 821.2553440007468,
+                  "margin": 0.0,
+                  "rank": 9,
+                  "reciprocal_rank": 0.1111111111111111,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 8,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.4,
+                  "episode_index": 12,
+                  "latency_ms": 828.6860890002572,
+                  "margin": 0.09999999999999998,
+                  "rank": 1,
+                  "reciprocal_rank": 1.0,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 12,
+                  "target_jaccard": 0.5
+                },
+                {
+                  "best_impostor_jaccard": 0.3333333333333333,
+                  "episode_index": 15,
+                  "latency_ms": 813.7330080007814,
+                  "margin": -0.3333333333333333,
+                  "rank": 18,
+                  "reciprocal_rank": 0.05555555555555555,
+                  "retrieved_active_neurons": 1,
+                  "target_engram_id": 15,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.25,
+                  "episode_index": 18,
+                  "latency_ms": 881.5551200004847,
+                  "margin": -0.25,
+                  "rank": 21,
+                  "reciprocal_rank": 0.047619047619047616,
+                  "retrieved_active_neurons": 2,
+                  "target_engram_id": 18,
+                  "target_jaccard": 0.0
+                },
+                {
+                  "best_impostor_jaccard": 0.75,
+                  "episode_index": 25,
+                  "latency_ms": 834.6934370001691,
+                  "margin": -0.4166666666666667,
+                  "rank": 11,
+                  "reciprocal_rank": 0.09090909090909091,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 25,
+                  "target_jaccard": 0.3333333333333333
+                },
+                {
+                  "best_impostor_jaccard": 0.6,
+                  "episode_index": 28,
+                  "latency_ms": 850.7086139998137,
+                  "margin": -0.6,
+                  "rank": 30,
+                  "reciprocal_rank": 0.03333333333333333,
+                  "retrieved_active_neurons": 4,
+                  "target_engram_id": 28,
+                  "target_jaccard": 0.0
+                }
+              ],
+              "query_count": 8,
+              "recall_at_1": 0.25,
+              "recall_at_10": 0.5,
+              "recall_at_5": 0.375,
+              "retrieval_accuracy": 0.25,
+              "top1_accuracy": 0.25
+            }
+          },
+          "corpus": "diverse_entities",
+          "distinct_ca3_assemblies": 18,
+          "distinct_graph_entities": 60,
+          "distinct_graph_relations": 16,
+          "distinct_input_signatures": 30,
+          "encoding_wall_seconds": 29.412508897999942,
+          "engram_fraction": 1.0,
+          "episodes_per_second": 1.019974192070368,
+          "evaluation_wall_seconds": 33.35717968600147,
+          "mean_ca3_assembly_size": 1.8333333333333333,
+          "nonempty_distinct_ca3_assemblies": 17,
+          "peak_rss_mb": 263.1171875,
+          "processed_episode_events": 30,
+          "seed": 0,
+          "stored_episode_records": 30,
+          "unique_engram_count": 30
+        }
+      },
+      "seed": 0
+    }
+  ],
+  "seeds": [
+    0
+  ],
+  "sizes": [
+    30
+  ],
+  "source_sha256": "fe803d56c9d040bfa17f1f3839f282935a3f7f9fe36255e812b5cc7b6792bf53",
+  "spike_trace_storage_enabled": false,
+  "text_use_pretrained": false,
+  "timestamp_utc": "2026-10-02T16:52:39.329406+00:00",
+  "use_text": true
+}

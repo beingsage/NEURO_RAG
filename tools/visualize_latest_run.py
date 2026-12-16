@@ -13,7 +13,7 @@ import math
 import sys
 
 try:
-    import matplotlib.pyplot as pltgh
+    import matplotlib.pyplot as plt
     import seaborn as sns
     import numpy as np
 except Exception as e:  # pragma: no cover - plotting requires deps

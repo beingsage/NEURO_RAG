@@ -1,0 +1,30 @@
+{
+  "manifest": {
+    "ca3_neuron_backend": "numpy",
+    "candidate_count": 1,
+    "claim_boundary": "one-candidate rank is trivial; this checks fit, CA3 retrieval, and adapter wiring, not retrieval quality or public benchmark performance",
+    "evidence_class": "synthetic adapter integration smoke only",
+    "git_revision": "10c03ed",
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "python_version": "3.13.13",
+    "query_count": 1,
+    "seed": 0,
+    "source_sha256": {
+      "benchmark.py": "f2b721f7fd10e180f031c05fc27acdc848b2ae895ff5f6e4996338e27d558ce1",
+      "spiking_multimodal_memory.py": "9e751064224058a1e7ff617c1cb4636a9b0eebab97b752219f71c9a5e09e1f57",
+      "tools/run_neural_adapter_smoke.py": "2f3fc17cd2d16eaae33d57365ab099cb13af73f0795a2eea9ad83a2f8c77a897"
+    },
+    "timestamp_utc": "2026-10-08T19:10:50.667544+00:00"
+  },
+  "result": {
+    "ca3_spike_events": 258,
+    "candidate_readout_count": 1,
+    "candidate_source_records_used": false,
+    "fit_seconds": 17.592171709000468,
+    "query_latency_ms": 3665.5626259998826,
+    "status": "SMOKE_ONLY",
+    "synaptic_current_evaluations": 2160747,
+    "target_rank": 1,
+    "wall_seconds": 21.26441740500013
+  }
+}

@@ -1,0 +1,514 @@
+{
+  "candidate_count": 8,
+  "free_recall": {
+    "adjacent_transition_rate": 0.5714285714285714,
+    "lag_crp": {
+      "-1": {
+        "available_transitions": 4,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "-2": {
+        "available_transitions": 4,
+        "observed_transitions": 2,
+        "probability": 0.5
+      },
+      "-3": {
+        "available_transitions": 2,
+        "observed_transitions": 1,
+        "probability": 0.5
+      },
+      "-4": {
+        "available_transitions": 1,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "-5": {
+        "available_transitions": 1,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "-6": {
+        "available_transitions": 1,
+        "observed_transitions": 1,
+        "probability": 1.0
+      },
+      "-7": {
+        "available_transitions": 1,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "1": {
+        "available_transitions": 10,
+        "observed_transitions": 8,
+        "probability": 0.8
+      },
+      "2": {
+        "available_transitions": 8,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "3": {
+        "available_transitions": 8,
+        "observed_transitions": 1,
+        "probability": 0.125
+      },
+      "4": {
+        "available_transitions": 7,
+        "observed_transitions": 1,
+        "probability": 0.14285714285714285
+      },
+      "5": {
+        "available_transitions": 5,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "6": {
+        "available_transitions": 3,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "7": {
+        "available_transitions": 1,
+        "observed_transitions": 0,
+        "probability": 0.0
+      }
+    },
+    "mean_absolute_lag": 2.0,
+    "sequences": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        5,
+        6
+      ],
+      [
+        4,
+        1,
+        2,
+        3,
+        7,
+        5,
+        6,
+        0
+      ]
+    ],
+    "start_indices": [
+      0,
+      4
+    ],
+    "transition_count": 14,
+    "transitions": [
+      {
+        "eligible_count": 7,
+        "from_episode_index": 0,
+        "lag": 1,
+        "to_episode_index": 1
+      },
+      {
+        "eligible_count": 6,
+        "from_episode_index": 1,
+        "lag": 1,
+        "to_episode_index": 2
+      },
+      {
+        "eligible_count": 5,
+        "from_episode_index": 2,
+        "lag": 1,
+        "to_episode_index": 3
+      },
+      {
+        "eligible_count": 4,
+        "from_episode_index": 3,
+        "lag": 1,
+        "to_episode_index": 4
+      },
+      {
+        "eligible_count": 3,
+        "from_episode_index": 4,
+        "lag": 3,
+        "to_episode_index": 7
+      },
+      {
+        "eligible_count": 2,
+        "from_episode_index": 7,
+        "lag": -2,
+        "to_episode_index": 5
+      },
+      {
+        "eligible_count": 1,
+        "from_episode_index": 5,
+        "lag": 1,
+        "to_episode_index": 6
+      },
+      {
+        "eligible_count": 7,
+        "from_episode_index": 4,
+        "lag": -3,
+        "to_episode_index": 1
+      },
+      {
+        "eligible_count": 6,
+        "from_episode_index": 1,
+        "lag": 1,
+        "to_episode_index": 2
+      },
+      {
+        "eligible_count": 5,
+        "from_episode_index": 2,
+        "lag": 1,
+        "to_episode_index": 3
+      },
+      {
+        "eligible_count": 4,
+        "from_episode_index": 3,
+        "lag": 4,
+        "to_episode_index": 7
+      },
+      {
+        "eligible_count": 3,
+        "from_episode_index": 7,
+        "lag": -2,
+        "to_episode_index": 5
+      },
+      {
+        "eligible_count": 2,
+        "from_episode_index": 5,
+        "lag": 1,
+        "to_episode_index": 6
+      },
+      {
+        "eligible_count": 1,
+        "from_episode_index": 6,
+        "lag": -6,
+        "to_episode_index": 0
+      }
+    ]
+  },
+  "free_recall_adjacent_transition_delta": 0.21428571428571425,
+  "mrr_delta": 0.2962585034013607,
+  "protocol": "preceding-event context snapshot; context-only CA3 cue; episode-assembly Jaccard ranking; sequential and shuffled context-to-episode free-recall lag-CRP diagnostic",
+  "query_count": 7,
+  "sequential_context": {
+    "mean_absolute_next-item_lag_error": 1.7142857142857142,
+    "mrr": 0.6238095238095239,
+    "recall_at_1": 0.42857142857142855,
+    "top1_lag_counts": {
+      "-1": 1,
+      "-3": 1,
+      "-4": 1,
+      "0": 1,
+      "1": 3
+    }
+  },
+  "sequential_queries": [
+    {
+      "cue_episode_index": 0,
+      "lag": 1,
+      "predicted_episode_index": 1,
+      "rank": 1,
+      "target_episode_index": 1
+    },
+    {
+      "cue_episode_index": 1,
+      "lag": 1,
+      "predicted_episode_index": 2,
+      "rank": 1,
+      "target_episode_index": 2
+    },
+    {
+      "cue_episode_index": 2,
+      "lag": -1,
+      "predicted_episode_index": 1,
+      "rank": 2,
+      "target_episode_index": 3
+    },
+    {
+      "cue_episode_index": 3,
+      "lag": 0,
+      "predicted_episode_index": 3,
+      "rank": 3,
+      "target_episode_index": 4
+    },
+    {
+      "cue_episode_index": 4,
+      "lag": -3,
+      "predicted_episode_index": 1,
+      "rank": 3,
+      "target_episode_index": 5
+    },
+    {
+      "cue_episode_index": 5,
+      "lag": -4,
+      "predicted_episode_index": 1,
+      "rank": 5,
+      "target_episode_index": 6
+    },
+    {
+      "cue_episode_index": 6,
+      "lag": 1,
+      "predicted_episode_index": 7,
+      "rank": 1,
+      "target_episode_index": 7
+    }
+  ],
+  "shuffled_context_control": {
+    "mean_absolute_next-item_lag_error": 3.142857142857143,
+    "mrr": 0.32755102040816325,
+    "recall_at_1": 0.0,
+    "top1_lag_counts": {
+      "-1": 1,
+      "-2": 1,
+      "-4": 1,
+      "-5": 1,
+      "0": 1,
+      "3": 1,
+      "4": 1
+    }
+  },
+  "shuffled_free_recall_control": {
+    "adjacent_transition_rate": 0.35714285714285715,
+    "lag_crp": {
+      "-1": {
+        "available_transitions": 7,
+        "observed_transitions": 2,
+        "probability": 0.2857142857142857
+      },
+      "-2": {
+        "available_transitions": 5,
+        "observed_transitions": 2,
+        "probability": 0.4
+      },
+      "-3": {
+        "available_transitions": 3,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "-4": {
+        "available_transitions": 2,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "-5": {
+        "available_transitions": 2,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "-6": {
+        "available_transitions": 2,
+        "observed_transitions": 2,
+        "probability": 1.0
+      },
+      "-7": {
+        "available_transitions": 1,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "1": {
+        "available_transitions": 7,
+        "observed_transitions": 3,
+        "probability": 0.42857142857142855
+      },
+      "2": {
+        "available_transitions": 7,
+        "observed_transitions": 2,
+        "probability": 0.2857142857142857
+      },
+      "3": {
+        "available_transitions": 7,
+        "observed_transitions": 2,
+        "probability": 0.2857142857142857
+      },
+      "4": {
+        "available_transitions": 6,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "5": {
+        "available_transitions": 4,
+        "observed_transitions": 1,
+        "probability": 0.25
+      },
+      "6": {
+        "available_transitions": 2,
+        "observed_transitions": 0,
+        "probability": 0.0
+      },
+      "7": {
+        "available_transitions": 1,
+        "observed_transitions": 0,
+        "probability": 0.0
+      }
+    },
+    "mean_absolute_lag": 2.5714285714285716,
+    "sequences": [
+      [
+        0,
+        1,
+        3,
+        2,
+        7,
+        5,
+        6,
+        4
+      ],
+      [
+        4,
+        7,
+        1,
+        3,
+        2,
+        5,
+        6,
+        0
+      ]
+    ],
+    "start_indices": [
+      0,
+      4
+    ],
+    "transition_count": 14,
+    "transitions": [
+      {
+        "eligible_count": 7,
+        "from_episode_index": 0,
+        "lag": 1,
+        "to_episode_index": 1
+      },
+      {
+        "eligible_count": 6,
+        "from_episode_index": 1,
+        "lag": 2,
+        "to_episode_index": 3
+      },
+      {
+        "eligible_count": 5,
+        "from_episode_index": 3,
+        "lag": -1,
+        "to_episode_index": 2
+      },
+      {
+        "eligible_count": 4,
+        "from_episode_index": 2,
+        "lag": 5,
+        "to_episode_index": 7
+      },
+      {
+        "eligible_count": 3,
+        "from_episode_index": 7,
+        "lag": -2,
+        "to_episode_index": 5
+      },
+      {
+        "eligible_count": 2,
+        "from_episode_index": 5,
+        "lag": 1,
+        "to_episode_index": 6
+      },
+      {
+        "eligible_count": 1,
+        "from_episode_index": 6,
+        "lag": -2,
+        "to_episode_index": 4
+      },
+      {
+        "eligible_count": 7,
+        "from_episode_index": 4,
+        "lag": 3,
+        "to_episode_index": 7
+      },
+      {
+        "eligible_count": 6,
+        "from_episode_index": 7,
+        "lag": -6,
+        "to_episode_index": 1
+      },
+      {
+        "eligible_count": 5,
+        "from_episode_index": 1,
+        "lag": 2,
+        "to_episode_index": 3
+      },
+      {
+        "eligible_count": 4,
+        "from_episode_index": 3,
+        "lag": -1,
+        "to_episode_index": 2
+      },
+      {
+        "eligible_count": 3,
+        "from_episode_index": 2,
+        "lag": 3,
+        "to_episode_index": 5
+      },
+      {
+        "eligible_count": 2,
+        "from_episode_index": 5,
+        "lag": 1,
+        "to_episode_index": 6
+      },
+      {
+        "eligible_count": 1,
+        "from_episode_index": 6,
+        "lag": -6,
+        "to_episode_index": 0
+      }
+    ]
+  },
+  "shuffled_queries": [
+    {
+      "cue_episode_index": 0,
+      "lag": 3,
+      "predicted_episode_index": 3,
+      "rank": 4,
+      "target_episode_index": 1
+    },
+    {
+      "cue_episode_index": 1,
+      "lag": 0,
+      "predicted_episode_index": 1,
+      "rank": 2,
+      "target_episode_index": 2
+    },
+    {
+      "cue_episode_index": 2,
+      "lag": -1,
+      "predicted_episode_index": 1,
+      "rank": 2,
+      "target_episode_index": 3
+    },
+    {
+      "cue_episode_index": 3,
+      "lag": 4,
+      "predicted_episode_index": 7,
+      "rank": 7,
+      "target_episode_index": 4
+    },
+    {
+      "cue_episode_index": 4,
+      "lag": -2,
+      "predicted_episode_index": 2,
+      "rank": 5,
+      "target_episode_index": 5
+    },
+    {
+      "cue_episode_index": 5,
+      "lag": -4,
+      "predicted_episode_index": 1,
+      "rank": 5,
+      "target_episode_index": 6
+    },
+    {
+      "cue_episode_index": 6,
+      "lag": -5,
+      "predicted_episode_index": 1,
+      "rank": 2,
+      "target_episode_index": 7
+    }
+  ],
+  "status": "DIAGNOSTIC_ONLY"
+}

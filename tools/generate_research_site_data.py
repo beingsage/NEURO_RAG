@@ -11,30 +11,17 @@ def stage_example():
     sql = {'age': 30, 'salary': 85000, 'city': 'NYC', 'role': 'Engineer', 'dept': 'AI'}
     graph = (0, 'WORKS_AT', 1)
     text = 'Alice works at Google'
-    prepared = mem._prepare_modalities(sql, graph, text, duration=10.0)
-    mem.dg.update(prepared['x_ec'], prepared['dg_active'])
-
-    mem.ca3.reset()
-    stage1_spikes = mem.ca3.run(10.0, prepared['ca3_inputs'], M=0.0)
-    stage1_active = mem.ca3.get_active_neurons(threshold=1)
-    familiar, match_idx = mem._compute_familiarity(stage1_active)
-    M = 1.0 if familiar else 2.0
-
-    stage2_spikes = mem.ca3.run(50.0, prepared['ca3_inputs'], M=M, apply_homeostasis=True)
-    stage2_active = mem.ca3.get_active_neurons(threshold=1)
-    mem.ca3.reinforce_assembly(stage2_active, prepared['ca3_inputs'], modulation=M)
-    mem._reinforce_dg_bridge(prepared['dg_active'], stage2_active, modulation=M)
-    replay_spikes = mem.ca3.run(5.0, prepared['ca3_inputs'], M=0.0, apply_homeostasis=False)
-    stage2_replay_active = mem.ca3.get_active_neurons(threshold=1)
+    result = mem.encode_episode(sql, graph, text=text, consolidate=True)
 
     return {
         'input': {'sql': sql, 'graph': graph, 'text': text},
-        'energy': float(prepared['energy']),
-        'M': float(M),
-        'familiar': bool(familiar),
-        'stage1_ca3_active': sorted(stage1_active),
-        'stage2_ca3_active': sorted(stage2_active),
-        'stage2_replay_active': sorted(stage2_replay_active),
+        'energy': float(result['energy']),
+        'M_base': float(result['M_base']),
+        'M': float(result['M']),
+        'familiar': bool(result['familiar']),
+        'stage1_ca3_active': sorted(result['ca3_pre_activation']),
+        'stage2_ca3_active': sorted(result['ca3_plasticity_active']),
+        'stage2_replay_active': sorted(result['ca3_active']),
     }
 
 
@@ -136,6 +123,7 @@ def v6_data():
             'separation_top1': float(separation['separation_top1_accuracy']),
             'continuity_margin': float(continuity['continuity_margin_mean']),
             'continuity_links': float(continuity['link_consistency']),
+            'continuity_status': str(continuity['status']),
             'bridge_weight_delta': float(bridge_after - bridge_before),
             'homeostatic_offset_mean': float(homeostasis_after),
             'final_assembly_size': int(len(model.episode_records[-1].ca3_assembly)),

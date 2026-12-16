@@ -1,0 +1,34 @@
+{
+  "pass_criterion": "both trace and pairwise STDP have real > shuffled and a nonzero zero-delay difference",
+  "passed": true,
+  "per_mode_mean_delta_w": {
+    "arrival_time_pairwise": {
+      "random_delay": 0.5627721835392742,
+      "real": 1.1568689393473626,
+      "shuffled": -0.5,
+      "zero_delay": 0.9792684152511306
+    },
+    "eligibility_traces": {
+      "random_delay": 0.6490337170439829,
+      "real": 1.2771357111294956,
+      "shuffled": -0.5,
+      "zero_delay": 1.155600179339932
+    }
+  },
+  "random_delay_mean_delta_w": 0.6490337170439829,
+  "real_mean_delta_w": 1.2771357111294956,
+  "real_minus_random": 0.6281019940855127,
+  "real_minus_shuffled": 1.7771357111294956,
+  "real_minus_zero_delay": 0.12153553178956367,
+  "shuffled_mean_delta_w": -0.5,
+  "thresholds": {
+    "minimum_absolute_real_vs_zero_delay": 1e-09,
+    "minimum_real_minus_shuffled": 0.0,
+    "required_modes": [
+      "eligibility_traces",
+      "arrival_time_pairwise"
+    ]
+  },
+  "trials": 64,
+  "zero_delay_mean_delta_w": 1.155600179339932
+}

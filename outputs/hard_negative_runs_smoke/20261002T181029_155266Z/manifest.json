@@ -1,0 +1,48 @@
+{
+  "files": [
+    "episodes.jsonl",
+    "queries.jsonl",
+    "summary.json",
+    "summary.md"
+  ],
+  "metadata": {
+    "candidate_count": 60,
+    "candidate_protocol": "shared original episodes plus counterfactual edge reversal, relation, entity, and SQL field candidates",
+    "code_revision": "10c03ed",
+    "corpus_seed": 42,
+    "dataset": "synthetic-hard-negatives",
+    "episode_count": 12,
+    "evidence_scope": "synthetic engineering diagnostic only",
+    "full_split_evaluated": true,
+    "independent_cluster_count": 106,
+    "method_reproductions": {
+      "bm25": {
+        "approximation_status": "paper_standard",
+        "evidence_grade": "strong_standard_baseline",
+        "protocol": "Okapi BM25 over the shared candidate text; k1=1.5, b=0.75, Robertson-Sparck Jones IDF",
+        "reference": "https://doi.org/10.1561/1500000019",
+        "reproduction_status": "standard_baseline"
+      },
+      "dense_vector_rag": {
+        "approximation_status": "unigram_cosine_not_neural_dense_retrieval",
+        "evidence_grade": "weak_control",
+        "protocol": "exact cosine over unigram-count vectors; no learned dense encoder, ANN index, or RAG generation",
+        "reference": null,
+        "reproduction_status": "lexical_control"
+      }
+    },
+    "methods": [
+      "bm25",
+      "dense_vector_rag"
+    ],
+    "query_count": 106,
+    "relevance_protocol": "stable-ID gold labels; field/relation/entity queries may have multiple relevant original records",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "task": "synthetic hard-negative retrieval diagnostic"
+  },
+  "run_dir": "/media/sagesujal/DEV1/bytes/research/outputs/hard_negative_runs_smoke/20261002T181029_155266Z"
+}

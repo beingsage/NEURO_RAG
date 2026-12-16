@@ -1,0 +1,86 @@
+{
+  "evidence_status": {
+    "full_split_required": true,
+    "minimum_candidate_count": 0,
+    "minimum_independent_cluster_count": 10,
+    "minimum_query_count": 100,
+    "minimum_seed_count": 3,
+    "requires_public_dataset": true,
+    "status": "insufficient_for_strong_claims",
+    "task": "LoCoMo-10",
+    "warnings": [
+      "Method reproductions are still weak or approximate controls: dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval."
+    ],
+    "weak_method_names": [
+      "dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval"
+    ]
+  },
+  "files": [
+    "summary.json",
+    "summary.md"
+  ],
+  "metadata": {
+    "answerable_query_count": 1977,
+    "candidate_count_per_conversation": {
+      "conv-26": 19,
+      "conv-30": 19,
+      "conv-41": 32,
+      "conv-42": 29,
+      "conv-43": 29,
+      "conv-44": 28,
+      "conv-47": 31,
+      "conv-48": 30,
+      "conv-49": 25,
+      "conv-50": 30
+    },
+    "candidate_unit": "conversation session, relevant when it contains an annotated evidence dia_id",
+    "code_revision": "10c03ed",
+    "conversation_count": 10,
+    "dataset": "LoCoMo-10",
+    "dataset_repository": "https://github.com/snap-research/locomo",
+    "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "dataset_source": "https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json",
+    "dataset_version": "official locomo10.json artifact; checksum recorded per run",
+    "evaluation_source_sha256": "a12df5a5b5b7aa4fca066c23d05074873632b02cd5b04def2b613a41deae9bcf",
+    "evidence_status": {
+      "full_split_required": true,
+      "minimum_candidate_count": 0,
+      "minimum_independent_cluster_count": 10,
+      "minimum_query_count": 100,
+      "minimum_seed_count": 3,
+      "requires_public_dataset": true,
+      "status": "insufficient_for_strong_claims",
+      "task": "LoCoMo-10",
+      "warnings": [
+        "Method reproductions are still weak or approximate controls: dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval."
+      ],
+      "weak_method_names": [
+        "dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval"
+      ]
+    },
+    "granularity": "session",
+    "method_representations": {
+      "bm25": "BM25 over the same session text",
+      "dense_vector_rag": "exact cosine ranking over the same unigram-count session vectors",
+      "spiking_multimodal_memory": "full CA3 retrieval; text encoder uses deterministic character n-gram fallback"
+    },
+    "methods": [
+      "spiking_multimodal_memory",
+      "bm25",
+      "dense_vector_rag"
+    ],
+    "modality_track": "dialogue text plus released BLIP image captions",
+    "paper": "Maharana et al., ACL 2024, Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "query_count": 1986,
+    "query_limit": 0,
+    "raw_images_used": false,
+    "relevance_protocol": "LoCoMo QA evidence dialog IDs map to relevant stored session candidates; no answer text is given to retrievers",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "unanswerable_query_count": 9
+  },
+  "run_dir": "/media/sagesujal/DEV1/bytes/research/outputs/public_benchmarks/locomo/20261002T114010_796122Z"
+}

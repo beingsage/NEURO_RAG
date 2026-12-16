@@ -1,0 +1,38 @@
+{
+  "baseline_runs": [
+    {
+      "command": [
+        "/media/sagesujal/DEV1/bytes/research/.venv/bin/python",
+        "run_experiments.py",
+        "baseline-comparison",
+        "--corpus-size",
+        "8",
+        "--seeds",
+        "0",
+        "--cue-fraction",
+        "0.4",
+        "--output-root",
+        "outputs/large_scale_smoke/baseline/seed_0/corpus_8",
+        "--use-text"
+      ],
+      "corpus_size": 8,
+      "output_dir": "outputs/large_scale_smoke/baseline/seed_0/corpus_8",
+      "returncode": 0,
+      "seed": 0
+    }
+  ],
+  "capacity_checkpoints": [
+    100,
+    500,
+    1000
+  ],
+  "corpus_sizes": [
+    8
+  ],
+  "mode": "baseline",
+  "seeds": [
+    0
+  ],
+  "timestamp_utc": "2026-10-02T11:02:06.833222+00:00",
+  "use_text": true
+}

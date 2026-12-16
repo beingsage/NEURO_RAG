@@ -1,0 +1,386 @@
+{
+  "evaluations": {
+    "binding_index": {
+      "binding_index": {
+        "graph->sql": 0.24137931034482757,
+        "graph->text": 0.0,
+        "sql->graph": 250000.0,
+        "sql->text": 0.0,
+        "text->graph": 0.0,
+        "text->sql": 0.51440329218107
+      }
+    },
+    "cera": {
+      "cera_matrix": {
+        "graph": {
+          "sql": 0.0715909090909091,
+          "text": 0.0
+        },
+        "sql": {
+          "graph": 0.25,
+          "text": 0.0
+        },
+        "text": {
+          "graph": 0.0,
+          "sql": 0.14204545454545453
+        }
+      }
+    },
+    "encoder_reconstructibility": {
+      "age_abs_error": 0.4453742135943308,
+      "category_exact_match": true,
+      "decoded_row": {
+        "age": 30.44537421359433,
+        "city": "NYC",
+        "dept": "AI",
+        "role": "Engineer",
+        "salary": 86111.06597227867
+      },
+      "graph_delay_abs_error_ms": 0.0,
+      "graph_edge": [
+        0,
+        "WORKS_AT",
+        1
+      ],
+      "graph_expected_delay_ms": 3.0,
+      "graph_measured_delay_ms": 3.0,
+      "passed": true,
+      "salary_abs_error": 1111.0659722786659,
+      "sql_row": {
+        "age": 30,
+        "city": "NYC",
+        "dept": "AI",
+        "role": "Engineer",
+        "salary": 85000
+      }
+    },
+    "engram_stability": {
+      "coefficient_of_variation": 0.0833333333333333,
+      "engram_size_variance": 0.15999999999999998,
+      "mean_jaccard": 0.9600000000000002,
+      "mean_size": 4.2,
+      "passed": true,
+      "repeats": 10,
+      "std_jaccard": 0.07999999999999999
+    },
+    "multimodal_binding": {
+      "activation_delta": 4,
+      "control_ca3_active": 2,
+      "control_overlap": 0.0,
+      "control_sql_cue": {
+        "age": 58,
+        "city": "Austin",
+        "dept": "Ops",
+        "role": "Analyst",
+        "salary": 12500
+      },
+      "graph_metrics": {
+        "ca3_overlap_pct": 2.5,
+        "edge_accuracy": 0.0,
+        "graph_recon_top_overlap": 0.2,
+        "relation_accuracy": 1.0,
+        "relation_confidence": 0.2501942726185746,
+        "relation_prediction": "WORKS_AT",
+        "source_node_accuracy": 0.4,
+        "source_node_classification": 0.0,
+        "src_neurons_active": 2,
+        "structure_accuracy": 0.5333333333333333,
+        "target_node_accuracy": 0.2,
+        "target_node_classification": 0.0,
+        "temporal_delay_accuracy": 1.0,
+        "tgt_neurons_active": 1
+      },
+      "learned_ca3_active": 6,
+      "overlap_delta": 0.6666666666666666,
+      "partial_sql_cue": {
+        "age": 30,
+        "salary": 85000
+      },
+      "passed": true,
+      "relation_confidence": 0.250301479627973,
+      "relation_prediction": "WORKS_AT",
+      "target_episode_id": 0,
+      "target_overlap": 0.6666666666666666
+    },
+    "pattern_separation": {
+      "dg_jaccard_mean": 0.7058823529411764,
+      "input_jaccard_mean": 0.8362068965517242,
+      "passed": true,
+      "separation_gain_mean": 0.19381598793363503
+    },
+    "polychronous_binding": {
+      "arrival_count": 31,
+      "arrival_errors_ms": [
+        0.38272840396327634,
+        0.18578268062715786,
+        0.4807967685348169,
+        1.1787920211164087,
+        0.596999280632053,
+        0.9746242594709158,
+        0.7260470043659488,
+        0.9798515195130517,
+        0.0,
+        1.0859740429830538,
+        0.7526104771255606,
+        1.013679369356705,
+        0.5018732840925209,
+        1.3822143668492757,
+        0.2161676006465818,
+        0.3046049093164047,
+        0.46072856749731095,
+        1.0965040236145756,
+        0.3343960770306893,
+        0.6810544253682567,
+        1.2202383986045326,
+        0.8324078204267575,
+        1.1693749058415155,
+        0.12542571388799395,
+        0.7410011232616629,
+        0.8848502600299284,
+        1.0372652191004401,
+        1.281795336227765,
+        0.01574819146985007,
+        0.8733834349800089,
+        0.33862182086888204
+      ],
+      "coincidence": {
+        "within_0.5ms": 0.3548387096774194,
+        "within_1.0ms": 0.7096774193548387,
+        "within_2.0ms": 1.0
+      },
+      "gain_vs_random": 0.9778476407354965,
+      "gain_vs_zero": 0.07000512952400277,
+      "mean_abs_error_ms": 0.7050174615098033,
+      "passed": true,
+      "random_delay_mean_abs_error_ms": 0.6893996614146898,
+      "std_abs_error_ms": 0.3912723632749416,
+      "structured_arrival_count": 31,
+      "structured_mean_abs_error_ms": 0.7050174615098033,
+      "target_time_ms": 4.432135108185797,
+      "zero_delay_mean_abs_error_ms": 0.04935483870967742
+    },
+    "polychronous_binding_gain": {
+      "gain_vs_random": 1.061746233238795,
+      "gain_vs_zero": 0.07000512952400277,
+      "passed": true,
+      "random_delay_coincidence": {
+        "within_0.5ms": 0.25806451612903225,
+        "within_1.0ms": 0.7419354838709677,
+        "within_2.0ms": 1.0
+      },
+      "random_delay_mean_abs_error_ms": 0.7485496341256107,
+      "structured_coincidence": {
+        "within_0.5ms": 0.3548387096774194,
+        "within_1.0ms": 0.7096774193548387,
+        "within_2.0ms": 1.0
+      },
+      "structured_mean_abs_error_ms": 0.7050174615098033,
+      "zero_delay_coincidence": {
+        "within_0.5ms": 1.0,
+        "within_1.0ms": 1.0,
+        "within_2.0ms": 1.0
+      },
+      "zero_delay_mean_abs_error_ms": 0.04935483870967742
+    },
+    "stdp_causality": {
+      "passed": false,
+      "random_delay_mean_delta_w": 0.0,
+      "real_mean_delta_w": 0.0,
+      "real_minus_random": 0.0,
+      "real_minus_shuffled": 0.0,
+      "real_minus_zero_delay": 0.0,
+      "shuffled_mean_delta_w": 0.0,
+      "trials": 64,
+      "zero_delay_mean_delta_w": 0.0
+    },
+    "system_metrics": {
+      "architecture_purity": {
+        "ca3_input_count": 24,
+        "ca3_input_source_count": 1,
+        "ca3_input_sources": [
+          "dg"
+        ],
+        "dg_input_count": 24,
+        "pure_ec_dg_ca3": true,
+        "raw_modality_source_count": 3,
+        "raw_modality_sources": [
+          "sql",
+          "graph",
+          "text"
+        ]
+      },
+      "completion_curve": {
+        "curve": {
+          "0.2": 0.5952380952380952,
+          "0.4": 0.6994047619047619,
+          "0.6": 0.5798611111111112,
+          "0.8": 0.6116071428571428
+        },
+        "mean_completion": 0.6215277777777778
+      },
+      "continuity": {
+        "adjacent_overlap_mean": 0.7666666666666666,
+        "continuity_margin_mean": 0.11904761904761907,
+        "link_consistency": 0.75,
+        "non_adjacent_overlap_mean": 0.6476190476190475
+      },
+      "exact_lookup_text": "Alice works at Google",
+      "false_retrieval_rate": {
+        "false_retrieval_count": 3,
+        "false_retrieval_rate": 0.75,
+        "mean_best_impostor_overlap": 0.7991071428571428,
+        "mean_margin": 0.0,
+        "mean_target_overlap": 0.7991071428571428,
+        "num_records": 4
+      },
+      "graph_retrieval_accuracy": {
+        "ca3_overlap_pct": 2.5,
+        "edge_accuracy": 0.0,
+        "graph_recon_top_overlap": 0.2,
+        "relation_accuracy": 1.0,
+        "relation_confidence": 0.2501942726185746,
+        "relation_prediction": "WORKS_AT",
+        "source_node_accuracy": 0.4,
+        "source_node_classification": 0.0,
+        "src_neurons_active": 2,
+        "structure_accuracy": 0.5333333333333333,
+        "target_node_accuracy": 0.2,
+        "target_node_classification": 0.0,
+        "temporal_delay_accuracy": 1.0,
+        "tgt_neurons_active": 1
+      },
+      "interference": {
+        "mean_retention": 0.7991071428571428,
+        "newest_retention": 1.0,
+        "oldest_retention": 1.0,
+        "retention": [
+          1.0,
+          0.5714285714285714,
+          0.625,
+          1.0
+        ]
+      },
+      "modality_dropout": {
+        "best_score": 0.7991071428571428,
+        "best_subset": "sql+graph+text",
+        "mean_score": 0.5237244897959183,
+        "subset_scores": {
+          "graph": 0.09166666666666667,
+          "graph+text": 0.6479166666666667,
+          "sql": 0.6428571428571428,
+          "sql+graph": 0.6011904761904762,
+          "sql+graph+text": 0.7991071428571428,
+          "sql+text": 0.6666666666666666,
+          "text": 0.21666666666666667
+        },
+        "worst_score": 0.09166666666666667,
+        "worst_subset": "graph"
+      },
+      "num_episodes": 4,
+      "provenance": {
+        "ca3_assembly_size": 4,
+        "dg_assembly_size": 24,
+        "energy": 930000.0,
+        "engram_id": 0,
+        "episode_id": 0,
+        "familiar": false,
+        "graph_edge": [
+          0,
+          "WORKS_AT",
+          1
+        ],
+        "neuromodulator": 2.0,
+        "predecessor_episode_id": null,
+        "sql_row": {
+          "age": 30,
+          "city": "NYC",
+          "dept": "AI",
+          "role": "Engineer",
+          "salary": 85000
+        },
+        "successor_episode_id": 1,
+        "text": "Alice works at Google",
+        "timestamp": 0.0
+      },
+      "separation": {
+        "best_impostor_overlap_mean": 0.7991071428571428,
+        "false_retrieval_rate": 0.5,
+        "max_pairwise_assembly_overlap": 1.0,
+        "mean_pairwise_assembly_overlap": 0.7071428571428572,
+        "num_records": 4,
+        "separation_margin_mean": 0.0,
+        "separation_top1_accuracy": 0.5,
+        "target_overlap_mean": 0.7991071428571428
+      }
+    }
+  },
+  "manifest": {
+    "git_sha": "10c03ed",
+    "output_root": "outputs/eval_runs",
+    "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+    "python_version": "3.13.13",
+    "run_id": "20261002T100444_194867Z",
+    "seed": 42,
+    "site_payload_version": "v1",
+    "spec_suite_version": "v1",
+    "timestamp_utc": "2026-10-02T10:04:44.195238+00:00",
+    "use_text": true
+  },
+  "site_payload_keys": [
+    "v2v3",
+    "v4v5",
+    "v6"
+  ],
+  "summary_rows": [
+    {
+      "evaluation": "encoder_reconstructibility",
+      "key_metric": "age_err=0.45, delay_err=0.00ms",
+      "result": "PASS"
+    },
+    {
+      "evaluation": "multimodal_binding",
+      "key_metric": "delta=4, overlap_delta=0.667",
+      "result": "PASS"
+    },
+    {
+      "evaluation": "engram_stability",
+      "key_metric": "mean_jaccard=0.960",
+      "result": "PASS"
+    },
+    {
+      "evaluation": "pattern_separation",
+      "key_metric": "gain=0.194",
+      "result": "PASS"
+    },
+    {
+      "evaluation": "polychronous_binding",
+      "key_metric": "mean_abs_error=0.705ms",
+      "result": "PASS"
+    },
+    {
+      "evaluation": "stdp_causality",
+      "key_metric": "real_minus_shuffled=0.0000",
+      "result": "FAIL"
+    },
+    {
+      "evaluation": "system_metrics",
+      "key_metric": "sep=0.000, completion=0.622, false_retrieval=0.750, pure_ca3=True",
+      "result": "SUMMARY"
+    },
+    {
+      "evaluation": "cera",
+      "key_metric": "",
+      "result": "PASS"
+    },
+    {
+      "evaluation": "binding_index",
+      "key_metric": "",
+      "result": "PASS"
+    },
+    {
+      "evaluation": "polychronous_binding_gain",
+      "key_metric": "structured=0.705ms, zero=0.049ms, random=0.749ms",
+      "result": "PASS"
+    }
+  ]
+}

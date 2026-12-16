@@ -1,0 +1,39 @@
+[full-capacity] seed=0 checkpoints=[30]
+Traceback (most recent call last):
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 748, in <module>
+    main()
+    ~~~~^^
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 696, in main
+    seed_result = run_seed(
+        checkpoints,
+    ...<8 lines>...
+        checkpoint_output=seed_output,
+    )
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 349, in run_seed
+    checkpoint_result = _evaluate_checkpoint(memory, anchors)
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 211, in _evaluate_checkpoint
+    retrieved = memory.retrieve(**cues, duration=50.0)
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 2019, in retrieve
+    ca3_spikes = self.ca3.run(completion_duration, inputs, M=0.0)
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 1056, in run
+    syn.add_spike(t)
+    ~~~~~~~~~~~~~^^^
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 235, in add_spike
+    self.w = float(np.clip(
+                   ~~~~~~~^
+        self.w - self.A_minus * self.post_trace,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.w_min,
+        ^^^^^^^^^^^
+        self.w_max,
+        ^^^^^^^^^^^
+    ))
+    ^
+  File "/home/sagesujal/miniforge3/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 2296, in clip
+    return _wrapfunc(a, 'clip', a_min, a_max, out=out, **kwargs)
+  File "/home/sagesujal/miniforge3/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 51, in _wrapfunc
+    return _wrapit(obj, method, *args, **kwds)
+  File "/home/sagesujal/miniforge3/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 38, in _wrapit
+    def _wrapit(obj, method, *args, **kwds):
+    
+KeyboardInterrupt

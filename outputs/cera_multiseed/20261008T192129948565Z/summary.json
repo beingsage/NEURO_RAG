@@ -1,0 +1,1183 @@
+{
+  "diagnostics": {
+    "bootstrap_samples": 1000,
+    "evaluation_protocol": "each seed independently constructs the same-size synthetic multimodal corpus, holds out the final three episodes from CA1 target/relation-head learning, and scores cross-modal readout plus cue-preserving shuffled-target binding controls",
+    "interval_interpretation": "percentile bootstrap over independent seed-level means; small seed counts are unstable, and intervals are not query-level confidence intervals or evidence of benchmark superiority",
+    "metrics": {
+      "binding/binding_delta/graph->sql": {
+        "bootstrap_ci95": [
+          -0.042171717171717193,
+          -0.0026955709820160045
+        ],
+        "mean": -0.026199148961297342,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": -0.042171717171717193
+          },
+          {
+            "seed": 43,
+            "value": -0.0026955709820160045
+          },
+          {
+            "seed": 44,
+            "value": -0.03373015873015883
+          }
+        ],
+        "sample_std": 0.020787703350819694
+      },
+      "binding/binding_delta/graph->text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/binding_delta/sql->graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/binding_delta/sql->text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/binding_delta/text->graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/binding_delta/text->sql": {
+        "bootstrap_ci95": [
+          -0.06626984126984126,
+          -0.042171717171717193
+        ],
+        "mean": -0.054428218366837276,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": -0.042171717171717193
+          },
+          {
+            "seed": 43,
+            "value": -0.05484309665895337
+          },
+          {
+            "seed": 44,
+            "value": -0.06626984126984126
+          }
+        ],
+        "sample_std": 0.012054417831654035
+      },
+      "binding/binding_index/graph->sql": {
+        "bootstrap_ci95": [
+          0.9334130781499203,
+          0.9953869667917189
+        ],
+        "mean": 0.9587228219980902,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.9334130781499203
+          },
+          {
+            "seed": 43,
+            "value": 0.9953869667917188
+          },
+          {
+            "seed": 44,
+            "value": 0.9473684210526314
+          }
+        ],
+        "sample_std": 0.032509729835376776
+      },
+      "binding/binding_index/graph->text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/binding_index/sql->graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/binding_index/sql->text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/binding_index/text->graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/binding_index/text->sql": {
+        "bootstrap_ci95": [
+          0.8965944272445819,
+          0.9334130781499203
+        ],
+        "mean": 0.9145155684648341,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.9334130781499203
+          },
+          {
+            "seed": 43,
+            "value": 0.9135392000000001
+          },
+          {
+            "seed": 44,
+            "value": 0.896594427244582
+          }
+        ],
+        "sample_std": 0.018428733954252857
+      },
+      "binding/correct_binding_score/graph->sql": {
+        "bootstrap_ci95": [
+          0.5816425120772947,
+          0.6071428571428571
+        ],
+        "mean": 0.5933156617939227,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.5911616161616161
+          },
+          {
+            "seed": 43,
+            "value": 0.5816425120772947
+          },
+          {
+            "seed": 44,
+            "value": 0.6071428571428571
+          }
+        ],
+        "sample_std": 0.012885916112377598
+      },
+      "binding/correct_binding_score/graph->text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/correct_binding_score/sql->graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/correct_binding_score/sql->text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/correct_binding_score/text->graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/correct_binding_score/text->sql": {
+        "bootstrap_ci95": [
+          0.5746031746031747,
+          0.5911616161616161
+        ],
+        "mean": 0.5817444632662024,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.5911616161616161
+          },
+          {
+            "seed": 43,
+            "value": 0.5794685990338165
+          },
+          {
+            "seed": 44,
+            "value": 0.5746031746031747
+          }
+        ],
+        "sample_std": 0.008510591355145085
+      },
+      "binding/shuffled_control_score/graph->sql": {
+        "bootstrap_ci95": [
+          0.5843380830593107,
+          0.6408730158730159
+        ],
+        "mean": 0.61951481075522,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.6333333333333333
+          },
+          {
+            "seed": 43,
+            "value": 0.5843380830593107
+          },
+          {
+            "seed": 44,
+            "value": 0.6408730158730159
+          }
+        ],
+        "sample_std": 0.03069630811260391
+      },
+      "binding/shuffled_control_score/graph->text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/shuffled_control_score/sql->graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/shuffled_control_score/sql->text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/shuffled_control_score/text->graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "binding/shuffled_control_score/text->sql": {
+        "bootstrap_ci95": [
+          0.6333333333333333,
+          0.6408730158730159
+        ],
+        "mean": 0.6361726816330396,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.6333333333333333
+          },
+          {
+            "seed": 43,
+            "value": 0.6343116956927699
+          },
+          {
+            "seed": 44,
+            "value": 0.6408730158730159
+          }
+        ],
+        "sample_std": 0.004099896913607728
+      },
+      "cera/graph/sql": {
+        "bootstrap_ci95": [
+          0.5816425120772947,
+          0.6071428571428571
+        ],
+        "mean": 0.5933156617939227,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.5911616161616161
+          },
+          {
+            "seed": 43,
+            "value": 0.5816425120772947
+          },
+          {
+            "seed": 44,
+            "value": 0.6071428571428571
+          }
+        ],
+        "sample_std": 0.012885916112377598
+      },
+      "cera/graph/text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "cera/sql/graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "cera/sql/text": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "cera/text/graph": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.0
+          },
+          {
+            "seed": 43,
+            "value": 0.0
+          },
+          {
+            "seed": 44,
+            "value": 0.0
+          }
+        ],
+        "sample_std": 0.0
+      },
+      "cera/text/sql": {
+        "bootstrap_ci95": [
+          0.5746031746031747,
+          0.5911616161616161
+        ],
+        "mean": 0.5817444632662024,
+        "n_seeds": 3,
+        "per_seed": [
+          {
+            "seed": 42,
+            "value": 0.5911616161616161
+          },
+          {
+            "seed": 43,
+            "value": 0.5794685990338165
+          },
+          {
+            "seed": 44,
+            "value": 0.5746031746031747
+          }
+        ],
+        "sample_std": 0.008510591355145085
+      }
+    },
+    "seed_results": [
+      {
+        "binding_index": {
+          "binding_delta": {
+            "graph->sql": -0.042171717171717193,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": -0.042171717171717193
+          },
+          "binding_index": {
+            "graph->sql": 0.9334130781499203,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.9334130781499203
+          },
+          "control_target_episode_ids": [
+            0,
+            1,
+            2
+          ],
+          "correct_binding_score": {
+            "graph->sql": 0.5911616161616161,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.5911616161616161
+          },
+          "evaluation_protocol": "last three synthetic episodes held out from CA1 learning; each cue is preserved while its target is scored against a different training episode",
+          "heldout_episode_count": 3,
+          "heldout_episode_ids": [
+            9,
+            10,
+            11
+          ],
+          "shuffled_control_score": {
+            "graph->sql": 0.6333333333333333,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.6333333333333333
+          },
+          "status": "DIAGNOSTIC_ONLY",
+          "training_episode_count": 9
+        },
+        "cera": {
+          "candidate_episode_count": 12,
+          "cera_matrix": {
+            "graph": {
+              "sql": 0.5911616161616161,
+              "text": 0.0
+            },
+            "sql": {
+              "graph": 0.0,
+              "text": 0.0
+            },
+            "text": {
+              "graph": 0.0,
+              "sql": 0.5911616161616161
+            }
+          },
+          "encoder_manifest": {
+            "ca1_feature_offsets": {
+              "feature_end": 280,
+              "graph": 100,
+              "sql": 0,
+              "text": 180
+            },
+            "dg": "random normalized projection + lateral inhibition + winner adaptation",
+            "dg_neurogenesis": {
+              "allocated_units": 72,
+              "enabled": false,
+              "recruited_units": 0,
+              "similarity_threshold": 0.55,
+              "unused_units": 312
+            },
+            "feature_dimensions": {
+              "ca1_output": 320,
+              "ca3_total": 160,
+              "dg": 384,
+              "ec": 280,
+              "graph": 80,
+              "sql": 100,
+              "text": 100
+            },
+            "graph": "role-separated sparse entity/relation codes + relation timing",
+            "graph_codebook": {
+              "collision_checked": true,
+              "entity_code_capacity": 15504,
+              "entity_codes_allocated": 13,
+              "learned_embeddings": false,
+              "relation_code_capacity": 1140,
+              "relation_codes_allocated": 4
+            },
+            "graph_population_offsets": {
+              "neurons_per_role": 20,
+              "relation": 20,
+              "source": 0,
+              "target": 40
+            },
+            "simulation_backend": {
+              "accelerated_csr_backend": false,
+              "ca3_neuron_backend": "python",
+              "conductance_based_synapses": false,
+              "synapse_backend": "event_driven_python_objects",
+              "synapse_dynamics": "current-based difference-of-exponentials"
+            },
+            "sql": "field-specific population rates + deterministic sparse categorical codebook",
+            "synaptic_scaling": {
+              "enabled": false,
+              "rate": 0.01,
+              "target": "initial total excitatory input per CA3 excitatory neuron"
+            },
+            "temporal_context": {
+              "context_dim": 64,
+              "decay": 0.85,
+              "enabled": false,
+              "variant": "leaky distributed context; preceding-event state is associated with CA3"
+            },
+            "text": {
+              "fallback_reason": "ModuleNotFoundError: No module named 'sentence_transformers'",
+              "learned_sparse_code": false,
+              "pretrained_loaded": false,
+              "requested_model": "all-MiniLM-L6-v2",
+              "sparse_code_lr": 0.02,
+              "variant": "pooled-char-ngram+token-phase-v2"
+            },
+            "theta_gating": {
+              "enabled": false,
+              "encode_phase_rad": 0.0,
+              "frequency_hz": 8.0,
+              "oscillator_enabled": false,
+              "phase_source": "fixed role phase; retrieval phase can be overridden per query",
+              "retrieve_phase_rad": 3.141592653589793
+            }
+          },
+          "evaluation_protocol": "last three synthetic episodes held out from CA1 target and relation-head learning; all held-out episodes remain stored in CA3 and are evaluated separately before averaging",
+          "heldout_episode_count": 3,
+          "heldout_episode_ids": [
+            9,
+            10,
+            11
+          ],
+          "status": "DIAGNOSTIC_ONLY",
+          "training_episode_count": 9
+        },
+        "seed": 42
+      },
+      {
+        "binding_index": {
+          "binding_delta": {
+            "graph->sql": -0.0026955709820160045,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": -0.05484309665895337
+          },
+          "binding_index": {
+            "graph->sql": 0.9953869667917188,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.9135392000000001
+          },
+          "control_target_episode_ids": [
+            0,
+            1,
+            2
+          ],
+          "correct_binding_score": {
+            "graph->sql": 0.5816425120772947,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.5794685990338165
+          },
+          "evaluation_protocol": "last three synthetic episodes held out from CA1 learning; each cue is preserved while its target is scored against a different training episode",
+          "heldout_episode_count": 3,
+          "heldout_episode_ids": [
+            9,
+            10,
+            11
+          ],
+          "shuffled_control_score": {
+            "graph->sql": 0.5843380830593107,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.6343116956927699
+          },
+          "status": "DIAGNOSTIC_ONLY",
+          "training_episode_count": 9
+        },
+        "cera": {
+          "candidate_episode_count": 12,
+          "cera_matrix": {
+            "graph": {
+              "sql": 0.5816425120772947,
+              "text": 0.0
+            },
+            "sql": {
+              "graph": 0.0,
+              "text": 0.0
+            },
+            "text": {
+              "graph": 0.0,
+              "sql": 0.5794685990338165
+            }
+          },
+          "encoder_manifest": {
+            "ca1_feature_offsets": {
+              "feature_end": 280,
+              "graph": 100,
+              "sql": 0,
+              "text": 180
+            },
+            "dg": "random normalized projection + lateral inhibition + winner adaptation",
+            "dg_neurogenesis": {
+              "allocated_units": 76,
+              "enabled": false,
+              "recruited_units": 0,
+              "similarity_threshold": 0.55,
+              "unused_units": 308
+            },
+            "feature_dimensions": {
+              "ca1_output": 320,
+              "ca3_total": 160,
+              "dg": 384,
+              "ec": 280,
+              "graph": 80,
+              "sql": 100,
+              "text": 100
+            },
+            "graph": "role-separated sparse entity/relation codes + relation timing",
+            "graph_codebook": {
+              "collision_checked": true,
+              "entity_code_capacity": 15504,
+              "entity_codes_allocated": 13,
+              "learned_embeddings": false,
+              "relation_code_capacity": 1140,
+              "relation_codes_allocated": 4
+            },
+            "graph_population_offsets": {
+              "neurons_per_role": 20,
+              "relation": 20,
+              "source": 0,
+              "target": 40
+            },
+            "simulation_backend": {
+              "accelerated_csr_backend": false,
+              "ca3_neuron_backend": "python",
+              "conductance_based_synapses": false,
+              "synapse_backend": "event_driven_python_objects",
+              "synapse_dynamics": "current-based difference-of-exponentials"
+            },
+            "sql": "field-specific population rates + deterministic sparse categorical codebook",
+            "synaptic_scaling": {
+              "enabled": false,
+              "rate": 0.01,
+              "target": "initial total excitatory input per CA3 excitatory neuron"
+            },
+            "temporal_context": {
+              "context_dim": 64,
+              "decay": 0.85,
+              "enabled": false,
+              "variant": "leaky distributed context; preceding-event state is associated with CA3"
+            },
+            "text": {
+              "fallback_reason": "ModuleNotFoundError: No module named 'sentence_transformers'",
+              "learned_sparse_code": false,
+              "pretrained_loaded": false,
+              "requested_model": "all-MiniLM-L6-v2",
+              "sparse_code_lr": 0.02,
+              "variant": "pooled-char-ngram+token-phase-v2"
+            },
+            "theta_gating": {
+              "enabled": false,
+              "encode_phase_rad": 0.0,
+              "frequency_hz": 8.0,
+              "oscillator_enabled": false,
+              "phase_source": "fixed role phase; retrieval phase can be overridden per query",
+              "retrieve_phase_rad": 3.141592653589793
+            }
+          },
+          "evaluation_protocol": "last three synthetic episodes held out from CA1 target and relation-head learning; all held-out episodes remain stored in CA3 and are evaluated separately before averaging",
+          "heldout_episode_count": 3,
+          "heldout_episode_ids": [
+            9,
+            10,
+            11
+          ],
+          "status": "DIAGNOSTIC_ONLY",
+          "training_episode_count": 9
+        },
+        "seed": 43
+      },
+      {
+        "binding_index": {
+          "binding_delta": {
+            "graph->sql": -0.03373015873015883,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": -0.06626984126984126
+          },
+          "binding_index": {
+            "graph->sql": 0.9473684210526314,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.896594427244582
+          },
+          "control_target_episode_ids": [
+            0,
+            1,
+            2
+          ],
+          "correct_binding_score": {
+            "graph->sql": 0.6071428571428571,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.5746031746031747
+          },
+          "evaluation_protocol": "last three synthetic episodes held out from CA1 learning; each cue is preserved while its target is scored against a different training episode",
+          "heldout_episode_count": 3,
+          "heldout_episode_ids": [
+            9,
+            10,
+            11
+          ],
+          "shuffled_control_score": {
+            "graph->sql": 0.6408730158730159,
+            "graph->text": 0.0,
+            "sql->graph": 0.0,
+            "sql->text": 0.0,
+            "text->graph": 0.0,
+            "text->sql": 0.6408730158730159
+          },
+          "status": "DIAGNOSTIC_ONLY",
+          "training_episode_count": 9
+        },
+        "cera": {
+          "candidate_episode_count": 12,
+          "cera_matrix": {
+            "graph": {
+              "sql": 0.6071428571428571,
+              "text": 0.0
+            },
+            "sql": {
+              "graph": 0.0,
+              "text": 0.0
+            },
+            "text": {
+              "graph": 0.0,
+              "sql": 0.5746031746031747
+            }
+          },
+          "encoder_manifest": {
+            "ca1_feature_offsets": {
+              "feature_end": 280,
+              "graph": 100,
+              "sql": 0,
+              "text": 180
+            },
+            "dg": "random normalized projection + lateral inhibition + winner adaptation",
+            "dg_neurogenesis": {
+              "allocated_units": 74,
+              "enabled": false,
+              "recruited_units": 0,
+              "similarity_threshold": 0.55,
+              "unused_units": 310
+            },
+            "feature_dimensions": {
+              "ca1_output": 320,
+              "ca3_total": 160,
+              "dg": 384,
+              "ec": 280,
+              "graph": 80,
+              "sql": 100,
+              "text": 100
+            },
+            "graph": "role-separated sparse entity/relation codes + relation timing",
+            "graph_codebook": {
+              "collision_checked": true,
+              "entity_code_capacity": 15504,
+              "entity_codes_allocated": 13,
+              "learned_embeddings": false,
+              "relation_code_capacity": 1140,
+              "relation_codes_allocated": 4
+            },
+            "graph_population_offsets": {
+              "neurons_per_role": 20,
+              "relation": 20,
+              "source": 0,
+              "target": 40
+            },
+            "simulation_backend": {
+              "accelerated_csr_backend": false,
+              "ca3_neuron_backend": "python",
+              "conductance_based_synapses": false,
+              "synapse_backend": "event_driven_python_objects",
+              "synapse_dynamics": "current-based difference-of-exponentials"
+            },
+            "sql": "field-specific population rates + deterministic sparse categorical codebook",
+            "synaptic_scaling": {
+              "enabled": false,
+              "rate": 0.01,
+              "target": "initial total excitatory input per CA3 excitatory neuron"
+            },
+            "temporal_context": {
+              "context_dim": 64,
+              "decay": 0.85,
+              "enabled": false,
+              "variant": "leaky distributed context; preceding-event state is associated with CA3"
+            },
+            "text": {
+              "fallback_reason": "ModuleNotFoundError: No module named 'sentence_transformers'",
+              "learned_sparse_code": false,
+              "pretrained_loaded": false,
+              "requested_model": "all-MiniLM-L6-v2",
+              "sparse_code_lr": 0.02,
+              "variant": "pooled-char-ngram+token-phase-v2"
+            },
+            "theta_gating": {
+              "enabled": false,
+              "encode_phase_rad": 0.0,
+              "frequency_hz": 8.0,
+              "oscillator_enabled": false,
+              "phase_source": "fixed role phase; retrieval phase can be overridden per query",
+              "retrieve_phase_rad": 3.141592653589793
+            }
+          },
+          "evaluation_protocol": "last three synthetic episodes held out from CA1 target and relation-head learning; all held-out episodes remain stored in CA3 and are evaluated separately before averaging",
+          "heldout_episode_count": 3,
+          "heldout_episode_ids": [
+            9,
+            10,
+            11
+          ],
+          "status": "DIAGNOSTIC_ONLY",
+          "training_episode_count": 9
+        },
+        "seed": 44
+      }
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "status": "DIAGNOSTIC_ONLY"
+  },
+  "manifest": {
+    "bootstrap_samples": 1000,
+    "claim_boundary": "synthetic mechanism diagnostic only; not public benchmark evidence or a paper-faithful reproduction",
+    "git_revision": "10c03edc48423ff0c823a5a855795c2cd8015918",
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "python_version": "3.13.13",
+    "run_id": "20261008T192129948565Z",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "source_hashes": {
+      "benchmark.py": "f2b721f7fd10e180f031c05fc27acdc848b2ae895ff5f6e4996338e27d558ce1",
+      "spiking_multimodal_memory.py": "9e751064224058a1e7ff617c1cb4636a9b0eebab97b752219f71c9a5e09e1f57",
+      "tools/run_cera_multiseed.py": "138f87604cc5b60ac1bf148c123f7d323de525fb69a7607f51dd7a24f2747908"
+    },
+    "synthetic_diagnostic": true,
+    "timestamp_utc": "2026-10-08T19:21:29.948565+00:00"
+  }
+}

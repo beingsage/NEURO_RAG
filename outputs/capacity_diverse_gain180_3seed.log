@@ -1,0 +1,33 @@
+[full-capacity] seed=0 checkpoints=[30, 100]
+[checkpoint] seed=0 records=30 engrams=2 distinct_inputs=30 encode_s=443.7 eval_s=294.8
+Traceback (most recent call last):
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 731, in <module>
+    "run_wall_seconds": float(time.perf_counter() - started),
+    ^^
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 680, in main
+        "seeds": seeds,
+                      ^
+    ...<10 lines>...
+    
+    
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 309, in run_seed
+    graph_entities: set[Any] = set()
+                  ^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    for index, episode in enumerate(corpus_factory(max_n, seed=seed, use_text=use_text)):
+    ^^^^^
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 1914, in encode_episode
+    relation_probe = self.retrieve(
+        sql_cue=probe.get("sql_cue"),
+    ...<2 lines>...
+        duration=50.0,
+    )
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 2019, in retrieve
+    ca3_spikes = self.ca3.run(completion_duration, inputs, M=0.0)
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 1044, in run
+    I_syn[syn.post] += syn.current(t)
+                       ~~~~~~~~~~~^^^
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 209, in current
+    self._rise_trace *= float(np.exp(-dt / self.tau_rise))
+                              ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,50 @@
+{
+  "accuracy_delta": 0.0,
+  "fold_count": 4,
+  "folds": [
+    {
+      "heldout_episode_id": 0,
+      "shuffled_confidence": 0.32433133471654046,
+      "shuffled_correct": false,
+      "shuffled_prediction": "FRIENDS_WITH",
+      "target_relation": "WORKS_AT",
+      "timing_confidence": 0.3239678695831126,
+      "timing_correct": false,
+      "timing_prediction": "FRIENDS_WITH"
+    },
+    {
+      "heldout_episode_id": 1,
+      "shuffled_confidence": 0.3256296224391019,
+      "shuffled_correct": false,
+      "shuffled_prediction": "FRIENDS_WITH",
+      "target_relation": "MANAGES",
+      "timing_confidence": 0.32411107096050396,
+      "timing_correct": false,
+      "timing_prediction": "FRIENDS_WITH"
+    },
+    {
+      "heldout_episode_id": 2,
+      "shuffled_confidence": 0.3243939836682558,
+      "shuffled_correct": true,
+      "shuffled_prediction": "FRIENDS_WITH",
+      "target_relation": "FRIENDS_WITH",
+      "timing_confidence": 0.32501343852226483,
+      "timing_correct": true,
+      "timing_prediction": "FRIENDS_WITH"
+    },
+    {
+      "heldout_episode_id": 3,
+      "shuffled_confidence": 0.419951151610967,
+      "shuffled_correct": false,
+      "shuffled_prediction": "MANAGES",
+      "target_relation": "REPORTS_TO",
+      "timing_confidence": 0.4186462852031597,
+      "timing_correct": false,
+      "timing_prediction": "MANAGES"
+    }
+  ],
+  "protocol": "leave-one-episode-out CA1 relation readout; global spike-time shuffle preserves per-neuron rates",
+  "rate_preserving_time_shuffle_accuracy": 0.25,
+  "status": "DIAGNOSTIC_ONLY",
+  "timing_accuracy": 0.25
+}

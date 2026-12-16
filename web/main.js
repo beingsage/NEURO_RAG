@@ -44,7 +44,7 @@ function renderV4V5(data){
     <div class="metric-grid">
       <div class="metric-card"><strong>Interference</strong>${scoreRow('Mean retention', metrics.interference.mean_retention)}<p>Retention per episode: ${metrics.interference.retention.map(v=>v.toFixed(3)).join(', ')}</p></div>
       <div class="metric-card"><strong>Separation</strong>${scoreRow('Separation margin', metrics.separation.separation_margin_mean)}${scoreRow('Top-1 accuracy', metrics.separation.separation_top1_accuracy)}</div>
-      <div class="metric-card"><strong>Continuity</strong>${scoreRow('Continuity margin', metrics.continuity.continuity_margin_mean)}${scoreRow('Link consistency', metrics.continuity.link_consistency)}</div>
+      <div class="metric-card"><strong>Temporal metadata diagnostic</strong>${scoreRow('Adjacent assembly overlap margin', metrics.continuity.continuity_margin_mean)}${scoreRow('Insertion-order link consistency', metrics.continuity.link_consistency)}<small>Metadata adjacency only; not a neural sequence-recall result.</small></div>
     </div>
     <h3>Completion curve after consolidation</h3>
     <pre class="code-block">${JSON.stringify(metrics.completion_curve.curve, null, 2)}</pre>

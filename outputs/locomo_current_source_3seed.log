@@ -1,0 +1,32 @@
+[LoCoMo] method=spiking_multimodal_memory seed=0 conversation=1/10 id=conv-26 candidates=19 queries=199
+[LoCoMo] method=spiking_multimodal_memory seed=0 conversation=2/10 id=conv-30 candidates=19 queries=105
+Traceback (most recent call last):
+  File "/media/sagesujal/DEV1/bytes/research/tools/public_dataset_runners.py", line 1160, in <module>
+    main()
+    ~~~~^^
+  File "/media/sagesujal/DEV1/bytes/research/tools/public_dataset_runners.py", line 1099, in main
+    summary = run_locomo_benchmark(
+        seeds=tuple(args.seeds),
+    ...<4 lines>...
+        output_root=args.output_root,
+    )
+  File "/media/sagesujal/DEV1/bytes/research/tools/public_dataset_runners.py", line 674, in run_locomo_benchmark
+    result = evaluate_baseline(
+        adapter_class,
+    ...<2 lines>...
+        seed=int(seed),
+    )
+  File "/media/sagesujal/DEV1/bytes/research/benchmark.py", line 915, in evaluate_baseline
+    scored_ranking = adapter.rank_with_scores(query_payload, list(episodes))
+  File "/media/sagesujal/DEV1/bytes/research/benchmark.py", line 814, in rank_with_scores
+    retrieved = self.memory.retrieve(
+        sql_cue=query.get("sql_cue"),
+    ...<2 lines>...
+        duration=50.0,
+    )
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 2031, in retrieve
+    ca3_spikes = self.ca3.run(pre_duration, inputs, M=0.0)
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 1052, in run
+    if spiked:
+       ^^^^^^
+KeyboardInterrupt

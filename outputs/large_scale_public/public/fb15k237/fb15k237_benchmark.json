@@ -1,0 +1,1198 @@
+{
+  "metadata": {
+    "dataset": "FB15k-237",
+    "eval_limit": 4,
+    "methods": [
+      "spiking_multimodal_memory",
+      "bm25",
+      "dense_vector_rag",
+      "graph_rag",
+      "modern_hopfield",
+      "neural_associative_memory",
+      "snn_memory"
+    ],
+    "seed": 0,
+    "source": "https://raw.githubusercontent.com/TimDettmers/ConvE/master/FB15k-237.tar.gz",
+    "split": "valid",
+    "train_limit": 8,
+    "use_text": true
+  },
+  "results": {
+    "bm25": {
+      "aggregate": {
+        "answerable_query_count": 4,
+        "false_retrieval_rate": 0.75,
+        "fit_seconds": 0.0006276339991018176,
+        "latency_ms": 0.18888499926106306,
+        "mrr": 0.41666666666666663,
+        "precision_at_1": 0.25,
+        "precision_at_10": 0.125,
+        "precision_at_5": 0.15000000000000002,
+        "query_count": 4,
+        "rank": 3.75,
+        "recall_at_1": 0.25,
+        "recall_at_10": 1.0,
+        "recall_at_5": 0.75,
+        "retrieval_accuracy": 0.25,
+        "top1_accuracy": 0.25,
+        "unanswerable_query_count": 0
+      },
+      "method": "bm25",
+      "query_results": [
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 4,
+          "latency_ms": 0.21633100004692096,
+          "mrr": 0.25,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_0",
+          "rank": 4.0,
+          "ranked_top_5": [
+            6,
+            2,
+            4,
+            0,
+            3
+          ],
+          "ranked_top_5_episode_ids": [
+            "6",
+            "2",
+            "4",
+            "0",
+            "3"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            0
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 6,
+          "latency_ms": 0.1577139992150478,
+          "mrr": 0.16666666666666666,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.0,
+          "query_id": "fb15k237_valid_1",
+          "rank": 6.0,
+          "ranked_top_5": [
+            0,
+            4,
+            3,
+            2,
+            7
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "3",
+            "2",
+            "7"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            1
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 4,
+          "latency_ms": 0.1918639991345117,
+          "mrr": 0.25,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_2",
+          "rank": 4.0,
+          "ranked_top_5": [
+            0,
+            4,
+            6,
+            2,
+            5
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "6",
+            "2",
+            "5"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            2
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 0.0,
+          "first_relevant_rank": 1,
+          "latency_ms": 0.18963099864777178,
+          "mrr": 1.0,
+          "precision_at_1": 1.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_3",
+          "rank": 1.0,
+          "ranked_top_5": [
+            3,
+            7,
+            2,
+            0,
+            6
+          ],
+          "ranked_top_5_episode_ids": [
+            "3",
+            "7",
+            "2",
+            "0",
+            "6"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 1.0,
+          "target_indices": [
+            3
+          ],
+          "top1_accuracy": 1.0
+        }
+      ],
+      "seed": 0
+    },
+    "dense_vector_rag": {
+      "aggregate": {
+        "answerable_query_count": 4,
+        "false_retrieval_rate": 0.75,
+        "fit_seconds": 0.0004018580002593808,
+        "latency_ms": 0.4593202493197168,
+        "mrr": 0.49404761904761907,
+        "precision_at_1": 0.25,
+        "precision_at_10": 0.125,
+        "precision_at_5": 0.15000000000000002,
+        "query_count": 4,
+        "rank": 3.25,
+        "recall_at_1": 0.25,
+        "recall_at_10": 1.0,
+        "recall_at_5": 0.75,
+        "retrieval_accuracy": 0.25,
+        "top1_accuracy": 0.25,
+        "unanswerable_query_count": 0
+      },
+      "method": "dense_vector_rag",
+      "query_results": [
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 3,
+          "latency_ms": 0.4668159999710042,
+          "mrr": 0.3333333333333333,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_0",
+          "rank": 3.0,
+          "ranked_top_5": [
+            6,
+            2,
+            0,
+            4,
+            7
+          ],
+          "ranked_top_5_episode_ids": [
+            "6",
+            "2",
+            "0",
+            "4",
+            "7"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            0
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 7,
+          "latency_ms": 0.4674009996961104,
+          "mrr": 0.14285714285714285,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.0,
+          "query_id": "fb15k237_valid_1",
+          "rank": 7.0,
+          "ranked_top_5": [
+            0,
+            2,
+            4,
+            7,
+            6
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "2",
+            "4",
+            "7",
+            "6"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            1
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 2,
+          "latency_ms": 0.3975829986302415,
+          "mrr": 0.5,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_2",
+          "rank": 2.0,
+          "ranked_top_5": [
+            0,
+            2,
+            4,
+            6,
+            5
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "5"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            2
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 0.0,
+          "first_relevant_rank": 1,
+          "latency_ms": 0.5054809989815112,
+          "mrr": 1.0,
+          "precision_at_1": 1.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_3",
+          "rank": 1.0,
+          "ranked_top_5": [
+            3,
+            7,
+            2,
+            0,
+            4
+          ],
+          "ranked_top_5_episode_ids": [
+            "3",
+            "7",
+            "2",
+            "0",
+            "4"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 1.0,
+          "target_indices": [
+            3
+          ],
+          "top1_accuracy": 1.0
+        }
+      ],
+      "seed": 0
+    },
+    "graph_rag": {
+      "aggregate": {
+        "answerable_query_count": 4,
+        "false_retrieval_rate": 0.75,
+        "fit_seconds": 4.7522999011562206e-05,
+        "latency_ms": 0.22751725009584334,
+        "mrr": 0.5083333333333333,
+        "precision_at_1": 0.25,
+        "precision_at_10": 0.125,
+        "precision_at_5": 0.2,
+        "query_count": 4,
+        "rank": 2.75,
+        "recall_at_1": 0.25,
+        "recall_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "retrieval_accuracy": 0.25,
+        "top1_accuracy": 0.25,
+        "unanswerable_query_count": 0
+      },
+      "method": "graph_rag",
+      "query_results": [
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 0.0,
+          "first_relevant_rank": 1,
+          "latency_ms": 0.2543320006225258,
+          "mrr": 1.0,
+          "precision_at_1": 1.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_0",
+          "rank": 1.0,
+          "ranked_top_5": [
+            0,
+            4,
+            2,
+            7,
+            1
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "2",
+            "7",
+            "1"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 1.0,
+          "target_indices": [
+            0
+          ],
+          "top1_accuracy": 1.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 5,
+          "latency_ms": 0.20472100004553795,
+          "mrr": 0.2,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_1",
+          "rank": 5.0,
+          "ranked_top_5": [
+            0,
+            4,
+            2,
+            7,
+            1
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "2",
+            "7",
+            "1"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            1
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 3,
+          "latency_ms": 0.23135700030252337,
+          "mrr": 0.3333333333333333,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_2",
+          "rank": 3.0,
+          "ranked_top_5": [
+            0,
+            4,
+            2,
+            5,
+            6
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "2",
+            "5",
+            "6"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            2
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 2,
+          "latency_ms": 0.21965899941278622,
+          "mrr": 0.5,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_3",
+          "rank": 2.0,
+          "ranked_top_5": [
+            2,
+            3,
+            7,
+            6,
+            0
+          ],
+          "ranked_top_5_episode_ids": [
+            "2",
+            "3",
+            "7",
+            "6",
+            "0"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            3
+          ],
+          "top1_accuracy": 0.0
+        }
+      ],
+      "seed": 0
+    },
+    "modern_hopfield": {
+      "aggregate": {
+        "answerable_query_count": 4,
+        "false_retrieval_rate": 0.75,
+        "fit_seconds": 0.0003802960000029998,
+        "latency_ms": 0.12420749999364489,
+        "mrr": 0.4458333333333333,
+        "precision_at_1": 0.25,
+        "precision_at_10": 0.125,
+        "precision_at_5": 0.2,
+        "query_count": 4,
+        "rank": 3.25,
+        "recall_at_1": 0.25,
+        "recall_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "retrieval_accuracy": 0.25,
+        "top1_accuracy": 0.25,
+        "unanswerable_query_count": 0
+      },
+      "method": "modern_hopfield",
+      "query_results": [
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 4,
+          "latency_ms": 0.18335799904889427,
+          "mrr": 0.25,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_0",
+          "rank": 4.0,
+          "ranked_top_5": [
+            6,
+            2,
+            4,
+            0,
+            3
+          ],
+          "ranked_top_5_episode_ids": [
+            "6",
+            "2",
+            "4",
+            "0",
+            "3"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            0
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 5,
+          "latency_ms": 0.11626600098679774,
+          "mrr": 0.2,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_1",
+          "rank": 5.0,
+          "ranked_top_5": [
+            0,
+            4,
+            3,
+            7,
+            1
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "3",
+            "7",
+            "1"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            1
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 3,
+          "latency_ms": 0.10264900083711836,
+          "mrr": 0.3333333333333333,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_2",
+          "rank": 3.0,
+          "ranked_top_5": [
+            0,
+            4,
+            2,
+            5,
+            6
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "2",
+            "5",
+            "6"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            2
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 0.0,
+          "first_relevant_rank": 1,
+          "latency_ms": 0.09455699910176918,
+          "mrr": 1.0,
+          "precision_at_1": 1.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_3",
+          "rank": 1.0,
+          "ranked_top_5": [
+            3,
+            7,
+            2,
+            0,
+            1
+          ],
+          "ranked_top_5_episode_ids": [
+            "3",
+            "7",
+            "2",
+            "0",
+            "1"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 1.0,
+          "target_indices": [
+            3
+          ],
+          "top1_accuracy": 1.0
+        }
+      ],
+      "seed": 0
+    },
+    "neural_associative_memory": {
+      "aggregate": {
+        "answerable_query_count": 4,
+        "false_retrieval_rate": 0.75,
+        "fit_seconds": 0.00038356900040525943,
+        "latency_ms": 0.4714194997177401,
+        "mrr": 0.49404761904761907,
+        "precision_at_1": 0.25,
+        "precision_at_10": 0.125,
+        "precision_at_5": 0.15000000000000002,
+        "query_count": 4,
+        "rank": 3.25,
+        "recall_at_1": 0.25,
+        "recall_at_10": 1.0,
+        "recall_at_5": 0.75,
+        "retrieval_accuracy": 0.25,
+        "top1_accuracy": 0.25,
+        "unanswerable_query_count": 0
+      },
+      "method": "neural_associative_memory",
+      "query_results": [
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 3,
+          "latency_ms": 0.46948700037319213,
+          "mrr": 0.3333333333333333,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_0",
+          "rank": 3.0,
+          "ranked_top_5": [
+            6,
+            2,
+            0,
+            4,
+            7
+          ],
+          "ranked_top_5_episode_ids": [
+            "6",
+            "2",
+            "0",
+            "4",
+            "7"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            0
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 7,
+          "latency_ms": 0.41353199958393816,
+          "mrr": 0.14285714285714285,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.0,
+          "query_id": "fb15k237_valid_1",
+          "rank": 7.0,
+          "ranked_top_5": [
+            0,
+            2,
+            4,
+            7,
+            6
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "2",
+            "4",
+            "7",
+            "6"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            1
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 2,
+          "latency_ms": 0.5475419984577456,
+          "mrr": 0.5,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_2",
+          "rank": 2.0,
+          "ranked_top_5": [
+            0,
+            2,
+            4,
+            6,
+            5
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "2",
+            "4",
+            "6",
+            "5"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            2
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 0.0,
+          "first_relevant_rank": 1,
+          "latency_ms": 0.4551170004560845,
+          "mrr": 1.0,
+          "precision_at_1": 1.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_3",
+          "rank": 1.0,
+          "ranked_top_5": [
+            3,
+            7,
+            2,
+            0,
+            4
+          ],
+          "ranked_top_5_episode_ids": [
+            "3",
+            "7",
+            "2",
+            "0",
+            "4"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 1.0,
+          "target_indices": [
+            3
+          ],
+          "top1_accuracy": 1.0
+        }
+      ],
+      "seed": 0
+    },
+    "snn_memory": {
+      "aggregate": {
+        "answerable_query_count": 4,
+        "false_retrieval_rate": 0.75,
+        "fit_seconds": 0.00038496900015161373,
+        "latency_ms": 0.5221665001045039,
+        "mrr": 0.47916666666666663,
+        "precision_at_1": 0.25,
+        "precision_at_10": 0.125,
+        "precision_at_5": 0.15000000000000002,
+        "query_count": 4,
+        "rank": 3.25,
+        "recall_at_1": 0.25,
+        "recall_at_10": 1.0,
+        "recall_at_5": 0.75,
+        "retrieval_accuracy": 0.25,
+        "top1_accuracy": 0.25,
+        "unanswerable_query_count": 0
+      },
+      "method": "snn_memory",
+      "query_results": [
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 2,
+          "latency_ms": 0.530918001459213,
+          "mrr": 0.5,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_0",
+          "rank": 2.0,
+          "ranked_top_5": [
+            4,
+            0,
+            2,
+            3,
+            6
+          ],
+          "ranked_top_5_episode_ids": [
+            "4",
+            "0",
+            "2",
+            "3",
+            "6"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            0
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 6,
+          "latency_ms": 0.4668949986808002,
+          "mrr": 0.16666666666666666,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.0,
+          "query_id": "fb15k237_valid_1",
+          "rank": 6.0,
+          "ranked_top_5": [
+            0,
+            4,
+            3,
+            2,
+            7
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "3",
+            "2",
+            "7"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 0.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            1
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 4,
+          "latency_ms": 0.6001269994158065,
+          "mrr": 0.25,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_2",
+          "rank": 4.0,
+          "ranked_top_5": [
+            0,
+            4,
+            6,
+            2,
+            5
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "4",
+            "6",
+            "2",
+            "5"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            2
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 0.0,
+          "first_relevant_rank": 1,
+          "latency_ms": 0.4907260008621961,
+          "mrr": 1.0,
+          "precision_at_1": 1.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_3",
+          "rank": 1.0,
+          "ranked_top_5": [
+            3,
+            2,
+            7,
+            6,
+            0
+          ],
+          "ranked_top_5_episode_ids": [
+            "3",
+            "2",
+            "7",
+            "6",
+            "0"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 1.0,
+          "target_indices": [
+            3
+          ],
+          "top1_accuracy": 1.0
+        }
+      ],
+      "seed": 0
+    },
+    "spiking_multimodal_memory": {
+      "aggregate": {
+        "answerable_query_count": 4,
+        "false_retrieval_rate": 0.75,
+        "fit_seconds": 22.78768871399916,
+        "latency_ms": 196.14218525020988,
+        "mrr": 0.5208333333333333,
+        "precision_at_1": 0.25,
+        "precision_at_10": 0.125,
+        "precision_at_5": 0.2,
+        "query_count": 4,
+        "rank": 2.5,
+        "recall_at_1": 0.25,
+        "recall_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "retrieval_accuracy": 0.25,
+        "top1_accuracy": 0.25,
+        "unanswerable_query_count": 0
+      },
+      "method": "spiking_multimodal_memory",
+      "query_results": [
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 0.0,
+          "first_relevant_rank": 1,
+          "latency_ms": 204.23498099989956,
+          "mrr": 1.0,
+          "precision_at_1": 1.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_0",
+          "rank": 1.0,
+          "ranked_top_5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 1.0,
+          "target_indices": [
+            0
+          ],
+          "top1_accuracy": 1.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 2,
+          "latency_ms": 199.83126300030563,
+          "mrr": 0.5,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_1",
+          "rank": 2.0,
+          "ranked_top_5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            1
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 3,
+          "latency_ms": 192.2872830000415,
+          "mrr": 0.3333333333333333,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_2",
+          "rank": 3.0,
+          "ranked_top_5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            2
+          ],
+          "top1_accuracy": 0.0
+        },
+        {
+          "answerable": true,
+          "candidate_count": 8,
+          "false_retrieval_rate": 1.0,
+          "first_relevant_rank": 4,
+          "latency_ms": 188.21521400059282,
+          "mrr": 0.25,
+          "precision_at_1": 0.0,
+          "precision_at_10": 0.125,
+          "precision_at_5": 0.2,
+          "query_id": "fb15k237_valid_3",
+          "rank": 4.0,
+          "ranked_top_5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ranked_top_5_episode_ids": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "recall_at_1": 0.0,
+          "recall_at_10": 1.0,
+          "recall_at_5": 1.0,
+          "relevant_count": 1,
+          "retrieval_accuracy": 0.0,
+          "target_indices": [
+            3
+          ],
+          "top1_accuracy": 0.0
+        }
+      ],
+      "seed": 0
+    }
+  }
+}

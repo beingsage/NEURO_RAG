@@ -1,0 +1,26 @@
+[full-capacity] seed=0 checkpoints=[1000]
+Traceback (most recent call last):
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 908, in <module>
+    main()
+    ~~~~^^
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 853, in main
+    seed_result = run_seed(
+        checkpoints,
+    ...<9 lines>...
+        checkpoint_output=seed_output,
+    )
+  File "/media/sagesujal/DEV1/bytes/research/tools/run_full_capacity_scaling.py", line 431, in run_seed
+    encoded = memory.encode_episode(
+        episode.sql_row,
+    ...<3 lines>...
+        consolidate=consolidate,
+    )
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 1875, in encode_episode
+    ca3_spikes = self.ca3.run(50.0, ca3_inputs, M=M, apply_homeostasis=True)
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 1044, in run
+    I_syn[syn.post] += syn.current(t)
+                       ~~~~~~~~~~~^^^
+  File "/media/sagesujal/DEV1/bytes/research/spiking_multimodal_memory.py", line 208, in current
+    self._trace *= float(np.exp(-dt / self.tau_syn))
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

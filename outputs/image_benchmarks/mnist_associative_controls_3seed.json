@@ -1,0 +1,1579 @@
+{
+  "adapter_configuration": {
+    "flyhash_dim": 512,
+    "flyhash_fan_in": 128,
+    "flyhash_winners": 24,
+    "modern_hopfield_beta": 12.0,
+    "sdm_active_locations": 16,
+    "sdm_address_dim": 128,
+    "sdm_location_count": 256
+  },
+  "benchmark": "mnist",
+  "capacities": [
+    1000,
+    5000
+  ],
+  "dataset_file": "/media/sagesujal/DEV1/bytes/research/data/images/mnist_public.npz",
+  "dataset_provenance": {
+    "license_status": "not asserted by this run; verify upstream terms before redistribution",
+    "source": "https://yann.lecun.com/exdb/mnist/"
+  },
+  "dataset_sha256": "2d5c505fa2999d5b90f6a27f70cddb825097272637e0a4f5d9e9cf5346afe229",
+  "evidence_status": "algorithmic controls; current-model vision adapter and paper-faithful reproductions are not included",
+  "image_shape": [
+    28,
+    28
+  ],
+  "interval_unit": "seed-level mean; fixed dataset split",
+  "occlusion_levels": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "queries_per_seed": [
+    128,
+    128,
+    128
+  ],
+  "results": {
+    "flyhash_image_fixed_pixels|capacity=1000": {
+      "capacity": 1000,
+      "description": "sparse random projection winner-take-all codes with associative candidate readout",
+      "fit_seconds": {
+        "bootstrap_ci95": [
+          0.11180830499870353,
+          0.24305516500317026
+        ],
+        "mean": 0.19045884766819654,
+        "per_seed": [
+          0.21651307300271583,
+          0.24305516500317026,
+          0.11180830499870353
+        ],
+        "std": 0.06939417524976034
+      },
+      "metrics_by_occlusion_fraction": {
+        "0.25": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.04899020460288739,
+              0.050241167984495405
+            ],
+            "mean": 0.04963777220594542,
+            "per_seed": [
+              0.04899020460288739,
+              0.050241167984495405,
+              0.04968194403045345
+            ],
+            "std": 0.0006266503874500659
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.10764645384551841,
+              0.1127209559926996
+            ],
+            "mean": 0.1102145015890225,
+            "per_seed": [
+              0.10764645384551841,
+              0.1127209559926996,
+              0.11027609492884949
+            ],
+            "std": 0.002537811717813186
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.02941457229826483,
+              0.02948389335506363
+            ],
+            "mean": 0.02944552918052068,
+            "per_seed": [
+              0.02943812188823358,
+              0.02941457229826483,
+              0.02948389335506363
+            ],
+            "std": 3.5249159042386487e-05
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.5": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.06609373175888322,
+              0.07153930538333952
+            ],
+            "mean": 0.06949019211848888,
+            "per_seed": [
+              0.07083753921324387,
+              0.07153930538333952,
+              0.06609373175888322
+            ],
+            "std": 0.0029622755054437605
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.11569244221027475,
+              0.12504502205410972
+            ],
+            "mean": 0.12192039539513644,
+            "per_seed": [
+              0.12502372192102484,
+              0.12504502205410972,
+              0.11569244221027475
+            ],
+            "std": 0.005393576186403508
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.014393598683454911,
+              0.015804183366981306
+            ],
+            "mean": 0.014875396826028009,
+            "per_seed": [
+              0.014393598683454911,
+              0.015804183366981306,
+              0.01442840842764781
+            ],
+            "std": 0.000804541023543664
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.75": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.07739719175151549,
+              0.08850108089973219
+            ],
+            "mean": 0.08163100435922388,
+            "per_seed": [
+              0.08850108089973219,
+              0.07739719175151549,
+              0.07899474042642396
+            ],
+            "std": 0.006003041245611044
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.10430251917568967,
+              0.11912287015002221
+            ],
+            "mean": 0.11002398554895383,
+            "per_seed": [
+              0.11912287015002221,
+              0.10430251917568967,
+              0.10664656732114963
+            ],
+            "std": 0.007966549828170784
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.002420449215833287,
+              0.0037022806895947724
+            ],
+            "mean": 0.0030042874936763533,
+            "per_seed": [
+              0.0037022806895947724,
+              0.002890132575601001,
+              0.002420449215833287
+            ],
+            "std": 0.0006484955595622674
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "occlusion_mode": "block"
+    },
+    "flyhash_image_fixed_pixels|capacity=5000": {
+      "capacity": 5000,
+      "description": "sparse random projection winner-take-all codes with associative candidate readout",
+      "fit_seconds": {
+        "bootstrap_ci95": [
+          0.7259755049999512,
+          1.3488311500004784
+        ],
+        "mean": 1.0809989666668116,
+        "per_seed": [
+          1.3488311500004784,
+          1.1681902450000052,
+          0.7259755049999512
+        ],
+        "std": 0.3204512878586822
+      },
+      "metrics_by_occlusion_fraction": {
+        "0.25": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.045428602112224326,
+              0.05128369240264874
+            ],
+            "mean": 0.048239828424508836,
+            "per_seed": [
+              0.045428602112224326,
+              0.05128369240264874,
+              0.04800719075865345
+            ],
+            "std": 0.0029344694222186987
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.10399830338974425,
+              0.12076628731301753
+            ],
+            "mean": 0.11277477548658983,
+            "per_seed": [
+              0.10399830338974425,
+              0.12076628731301753,
+              0.11355973575700773
+            ],
+            "std": 0.008411506594088165
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.025905368267558515,
+              0.028122828671257594
+            ],
+            "mean": 0.026728179672015056,
+            "per_seed": [
+              0.025905368267558515,
+              0.028122828671257594,
+              0.026156342077229056
+            ],
+            "std": 0.0012143028191523306
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.5": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.06980831742839655,
+              0.07288125870400108
+            ],
+            "mean": 0.07129354446321183,
+            "per_seed": [
+              0.07119105725723784,
+              0.07288125870400108,
+              0.06980831742839655
+            ],
+            "std": 0.0015390320793829384
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.12243510147527559,
+              0.1276824815722648
+            ],
+            "mean": 0.12542012977792183,
+            "per_seed": [
+              0.1261428062862251,
+              0.1276824815722648,
+              0.12243510147527559
+            ],
+            "std": 0.0026973033704627467
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.013949652803603385,
+              0.015796651250639115
+            ],
+            "mean": 0.014911685006154585,
+            "per_seed": [
+              0.013949652803603385,
+              0.015796651250639115,
+              0.014988750964221254
+            ],
+            "std": 0.0009259077639039701
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.75": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.07776889664819464,
+              0.09361982349946629
+            ],
+            "mean": 0.08455548855029822,
+            "per_seed": [
+              0.09361982349946629,
+              0.07776889664819464,
+              0.08227774550323375
+            ],
+            "std": 0.008167255080651583
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.10494314800598659,
+              0.12643496533564758
+            ],
+            "mean": 0.11408758360873132,
+            "per_seed": [
+              0.12643496533564758,
+              0.10494314800598659,
+              0.11088463748455979
+            ],
+            "std": 0.011098139526003364
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.002517124385576608,
+              0.0030586631239657436
+            ],
+            "mean": 0.0027743036355995323,
+            "per_seed": [
+              0.002747123397256246,
+              0.002517124385576608,
+              0.0030586631239657436
+            ],
+            "std": 0.0002717905909175713
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "occlusion_mode": "block"
+    },
+    "kanerva_sdm_fixed_pixels|capacity=1000": {
+      "capacity": 1000,
+      "description": "binary hard-location writes and distance-weighted distributed pixel reads",
+      "fit_seconds": {
+        "bootstrap_ci95": [
+          0.21961940600158414,
+          0.751264867001737
+        ],
+        "mean": 0.39837279300021083,
+        "per_seed": [
+          0.22423410599731142,
+          0.751264867001737,
+          0.21961940600158414
+        ],
+        "std": 0.30562221088107555
+      },
+      "metrics_by_occlusion_fraction": {
+        "0.25": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.06181046477286145,
+              0.06566186973941512
+            ],
+            "mean": 0.06383544985631791,
+            "per_seed": [
+              0.06181046477286145,
+              0.06566186973941512,
+              0.06403401505667716
+            ],
+            "std": 0.001933365241798315
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.11371123042772524,
+              0.1257388499507215
+            ],
+            "mean": 0.12015228522553419,
+            "per_seed": [
+              0.11371123042772524,
+              0.1257388499507215,
+              0.12100677529815584
+            ],
+            "std": 0.006059168491686531
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.04451020873966627,
+              0.04563620929548051
+            ],
+            "mean": 0.045063171065218434,
+            "per_seed": [
+              0.04451020873966627,
+              0.04563620929548051,
+              0.04504309516050853
+            ],
+            "std": 0.0005632686698068139
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.5": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.06513195257866755,
+              0.06937358668074012
+            ],
+            "mean": 0.067056845407933,
+            "per_seed": [
+              0.06513195257866755,
+              0.06937358668074012,
+              0.06666499696439132
+            ],
+            "std": 0.002147795117322824
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.1110346226778347,
+              0.1159658320248127
+            ],
+            "mean": 0.11299966080696322,
+            "per_seed": [
+              0.1110346226778347,
+              0.1159658320248127,
+              0.11199852771824226
+            ],
+            "std": 0.0026136003906354474
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.01731666987097924,
+              0.020839996224822244
+            ],
+            "mean": 0.019199744735184748,
+            "per_seed": [
+              0.01731666987097924,
+              0.020839996224822244,
+              0.019442568109752756
+            ],
+            "std": 0.0017741700996095628
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.75": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.0668836586701218,
+              0.07066107884747908
+            ],
+            "mean": 0.06878452135909659,
+            "per_seed": [
+              0.0668836586701218,
+              0.07066107884747908,
+              0.0688088265596889
+            ],
+            "std": 0.0018888273759553396
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.0894735167385079,
+              0.09486143052345142
+            ],
+            "mean": 0.09238764196440268,
+            "per_seed": [
+              0.0894735167385079,
+              0.09486143052345142,
+              0.0928279786312487
+            ],
+            "std": 0.0027208134856367694
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.002294250468725778,
+              0.004327130230517895
+            ],
+            "mean": 0.003422032975956076,
+            "per_seed": [
+              0.004327130230517895,
+              0.003644718228624555,
+              0.002294250468725778
+            ],
+            "std": 0.0010345731355457725
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "occlusion_mode": "block"
+    },
+    "kanerva_sdm_fixed_pixels|capacity=5000": {
+      "capacity": 5000,
+      "description": "binary hard-location writes and distance-weighted distributed pixel reads",
+      "fit_seconds": {
+        "bootstrap_ci95": [
+          1.0930295489997661,
+          2.386845345998154
+        ],
+        "mean": 1.6353597076655813,
+        "per_seed": [
+          2.386845345998154,
+          1.4262042279988236,
+          1.0930295489997661
+        ],
+        "std": 0.6717881661257639
+      },
+      "metrics_by_occlusion_fraction": {
+        "0.25": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.061778671690262854,
+              0.06601552138454281
+            ],
+            "mean": 0.06390603635615359,
+            "per_seed": [
+              0.061778671690262854,
+              0.06601552138454281,
+              0.0639239159936551
+            ],
+            "std": 0.002118481435853976
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.11379676600336097,
+              0.12627394875744358
+            ],
+            "mean": 0.12031436827965081,
+            "per_seed": [
+              0.11379676600336097,
+              0.12627394875744358,
+              0.12087239007814787
+            ],
+            "std": 0.006257280848371162
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.044439306802814826,
+              0.04592937874258496
+            ],
+            "mean": 0.04510325871524401,
+            "per_seed": [
+              0.044439306802814826,
+              0.04592937874258496,
+              0.044941090600332245
+            ],
+            "std": 0.0007581572854910172
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.5": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.06527904557879083,
+              0.06946291381609626
+            ],
+            "mean": 0.06705538301806276,
+            "per_seed": [
+              0.06527904557879083,
+              0.06946291381609626,
+              0.06642418965930119
+            ],
+            "std": 0.0021621730154850814
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.11121666780672967,
+              0.11619140766561031
+            ],
+            "mean": 0.11297836669837125,
+            "per_seed": [
+              0.11121666780672967,
+              0.11619140766561031,
+              0.11152702462277375
+            ],
+            "std": 0.002786898729983505
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.017427356998723553,
+              0.02078739930584561
+            ],
+            "mean": 0.019218941775155447,
+            "per_seed": [
+              0.017427356998723553,
+              0.02078739930584561,
+              0.01944206902089718
+            ],
+            "std": 0.0016910973958518024
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.75": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.06628414473379962,
+              0.0706496624625288
+            ],
+            "mean": 0.06844275571832743,
+            "per_seed": [
+              0.06628414473379962,
+              0.0706496624625288,
+              0.0683944599586539
+            ],
+            "std": 0.002183159549887276
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.08866130682872608,
+              0.0948450552241411
+            ],
+            "mean": 0.09192894704756327,
+            "per_seed": [
+              0.08866130682872608,
+              0.0948450552241411,
+              0.09228047908982262
+            ],
+            "std": 0.0031068258942207783
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.002248560633937302,
+              0.004316619635368113
+            ],
+            "mean": 0.003404070687777742,
+            "per_seed": [
+              0.004316619635368113,
+              0.0036470317940278107,
+              0.002248560633937302
+            ],
+            "std": 0.0010552201584088712
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "occlusion_mode": "block"
+    },
+    "modern_hopfield_fixed_pixels|capacity=1000": {
+      "capacity": 1000,
+      "description": "softmax kernel retrieval over normalized visible-pixel similarity",
+      "fit_seconds": {
+        "bootstrap_ci95": [
+          1.955799962161109e-05,
+          5.294999937177636e-05
+        ],
+        "mean": 3.230166718518982e-05,
+        "per_seed": [
+          2.4397002562182024e-05,
+          5.294999937177636e-05,
+          1.955799962161109e-05
+        ],
+        "std": 1.804492183220622e-05
+      },
+      "metrics_by_occlusion_fraction": {
+        "0.25": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.03906815205846215,
+              0.04067940077948151
+            ],
+            "mean": 0.03976030748526682,
+            "per_seed": [
+              0.039533369617856806,
+              0.04067940077948151,
+              0.03906815205846215
+            ],
+            "std": 0.0008292503886011082
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.08624301668896805,
+              0.09123268864641432
+            ],
+            "mean": 0.08883866584316517,
+            "per_seed": [
+              0.08624301668896805,
+              0.09123268864641432,
+              0.08904029219411314
+            ],
+            "std": 0.0025009391135689106
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.022410772176954197,
+              0.023963487530636485
+            ],
+            "mean": 0.02340085477590037,
+            "per_seed": [
+              0.023963487530636485,
+              0.02382830462011043,
+              0.022410772176954197
+            ],
+            "std": 0.0008600966628098154
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.5": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.046996084311103914,
+              0.04937636505928822
+            ],
+            "mean": 0.048438635996717494,
+            "per_seed": [
+              0.04894345861976035,
+              0.04937636505928822,
+              0.046996084311103914
+            ],
+            "std": 0.00126789925490794
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.08626671448291745,
+              0.0901632744789822
+            ],
+            "mean": 0.08878749553696252,
+            "per_seed": [
+              0.0901632744789822,
+              0.08993249764898792,
+              0.08626671448291745
+            ],
+            "std": 0.0021861078034122647
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.006006151707765639,
+              0.007130393529052981
+            ],
+            "mean": 0.006408574248752075,
+            "per_seed": [
+              0.006006151707765639,
+              0.007130393529052981,
+              0.006089177509437604
+            ],
+            "std": 0.0006264907229930916
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.75": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.06123411125736311,
+              0.06567953941703308
+            ],
+            "mean": 0.06361029121035244,
+            "per_seed": [
+              0.06123411125736311,
+              0.06567953941703308,
+              0.06391722295666113
+            ],
+            "std": 0.002238551586040797
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.08302572387037799,
+              0.08914952962368261
+            ],
+            "mean": 0.08632208358903881,
+            "per_seed": [
+              0.08302572387037799,
+              0.08914952962368261,
+              0.08679099727305584
+            ],
+            "std": 0.003088714823085083
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.0005744657918000939,
+              0.0008881061449130812
+            ],
+            "mean": 0.0007160963802258872,
+            "per_seed": [
+              0.0008881061449130812,
+              0.0006857172039644865,
+              0.0005744657918000939
+            ],
+            "std": 0.0001590117559740498
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "occlusion_mode": "block"
+    },
+    "modern_hopfield_fixed_pixels|capacity=5000": {
+      "capacity": 5000,
+      "description": "softmax kernel retrieval over normalized visible-pixel similarity",
+      "fit_seconds": {
+        "bootstrap_ci95": [
+          2.317100006621331e-05,
+          3.1952000426827e-05
+        ],
+        "mean": 2.889500077192982e-05,
+        "per_seed": [
+          3.156200182274915e-05,
+          3.1952000426827e-05,
+          2.317100006621331e-05
+        ],
+        "std": 4.960963896973853e-06
+      },
+      "metrics_by_occlusion_fraction": {
+        "0.25": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.03874758506208309,
+              0.04041557446180377
+            ],
+            "mean": 0.039382111414549094,
+            "per_seed": [
+              0.03898317471976043,
+              0.04041557446180377,
+              0.03874758506208309
+            ],
+            "std": 0.0009027236699188855
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.08516257975134067,
+              0.09099344411515631
+            ],
+            "mean": 0.08810944164482255,
+            "per_seed": [
+              0.08516257975134067,
+              0.09099344411515631,
+              0.0881723010679707
+            ],
+            "std": 0.0029159403779248755
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.02227268032675056,
+              0.023590039896589587
+            ],
+            "mean": 0.023139668222635617,
+            "per_seed": [
+              0.023590039896589587,
+              0.0235562844445667,
+              0.02227268032675056
+            ],
+            "std": 0.0007510232129193574
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.5": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.04606540855456842,
+              0.048528301682381425
+            ],
+            "mean": 0.04703635396193325,
+            "per_seed": [
+              0.0465153516488499,
+              0.048528301682381425,
+              0.04606540855456842
+            ],
+            "std": 0.0013115041736249946
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.08446457576064859,
+              0.08850692422129214
+            ],
+            "mean": 0.08621424843537777,
+            "per_seed": [
+              0.08567124532419257,
+              0.08850692422129214,
+              0.08446457576064859
+            ],
+            "std": 0.002075158922440502
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.00572796224173544,
+              0.006883905565246096
+            ],
+            "mean": 0.006226048117033163,
+            "per_seed": [
+              0.00572796224173544,
+              0.006883905565246096,
+              0.0060662765441179545
+            ],
+            "std": 0.0005943033387303699
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        },
+        "0.75": {
+          "mse_all": {
+            "bootstrap_ci95": [
+              0.05989888355543371,
+              0.06459280822309665
+            ],
+            "mean": 0.06240651042026002,
+            "per_seed": [
+              0.05989888355543371,
+              0.06459280822309665,
+              0.06272783948224969
+            ],
+            "std": 0.0023634025198816713
+          },
+          "mse_occluded": {
+            "bootstrap_ci95": [
+              0.08124948502518237,
+              0.08770512555202004
+            ],
+            "mean": 0.08472612831974402,
+            "per_seed": [
+              0.08124948502518237,
+              0.08770512555202004,
+              0.08522377438202966
+            ],
+            "std": 0.003256464702007153
+          },
+          "mse_visible": {
+            "bootstrap_ci95": [
+              0.00043140575478872734,
+              0.0007741424961125176
+            ],
+            "mean": 0.0005983394050268487,
+            "per_seed": [
+              0.0007741424961125176,
+              0.0005894699641793011,
+              0.00043140575478872734
+            ],
+            "std": 0.00017154042875958947
+          },
+          "per_seed_query_count": [
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "occlusion_mode": "block"
+    }
+  },
+  "seed_runs": [
+    {
+      "adapter_configuration": {
+        "flyhash_dim": 512,
+        "flyhash_fan_in": 128,
+        "flyhash_winners": 24,
+        "modern_hopfield_beta": 12.0,
+        "sdm_active_locations": 16,
+        "sdm_address_dim": 128,
+        "sdm_location_count": 256
+      },
+      "benchmark": "mnist",
+      "capacities": [
+        1000,
+        5000
+      ],
+      "dataset_file": "/media/sagesujal/DEV1/bytes/research/data/images/mnist_public.npz",
+      "dataset_provenance": {
+        "license_status": "not asserted by this run; verify upstream terms before redistribution",
+        "source": "https://yann.lecun.com/exdb/mnist/"
+      },
+      "dataset_sha256": "2d5c505fa2999d5b90f6a27f70cddb825097272637e0a4f5d9e9cf5346afe229",
+      "evidence_status": "algorithmic controls; current-model vision adapter and paper-faithful reproductions are not included",
+      "image_shape": [
+        28,
+        28
+      ],
+      "occlusion_levels": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "query_count": 128,
+      "results": {
+        "flyhash_image_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "sparse random projection winner-take-all codes with associative candidate readout",
+          "fit_seconds": 0.21651307300271583,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.04899020460288739,
+              "mse_occluded": 0.10764645384551841,
+              "mse_visible": 0.02943812188823358,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.07083753921324387,
+              "mse_occluded": 0.12502372192102484,
+              "mse_visible": 0.014393598683454911,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.08850108089973219,
+              "mse_occluded": 0.11912287015002221,
+              "mse_visible": 0.0037022806895947724,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "flyhash_image_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "sparse random projection winner-take-all codes with associative candidate readout",
+          "fit_seconds": 1.3488311500004784,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.045428602112224326,
+              "mse_occluded": 0.10399830338974425,
+              "mse_visible": 0.025905368267558515,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.07119105725723784,
+              "mse_occluded": 0.1261428062862251,
+              "mse_visible": 0.013949652803603385,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.09361982349946629,
+              "mse_occluded": 0.12643496533564758,
+              "mse_visible": 0.002747123397256246,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "kanerva_sdm_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "binary hard-location writes and distance-weighted distributed pixel reads",
+          "fit_seconds": 0.22423410599731142,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.06181046477286145,
+              "mse_occluded": 0.11371123042772524,
+              "mse_visible": 0.04451020873966627,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.06513195257866755,
+              "mse_occluded": 0.1110346226778347,
+              "mse_visible": 0.01731666987097924,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.0668836586701218,
+              "mse_occluded": 0.0894735167385079,
+              "mse_visible": 0.004327130230517895,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "kanerva_sdm_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "binary hard-location writes and distance-weighted distributed pixel reads",
+          "fit_seconds": 2.386845345998154,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.061778671690262854,
+              "mse_occluded": 0.11379676600336097,
+              "mse_visible": 0.044439306802814826,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.06527904557879083,
+              "mse_occluded": 0.11121666780672967,
+              "mse_visible": 0.017427356998723553,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.06628414473379962,
+              "mse_occluded": 0.08866130682872608,
+              "mse_visible": 0.004316619635368113,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "modern_hopfield_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "softmax kernel retrieval over normalized visible-pixel similarity",
+          "fit_seconds": 2.4397002562182024e-05,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.039533369617856806,
+              "mse_occluded": 0.08624301668896805,
+              "mse_visible": 0.023963487530636485,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.04894345861976035,
+              "mse_occluded": 0.0901632744789822,
+              "mse_visible": 0.006006151707765639,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.06123411125736311,
+              "mse_occluded": 0.08302572387037799,
+              "mse_visible": 0.0008881061449130812,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "modern_hopfield_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "softmax kernel retrieval over normalized visible-pixel similarity",
+          "fit_seconds": 3.156200182274915e-05,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.03898317471976043,
+              "mse_occluded": 0.08516257975134067,
+              "mse_visible": 0.023590039896589587,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.0465153516488499,
+              "mse_occluded": 0.08567124532419257,
+              "mse_visible": 0.00572796224173544,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.05989888355543371,
+              "mse_occluded": 0.08124948502518237,
+              "mse_visible": 0.0007741424961125176,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        }
+      },
+      "seed": 0,
+      "test_image_count": 10000,
+      "train_image_count": 60000
+    },
+    {
+      "adapter_configuration": {
+        "flyhash_dim": 512,
+        "flyhash_fan_in": 128,
+        "flyhash_winners": 24,
+        "modern_hopfield_beta": 12.0,
+        "sdm_active_locations": 16,
+        "sdm_address_dim": 128,
+        "sdm_location_count": 256
+      },
+      "benchmark": "mnist",
+      "capacities": [
+        1000,
+        5000
+      ],
+      "dataset_file": "/media/sagesujal/DEV1/bytes/research/data/images/mnist_public.npz",
+      "dataset_provenance": {
+        "license_status": "not asserted by this run; verify upstream terms before redistribution",
+        "source": "https://yann.lecun.com/exdb/mnist/"
+      },
+      "dataset_sha256": "2d5c505fa2999d5b90f6a27f70cddb825097272637e0a4f5d9e9cf5346afe229",
+      "evidence_status": "algorithmic controls; current-model vision adapter and paper-faithful reproductions are not included",
+      "image_shape": [
+        28,
+        28
+      ],
+      "occlusion_levels": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "query_count": 128,
+      "results": {
+        "flyhash_image_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "sparse random projection winner-take-all codes with associative candidate readout",
+          "fit_seconds": 0.24305516500317026,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.050241167984495405,
+              "mse_occluded": 0.1127209559926996,
+              "mse_visible": 0.02941457229826483,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.07153930538333952,
+              "mse_occluded": 0.12504502205410972,
+              "mse_visible": 0.015804183366981306,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.07739719175151549,
+              "mse_occluded": 0.10430251917568967,
+              "mse_visible": 0.002890132575601001,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "flyhash_image_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "sparse random projection winner-take-all codes with associative candidate readout",
+          "fit_seconds": 1.1681902450000052,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.05128369240264874,
+              "mse_occluded": 0.12076628731301753,
+              "mse_visible": 0.028122828671257594,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.07288125870400108,
+              "mse_occluded": 0.1276824815722648,
+              "mse_visible": 0.015796651250639115,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.07776889664819464,
+              "mse_occluded": 0.10494314800598659,
+              "mse_visible": 0.002517124385576608,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "kanerva_sdm_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "binary hard-location writes and distance-weighted distributed pixel reads",
+          "fit_seconds": 0.751264867001737,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.06566186973941512,
+              "mse_occluded": 0.1257388499507215,
+              "mse_visible": 0.04563620929548051,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.06937358668074012,
+              "mse_occluded": 0.1159658320248127,
+              "mse_visible": 0.020839996224822244,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.07066107884747908,
+              "mse_occluded": 0.09486143052345142,
+              "mse_visible": 0.003644718228624555,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "kanerva_sdm_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "binary hard-location writes and distance-weighted distributed pixel reads",
+          "fit_seconds": 1.4262042279988236,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.06601552138454281,
+              "mse_occluded": 0.12627394875744358,
+              "mse_visible": 0.04592937874258496,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.06946291381609626,
+              "mse_occluded": 0.11619140766561031,
+              "mse_visible": 0.02078739930584561,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.0706496624625288,
+              "mse_occluded": 0.0948450552241411,
+              "mse_visible": 0.0036470317940278107,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "modern_hopfield_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "softmax kernel retrieval over normalized visible-pixel similarity",
+          "fit_seconds": 5.294999937177636e-05,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.04067940077948151,
+              "mse_occluded": 0.09123268864641432,
+              "mse_visible": 0.02382830462011043,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.04937636505928822,
+              "mse_occluded": 0.08993249764898792,
+              "mse_visible": 0.007130393529052981,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.06567953941703308,
+              "mse_occluded": 0.08914952962368261,
+              "mse_visible": 0.0006857172039644865,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "modern_hopfield_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "softmax kernel retrieval over normalized visible-pixel similarity",
+          "fit_seconds": 3.1952000426827e-05,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.04041557446180377,
+              "mse_occluded": 0.09099344411515631,
+              "mse_visible": 0.0235562844445667,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.048528301682381425,
+              "mse_occluded": 0.08850692422129214,
+              "mse_visible": 0.006883905565246096,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.06459280822309665,
+              "mse_occluded": 0.08770512555202004,
+              "mse_visible": 0.0005894699641793011,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        }
+      },
+      "seed": 1,
+      "test_image_count": 10000,
+      "train_image_count": 60000
+    },
+    {
+      "adapter_configuration": {
+        "flyhash_dim": 512,
+        "flyhash_fan_in": 128,
+        "flyhash_winners": 24,
+        "modern_hopfield_beta": 12.0,
+        "sdm_active_locations": 16,
+        "sdm_address_dim": 128,
+        "sdm_location_count": 256
+      },
+      "benchmark": "mnist",
+      "capacities": [
+        1000,
+        5000
+      ],
+      "dataset_file": "/media/sagesujal/DEV1/bytes/research/data/images/mnist_public.npz",
+      "dataset_provenance": {
+        "license_status": "not asserted by this run; verify upstream terms before redistribution",
+        "source": "https://yann.lecun.com/exdb/mnist/"
+      },
+      "dataset_sha256": "2d5c505fa2999d5b90f6a27f70cddb825097272637e0a4f5d9e9cf5346afe229",
+      "evidence_status": "algorithmic controls; current-model vision adapter and paper-faithful reproductions are not included",
+      "image_shape": [
+        28,
+        28
+      ],
+      "occlusion_levels": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "query_count": 128,
+      "results": {
+        "flyhash_image_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "sparse random projection winner-take-all codes with associative candidate readout",
+          "fit_seconds": 0.11180830499870353,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.04968194403045345,
+              "mse_occluded": 0.11027609492884949,
+              "mse_visible": 0.02948389335506363,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.06609373175888322,
+              "mse_occluded": 0.11569244221027475,
+              "mse_visible": 0.01442840842764781,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.07899474042642396,
+              "mse_occluded": 0.10664656732114963,
+              "mse_visible": 0.002420449215833287,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "flyhash_image_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "sparse random projection winner-take-all codes with associative candidate readout",
+          "fit_seconds": 0.7259755049999512,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.04800719075865345,
+              "mse_occluded": 0.11355973575700773,
+              "mse_visible": 0.026156342077229056,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.06980831742839655,
+              "mse_occluded": 0.12243510147527559,
+              "mse_visible": 0.014988750964221254,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.08227774550323375,
+              "mse_occluded": 0.11088463748455979,
+              "mse_visible": 0.0030586631239657436,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "kanerva_sdm_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "binary hard-location writes and distance-weighted distributed pixel reads",
+          "fit_seconds": 0.21961940600158414,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.06403401505667716,
+              "mse_occluded": 0.12100677529815584,
+              "mse_visible": 0.04504309516050853,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.06666499696439132,
+              "mse_occluded": 0.11199852771824226,
+              "mse_visible": 0.019442568109752756,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.0688088265596889,
+              "mse_occluded": 0.0928279786312487,
+              "mse_visible": 0.002294250468725778,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "kanerva_sdm_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "binary hard-location writes and distance-weighted distributed pixel reads",
+          "fit_seconds": 1.0930295489997661,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.0639239159936551,
+              "mse_occluded": 0.12087239007814787,
+              "mse_visible": 0.044941090600332245,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.06642418965930119,
+              "mse_occluded": 0.11152702462277375,
+              "mse_visible": 0.01944206902089718,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.0683944599586539,
+              "mse_occluded": 0.09228047908982262,
+              "mse_visible": 0.002248560633937302,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "modern_hopfield_fixed_pixels|capacity=1000": {
+          "capacity": 1000,
+          "description": "softmax kernel retrieval over normalized visible-pixel similarity",
+          "fit_seconds": 1.955799962161109e-05,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.03906815205846215,
+              "mse_occluded": 0.08904029219411314,
+              "mse_visible": 0.022410772176954197,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.046996084311103914,
+              "mse_occluded": 0.08626671448291745,
+              "mse_visible": 0.006089177509437604,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.06391722295666113,
+              "mse_occluded": 0.08679099727305584,
+              "mse_visible": 0.0005744657918000939,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        },
+        "modern_hopfield_fixed_pixels|capacity=5000": {
+          "capacity": 5000,
+          "description": "softmax kernel retrieval over normalized visible-pixel similarity",
+          "fit_seconds": 2.317100006621331e-05,
+          "metrics_by_occlusion_fraction": {
+            "0.25": {
+              "mse_all": 0.03874758506208309,
+              "mse_occluded": 0.0881723010679707,
+              "mse_visible": 0.02227268032675056,
+              "query_count": 128
+            },
+            "0.5": {
+              "mse_all": 0.04606540855456842,
+              "mse_occluded": 0.08446457576064859,
+              "mse_visible": 0.0060662765441179545,
+              "query_count": 128
+            },
+            "0.75": {
+              "mse_all": 0.06272783948224969,
+              "mse_occluded": 0.08522377438202966,
+              "mse_visible": 0.00043140575478872734,
+              "query_count": 128
+            }
+          },
+          "occlusion_mode": "block"
+        }
+      },
+      "seed": 2,
+      "test_image_count": 10000,
+      "train_image_count": 60000
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "test_image_count": 10000,
+  "train_image_count": 60000
+}

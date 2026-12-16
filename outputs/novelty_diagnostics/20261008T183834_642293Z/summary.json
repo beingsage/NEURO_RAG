@@ -1,0 +1,865 @@
+{
+  "evaluations": {
+    "conductance_synapse": {
+      "conductance_mode_voltage_dependent": true,
+      "current_mode_voltage_invariant": true,
+      "excitatory_current_at_rest": 0.46807679007201547,
+      "excitatory_current_at_reversal": 0.0,
+      "expected_signs_and_reversal": true,
+      "inhibitory_current_at_rest": -0.46807679007201547,
+      "inhibitory_current_at_reversal": 0.0,
+      "inhibitory_current_below_reversal": 0.46807679007201547,
+      "protocol": "same delayed bi-exponential event evaluated at rest/reversal voltages; current-based mode is voltage-invariant; conductance mode changes sign around reversal potential; analytic diagnostic only",
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    "dg_recruitment": {
+      "modes": {
+        "fixed_dictionary": {
+          "allocated_units": 86,
+          "mean_between_cluster_jaccard": 0.009746588693957114,
+          "mean_pairwise_code_jaccard": 0.03559980611064203,
+          "mean_within_cluster_jaccard": 0.1519392844857241,
+          "pattern_count": 12,
+          "read_only_exact_code_match_rate": 0.0,
+          "recruited_units": 0,
+          "unique_codes": 12
+        },
+        "recruit_unused_units": {
+          "allocated_units": 40,
+          "mean_between_cluster_jaccard": 0.0,
+          "mean_pairwise_code_jaccard": 0.18181818181818182,
+          "mean_within_cluster_jaccard": 1.0,
+          "pattern_count": 12,
+          "read_only_exact_code_match_rate": 1.0,
+          "recruited_units": 40,
+          "unique_codes": 4
+        }
+      },
+      "protocol": "seeded clustered sparse vectors; fixed dictionary versus opt-in unused-unit recruitment; read-only re-encoding and within/between cluster code overlap; synthetic mechanism diagnostic",
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    "rate_matched_delay_jitter": {
+      "candidate_count": 8,
+      "condition_count": 4,
+      "conditions": {
+        "delay_jitter_sd_0.5ms": {
+          "delay_jitter_sd_ms": 0.5,
+          "identity_mrr": 0.4520833333333333,
+          "identity_recall_at_1": 0.25,
+          "mean_ca3_spike_events": 427.5,
+          "mean_input_spike_events": 13.0,
+          "mean_input_synapse_deliveries": 55.125,
+          "per_query": [
+            {
+              "ca3_spike_events": 411,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "0",
+              "relation_confidence": 0.31749236738665676,
+              "relation_correct": false,
+              "target_jaccard": 0.5393258426966292,
+              "target_rank_midpoint": 5.0,
+              "target_relation": "WORKS_AT",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 457,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "1",
+              "relation_confidence": 0.3210402175621946,
+              "relation_correct": false,
+              "target_jaccard": 0.5054945054945055,
+              "target_rank_midpoint": 6.0,
+              "target_relation": "MANAGES",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 356,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 54,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "2",
+              "relation_confidence": 0.32301424411131996,
+              "relation_correct": true,
+              "target_jaccard": 0.4883720930232558,
+              "target_rank_midpoint": 4.0,
+              "target_relation": "REPORTS_TO",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 403,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 54,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "3",
+              "relation_confidence": 0.32435940268789937,
+              "relation_correct": false,
+              "target_jaccard": 0.6021505376344086,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "FRIENDS_WITH",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 421,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "4",
+              "relation_confidence": 0.32202220325482367,
+              "relation_correct": false,
+              "target_jaccard": 0.5728155339805825,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "WORKS_AT",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 424,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "5",
+              "relation_confidence": 0.3162665238420402,
+              "relation_correct": false,
+              "target_jaccard": 0.6373626373626373,
+              "target_rank_midpoint": 1.0,
+              "target_relation": "MANAGES",
+              "target_unique_top1": true
+            },
+            {
+              "ca3_spike_events": 433,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "6",
+              "relation_confidence": 0.31915513517703437,
+              "relation_correct": true,
+              "target_jaccard": 0.6421052631578947,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "REPORTS_TO",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 515,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "7",
+              "relation_confidence": 0.3202811835794386,
+              "relation_correct": false,
+              "target_jaccard": 0.71,
+              "target_rank_midpoint": 1.0,
+              "target_relation": "FRIENDS_WITH",
+              "target_unique_top1": true
+            }
+          ],
+          "query_count": 8,
+          "relation_accuracy": 0.25
+        },
+        "delay_jitter_sd_0ms": {
+          "delay_jitter_sd_ms": 0.0,
+          "identity_mrr": 0.4520833333333333,
+          "identity_recall_at_1": 0.25,
+          "mean_ca3_spike_events": 426.5,
+          "mean_input_spike_events": 13.0,
+          "mean_input_synapse_deliveries": 55.125,
+          "per_query": [
+            {
+              "ca3_spike_events": 407,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "0",
+              "relation_confidence": 0.3173093947706817,
+              "relation_correct": false,
+              "target_jaccard": 0.5393258426966292,
+              "target_rank_midpoint": 5.0,
+              "target_relation": "WORKS_AT",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 457,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "1",
+              "relation_confidence": 0.3210657005806802,
+              "relation_correct": false,
+              "target_jaccard": 0.5054945054945055,
+              "target_rank_midpoint": 6.0,
+              "target_relation": "MANAGES",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 358,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 54,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "2",
+              "relation_confidence": 0.3236144506607211,
+              "relation_correct": true,
+              "target_jaccard": 0.5,
+              "target_rank_midpoint": 4.0,
+              "target_relation": "REPORTS_TO",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 400,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 54,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "3",
+              "relation_confidence": 0.3245363267964875,
+              "relation_correct": false,
+              "target_jaccard": 0.6021505376344086,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "FRIENDS_WITH",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 423,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "4",
+              "relation_confidence": 0.3221617838573142,
+              "relation_correct": false,
+              "target_jaccard": 0.5728155339805825,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "WORKS_AT",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 425,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "5",
+              "relation_confidence": 0.3161233394558519,
+              "relation_correct": false,
+              "target_jaccard": 0.6373626373626373,
+              "target_rank_midpoint": 1.0,
+              "target_relation": "MANAGES",
+              "target_unique_top1": true
+            },
+            {
+              "ca3_spike_events": 432,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "6",
+              "relation_confidence": 0.31930725260650467,
+              "relation_correct": true,
+              "target_jaccard": 0.6421052631578947,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "REPORTS_TO",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 510,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "7",
+              "relation_confidence": 0.32049747169255605,
+              "relation_correct": false,
+              "target_jaccard": 0.7,
+              "target_rank_midpoint": 1.0,
+              "target_relation": "FRIENDS_WITH",
+              "target_unique_top1": true
+            }
+          ],
+          "query_count": 8,
+          "relation_accuracy": 0.25
+        },
+        "delay_jitter_sd_1ms": {
+          "delay_jitter_sd_ms": 1.0,
+          "identity_mrr": 0.4520833333333333,
+          "identity_recall_at_1": 0.25,
+          "mean_ca3_spike_events": 422.0,
+          "mean_input_spike_events": 13.0,
+          "mean_input_synapse_deliveries": 55.125,
+          "per_query": [
+            {
+              "ca3_spike_events": 409,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "0",
+              "relation_confidence": 0.3182410723245665,
+              "relation_correct": false,
+              "target_jaccard": 0.5393258426966292,
+              "target_rank_midpoint": 5.0,
+              "target_relation": "WORKS_AT",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 444,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "1",
+              "relation_confidence": 0.3214508413800178,
+              "relation_correct": false,
+              "target_jaccard": 0.5054945054945055,
+              "target_rank_midpoint": 6.0,
+              "target_relation": "MANAGES",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 357,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 54,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "2",
+              "relation_confidence": 0.32385234549651853,
+              "relation_correct": true,
+              "target_jaccard": 0.5,
+              "target_rank_midpoint": 4.0,
+              "target_relation": "REPORTS_TO",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 400,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 54,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "3",
+              "relation_confidence": 0.3244700953348635,
+              "relation_correct": false,
+              "target_jaccard": 0.6021505376344086,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "FRIENDS_WITH",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 419,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "4",
+              "relation_confidence": 0.3221957284415195,
+              "relation_correct": false,
+              "target_jaccard": 0.5728155339805825,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "WORKS_AT",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 422,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "5",
+              "relation_confidence": 0.3173172888883462,
+              "relation_correct": false,
+              "target_jaccard": 0.6373626373626373,
+              "target_rank_midpoint": 1.0,
+              "target_relation": "MANAGES",
+              "target_unique_top1": true
+            },
+            {
+              "ca3_spike_events": 425,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "6",
+              "relation_confidence": 0.3203453107677991,
+              "relation_correct": true,
+              "target_jaccard": 0.631578947368421,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "REPORTS_TO",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 500,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "7",
+              "relation_confidence": 0.31958233110532624,
+              "relation_correct": false,
+              "target_jaccard": 0.7,
+              "target_rank_midpoint": 1.0,
+              "target_relation": "FRIENDS_WITH",
+              "target_unique_top1": true
+            }
+          ],
+          "query_count": 8,
+          "relation_accuracy": 0.25
+        },
+        "delay_jitter_sd_2ms": {
+          "delay_jitter_sd_ms": 2.0,
+          "identity_mrr": 0.4520833333333333,
+          "identity_recall_at_1": 0.25,
+          "mean_ca3_spike_events": 426.125,
+          "mean_input_spike_events": 13.0,
+          "mean_input_synapse_deliveries": 55.125,
+          "per_query": [
+            {
+              "ca3_spike_events": 390,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "0",
+              "relation_confidence": 0.31614537243423885,
+              "relation_correct": false,
+              "target_jaccard": 0.5393258426966292,
+              "target_rank_midpoint": 5.0,
+              "target_relation": "WORKS_AT",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 455,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "1",
+              "relation_confidence": 0.32210851896498033,
+              "relation_correct": false,
+              "target_jaccard": 0.5054945054945055,
+              "target_rank_midpoint": 6.0,
+              "target_relation": "MANAGES",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 362,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 54,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "2",
+              "relation_confidence": 0.324636587487255,
+              "relation_correct": true,
+              "target_jaccard": 0.5,
+              "target_rank_midpoint": 4.0,
+              "target_relation": "REPORTS_TO",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 422,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 54,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "3",
+              "relation_confidence": 0.32529094357562227,
+              "relation_correct": false,
+              "target_jaccard": 0.6129032258064516,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "FRIENDS_WITH",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 417,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "4",
+              "relation_confidence": 0.32154788226909525,
+              "relation_correct": false,
+              "target_jaccard": 0.5922330097087378,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "WORKS_AT",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 408,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 55,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "5",
+              "relation_confidence": 0.31558959711936313,
+              "relation_correct": false,
+              "target_jaccard": 0.6483516483516484,
+              "target_rank_midpoint": 1.0,
+              "target_relation": "MANAGES",
+              "target_unique_top1": true
+            },
+            {
+              "ca3_spike_events": 433,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "6",
+              "relation_confidence": 0.31870599659157134,
+              "relation_correct": true,
+              "target_jaccard": 0.6421052631578947,
+              "target_rank_midpoint": 3.0,
+              "target_relation": "REPORTS_TO",
+              "target_unique_top1": false
+            },
+            {
+              "ca3_spike_events": 522,
+              "input_spike_events": 13,
+              "input_synapse_deliveries": 56,
+              "predicted_relation": "REPORTS_TO",
+              "query_id": "7",
+              "relation_confidence": 0.3200777601622484,
+              "relation_correct": false,
+              "target_jaccard": 0.72,
+              "target_rank_midpoint": 1.0,
+              "target_relation": "FRIENDS_WITH",
+              "target_unique_top1": true
+            }
+          ],
+          "query_count": 8,
+          "relation_accuracy": 0.25
+        }
+      },
+      "input_event_rate_invariant": true,
+      "protocol": "same trained memory and graph cues; zero-mean static perturbations applied only to EC\u2192CA3 graph synaptic delays; presynaptic input events are unchanged; relation and assembly-identity scores are both reported",
+      "seed": 42,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    "reentrant_refinement": {
+      "candidate_count": 8,
+      "conditions": {
+        "ca1_reentrant": {
+          "mean_iterations_completed": 1.0,
+          "mean_target_jaccard": 0.692367910833517,
+          "mrr": 0.4510416666666667,
+          "per_query": [
+            {
+              "iterations_completed": 1,
+              "target_episode_index": 0,
+              "target_jaccard": 0.5844155844155844,
+              "target_rank": 8,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 1,
+              "target_episode_index": 1,
+              "target_jaccard": 0.7368421052631579,
+              "target_rank": 2,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 1,
+              "target_episode_index": 2,
+              "target_jaccard": 0.6666666666666666,
+              "target_rank": 4,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 1,
+              "target_episode_index": 3,
+              "target_jaccard": 0.725,
+              "target_rank": 3,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 1,
+              "target_episode_index": 4,
+              "target_jaccard": 0.620253164556962,
+              "target_rank": 5,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 1,
+              "target_episode_index": 5,
+              "target_jaccard": 0.6486486486486487,
+              "target_rank": 5,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 1,
+              "target_episode_index": 6,
+              "target_jaccard": 0.7837837837837838,
+              "target_rank": 1,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 1,
+              "target_episode_index": 7,
+              "target_jaccard": 0.7733333333333333,
+              "target_rank": 1,
+              "top1_episode_index": 7
+            }
+          ],
+          "query_count": 8,
+          "recall_at_1": 0.25
+        },
+        "one_shot": {
+          "mean_iterations_completed": 0.0,
+          "mean_target_jaccard": 0.5176154716440948,
+          "mrr": 0.675,
+          "per_query": [
+            {
+              "iterations_completed": 0,
+              "target_episode_index": 0,
+              "target_jaccard": 0.5573770491803278,
+              "target_rank": 1,
+              "top1_episode_index": 0
+            },
+            {
+              "iterations_completed": 0,
+              "target_episode_index": 1,
+              "target_jaccard": 0.6029411764705882,
+              "target_rank": 2,
+              "top1_episode_index": 0
+            },
+            {
+              "iterations_completed": 0,
+              "target_episode_index": 2,
+              "target_jaccard": 0.42857142857142855,
+              "target_rank": 5,
+              "top1_episode_index": 7
+            },
+            {
+              "iterations_completed": 0,
+              "target_episode_index": 3,
+              "target_jaccard": 0.5555555555555556,
+              "target_rank": 2,
+              "top1_episode_index": 4
+            },
+            {
+              "iterations_completed": 0,
+              "target_episode_index": 4,
+              "target_jaccard": 0.4,
+              "target_rank": 5,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 0,
+              "target_episode_index": 5,
+              "target_jaccard": 0.5161290322580645,
+              "target_rank": 1,
+              "top1_episode_index": 5
+            },
+            {
+              "iterations_completed": 0,
+              "target_episode_index": 6,
+              "target_jaccard": 0.5362318840579711,
+              "target_rank": 1,
+              "top1_episode_index": 6
+            },
+            {
+              "iterations_completed": 0,
+              "target_episode_index": 7,
+              "target_jaccard": 0.5441176470588235,
+              "target_rank": 1,
+              "top1_episode_index": 7
+            }
+          ],
+          "query_count": 8,
+          "recall_at_1": 0.5
+        }
+      },
+      "protocol": "matched partial-SQL queries; sparse CA1 output is converted to EC reinstatement spikes; one re-entrant CA3 pass versus one-shot baseline; no source-record replay",
+      "query_count": 8,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    "synaptic_kernel": {
+      "arrival_time_ms": 2.0,
+      "current_at_arrival": 0.0,
+      "event_weight": 0.7,
+      "expected_peak_time_ms": 3.441915461798894,
+      "first_post_arrival_current": 0.06800860859438022,
+      "inhibitory_sign_preserved": true,
+      "peak_current": 0.6999905089302826,
+      "peak_time_ms": 3.45,
+      "peak_to_weight_ratio": 0.9999864413289752,
+      "protocol": "sample excitatory and inhibitory delayed events through the peak-normalized difference-of-exponentials current kernel; mechanism diagnostic, not biological validation",
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    "theta_phase_gating": {
+      "correct_phase_mean_target_jaccard": 0.496653443683638,
+      "correct_phase_recall_at_1": 0.8333333333333334,
+      "mean_target_jaccard_delta": 0.496653443683638,
+      "per_query": [
+        {
+          "ca3_spike_events": 91,
+          "phase_condition": "correct_phase",
+          "target_episode_index": 0,
+          "target_jaccard": 0.49230769230769234,
+          "target_rank": 1,
+          "theta_cue_gain": 1.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 0
+        },
+        {
+          "ca3_spike_events": 0,
+          "phase_condition": "wrong_phase",
+          "target_episode_index": 0,
+          "target_jaccard": 0.0,
+          "target_rank": 1,
+          "theta_cue_gain": 0.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 0
+        },
+        {
+          "ca3_spike_events": 119,
+          "phase_condition": "correct_phase",
+          "target_episode_index": 1,
+          "target_jaccard": 0.5217391304347826,
+          "target_rank": 3,
+          "theta_cue_gain": 1.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 5
+        },
+        {
+          "ca3_spike_events": 0,
+          "phase_condition": "wrong_phase",
+          "target_episode_index": 1,
+          "target_jaccard": 0.0,
+          "target_rank": 2,
+          "theta_cue_gain": 0.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 0
+        },
+        {
+          "ca3_spike_events": 133,
+          "phase_condition": "correct_phase",
+          "target_episode_index": 2,
+          "target_jaccard": 0.5606060606060606,
+          "target_rank": 1,
+          "theta_cue_gain": 1.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 2
+        },
+        {
+          "ca3_spike_events": 0,
+          "phase_condition": "wrong_phase",
+          "target_episode_index": 2,
+          "target_jaccard": 0.0,
+          "target_rank": 3,
+          "theta_cue_gain": 0.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 0
+        },
+        {
+          "ca3_spike_events": 36,
+          "phase_condition": "correct_phase",
+          "target_episode_index": 3,
+          "target_jaccard": 0.3582089552238806,
+          "target_rank": 1,
+          "theta_cue_gain": 1.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 3
+        },
+        {
+          "ca3_spike_events": 0,
+          "phase_condition": "wrong_phase",
+          "target_episode_index": 3,
+          "target_jaccard": 0.0,
+          "target_rank": 4,
+          "theta_cue_gain": 0.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 0
+        },
+        {
+          "ca3_spike_events": 30,
+          "phase_condition": "correct_phase",
+          "target_episode_index": 4,
+          "target_jaccard": 0.4,
+          "target_rank": 1,
+          "theta_cue_gain": 1.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 4
+        },
+        {
+          "ca3_spike_events": 0,
+          "phase_condition": "wrong_phase",
+          "target_episode_index": 4,
+          "target_jaccard": 0.0,
+          "target_rank": 5,
+          "theta_cue_gain": 0.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 0
+        },
+        {
+          "ca3_spike_events": 102,
+          "phase_condition": "correct_phase",
+          "target_episode_index": 5,
+          "target_jaccard": 0.6470588235294118,
+          "target_rank": 1,
+          "theta_cue_gain": 1.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 5
+        },
+        {
+          "ca3_spike_events": 0,
+          "phase_condition": "wrong_phase",
+          "target_episode_index": 5,
+          "target_jaccard": 0.0,
+          "target_rank": 6,
+          "theta_cue_gain": 0.0,
+          "theta_frequency_hz": 8.0,
+          "theta_oscillator_enabled": true,
+          "top1_episode_index": 0
+        }
+      ],
+      "protocol": "continuous 8 Hz CA3 theta phase oscillator with complementary encode/retrieve gates; partial-SQL retrieval at retrieve-favored versus encode-favored initial phases; CA3-assembly Jaccard ranking; synthetic mechanism diagnostic only",
+      "query_count": 6,
+      "status": "DIAGNOSTIC_ONLY",
+      "wrong_phase_mean_target_jaccard": 0.0,
+      "wrong_phase_recall_at_1": 0.16666666666666666
+    }
+  },
+  "manifest": {
+    "claim_boundary": "synthetic component diagnostics; no public benchmark, paper reproduction, hardware measurement, or superiority claim is implied",
+    "diagnostic_only": true,
+    "git_sha": "10c03ed",
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "python_version": "3.13.13",
+    "run_id": "20261008T183834_642293Z",
+    "selected_evaluations": [
+      "dg_recruitment",
+      "synaptic_kernel",
+      "conductance_synapse",
+      "theta_phase_gating",
+      "reentrant_refinement",
+      "rate_matched_delay_jitter"
+    ],
+    "source_sha256": {
+      "benchmark.py": "f2b721f7fd10e180f031c05fc27acdc848b2ae895ff5f6e4996338e27d558ce1",
+      "spiking_multimodal_memory.py": "37e0a38d99bc929d96c3723508a1fc8e62f814495ab1ee13054ed1b8d9d65a04",
+      "tools/run_novelty_diagnostics.py": "b80f8a69ecf216317b8a6dec7bb3c88410103d8cc4be804f3ac1df17640acdff"
+    },
+    "timestamp_utc": "2026-10-08T18:38:34.642293+00:00"
+  },
+  "summary_rows": [
+    {
+      "evaluation": "dg_recruitment",
+      "key_metric": "unique codes fixed/recruit=12/4; recruited units=40; read-only match=1.0",
+      "result": "DIAGNOSTIC"
+    },
+    {
+      "evaluation": "synaptic_kernel",
+      "key_metric": "at-arrival=0.0, peak/weight=0.9999864413289752, inhibitory sign=True",
+      "result": "DIAGNOSTIC"
+    },
+    {
+      "evaluation": "conductance_synapse",
+      "key_metric": "voltage-dependent=True; expected signs/reversals=True",
+      "result": "DIAGNOSTIC"
+    },
+    {
+      "evaluation": "theta_phase_gating",
+      "key_metric": "correct/wrong Jaccard=0.496653443683638/0.0; queries=6",
+      "result": "DIAGNOSTIC"
+    },
+    {
+      "evaluation": "reentrant_refinement",
+      "key_metric": "one_shot MRR=0.675, ca1_reentrant MRR=0.4510416666666667",
+      "result": "DIAGNOSTIC"
+    },
+    {
+      "evaluation": "rate_matched_delay_jitter",
+      "key_metric": "input-rate invariant=True; delay_jitter_sd_0ms relation=0.25, delay_jitter_sd_0.5ms relation=0.25, delay_jitter_sd_1ms relation=0.25, delay_jitter_sd_2ms relation=0.25",
+      "result": "DIAGNOSTIC"
+    }
+  ]
+}

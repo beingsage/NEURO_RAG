@@ -10,6 +10,8 @@ Conditions:
   - no delay
   - random delay
   - no STDP
+  - no assembly reinforcement
+  - no DG-bridge reinforcement
   - no DG
   - no CA3 recurrence
   - full model
@@ -50,6 +52,8 @@ class ConditionSpec:
     use_dg: bool = True
     use_recurrence: bool = True
     disable_stdp: bool = False
+    disable_assembly_reinforcement: bool = False
+    disable_dg_bridge_learning: bool = False
 
 
 CONDITIONS: "OrderedDict[str, ConditionSpec]" = OrderedDict(
@@ -57,6 +61,12 @@ CONDITIONS: "OrderedDict[str, ConditionSpec]" = OrderedDict(
         ("no_delay", ConditionSpec(name="no_delay", graph_delay_mode="zero")),
         ("random_delay", ConditionSpec(name="random_delay", graph_delay_mode="random")),
         ("no_stdp", ConditionSpec(name="no_stdp", disable_stdp=True)),
+        ("no_assembly_reinforcement", ConditionSpec(
+            name="no_assembly_reinforcement", disable_assembly_reinforcement=True,
+        )),
+        ("no_dg_bridge_learning", ConditionSpec(
+            name="no_dg_bridge_learning", disable_dg_bridge_learning=True,
+        )),
         ("no_dg", ConditionSpec(name="no_dg", use_dg=False)),
         ("no_ca3_recurrence", ConditionSpec(name="no_ca3_recurrence", use_recurrence=False)),
         ("full", ConditionSpec(name="full")),
@@ -180,15 +190,15 @@ def _apply_condition(mem: MultiModalMemory, spec: ConditionSpec, seed: int) -> N
     rng = np.random.RandomState(seed + 10_000)
 
     if spec.graph_delay_mode == "zero":
-        mem.graph_enc.RELATION_DELAYS = {key: 0.0 for key in mem.graph_enc.RELATION_DELAYS}
+        mem.graph_enc.relation_delays = {key: 0.0 for key in mem.graph_enc.relation_delays}
     elif spec.graph_delay_mode == "random":
-        rels = list(mem.graph_enc.RELATION_DELAYS.keys())
-        mem.graph_enc.RELATION_DELAYS = {
+        rels = list(mem.graph_enc.relation_delays.keys())
+        mem.graph_enc.relation_delays = {
             rel: float(rng.uniform(0.0, 8.0)) for rel in rels
         }
 
     if not spec.use_dg:
-        mem.dg.encode = lambda _x: set()  # type: ignore[method-assign]
+        mem.dg.encode = lambda _x, update_state=True: set()  # type: ignore[method-assign]
         mem.dg.to_spikes = lambda _active, t_offset=0.0: {}  # type: ignore[method-assign]
         mem.dg.update = lambda _x, _active: None  # type: ignore[method-assign]
         mem.dg.W[:] = 0.0
@@ -198,6 +208,10 @@ def _apply_condition(mem: MultiModalMemory, spec: ConditionSpec, seed: int) -> N
 
     if spec.disable_stdp:
         _disable_ca3_stdp(mem)
+    if spec.disable_assembly_reinforcement:
+        mem.enable_assembly_reinforcement = False
+    if spec.disable_dg_bridge_learning:
+        mem.enable_dg_bridge_learning = False
 
 
 def _strip_ca3_recurrence(mem: MultiModalMemory) -> None:
@@ -225,10 +239,10 @@ def _strip_ca3_recurrence(mem: MultiModalMemory) -> None:
 
 
 def _disable_ca3_stdp(mem: MultiModalMemory) -> None:
-    for syn in mem.ca3.synapses:
-        syn.stdp_update = lambda *args, **kwargs: None  # type: ignore[method-assign]
-    mem.ca3.reinforce_assembly = lambda *args, **kwargs: None  # type: ignore[method-assign]
-    mem._reinforce_dg_bridge = lambda *args, **kwargs: None  # type: ignore[method-assign]
+    # Keep set-wise assembly and DG-bridge reinforcement intact so this is a
+    # specific STDP ablation, including inhibitory STDP.
+    mem.enable_stdp = False
+    mem.ca3.enable_istdp = False
 
 
 def _build_memory(
@@ -516,11 +530,35 @@ def _render_markdown(summary: Dict[str, Any]) -> str:
         f"- Partial SQL cue fraction: `{summary['cue_fraction']}`",
         f"- Retrieval duration: `{summary['duration_ms']} ms`",
         "",
+        "## Condition definitions",
+        "",
+        "| Condition | Changes from full model |",
+        "| --- | --- |",
+    ]
+
+    for condition, definition in summary.get("condition_definitions", {}).items():
+        changes: List[str] = []
+        if definition["graph_delay_mode"] != "structured":
+            changes.append(f"graph delay = {definition['graph_delay_mode']}")
+        if not definition["use_dg"]:
+            changes.append("DG disabled")
+        if not definition["use_recurrence"]:
+            changes.append("CA3 recurrence disabled")
+        if definition["disable_stdp"]:
+            changes.append("STDP and iSTDP disabled")
+        if definition["disable_assembly_reinforcement"]:
+            changes.append("assembly reinforcement disabled")
+        if definition["disable_dg_bridge_learning"]:
+            changes.append("DG-bridge learning disabled")
+        lines.append(f"| `{condition}` | {', '.join(changes) if changes else 'none'} |")
+
+    lines.extend([
+        "",
         "## Summary",
         "",
         "| Condition | Relation acc (mean ± std) | Mean CERA (mean ± std) | SQL→Graph CERA (mean ± std) |",
         "| --- | --- | --- | --- |",
-    ]
+    ])
 
     for condition, payload in summary["conditions"].items():
         rel = payload["relation_accuracy"]
@@ -590,6 +628,17 @@ def run_ablation_suite(
         "seeds": list(int(s) for s in seeds),
         "cue_fraction": float(cue_fraction),
         "duration_ms": float(duration_ms),
+        "condition_definitions": {
+            name: {
+                "graph_delay_mode": spec.graph_delay_mode,
+                "use_dg": bool(spec.use_dg),
+                "use_recurrence": bool(spec.use_recurrence),
+                "disable_stdp": bool(spec.disable_stdp),
+                "disable_assembly_reinforcement": bool(spec.disable_assembly_reinforcement),
+                "disable_dg_bridge_learning": bool(spec.disable_dg_bridge_learning),
+            }
+            for name, spec in CONDITIONS.items()
+        },
         "config": {
             "use_text": bool(use_text),
             "ca3_exc": int(ca3_exc),

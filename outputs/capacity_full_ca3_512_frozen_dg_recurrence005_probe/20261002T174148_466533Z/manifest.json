@@ -1,0 +1,37 @@
+{
+  "abort_reason": "Terminated after progress stalled at 27/30 episodes; not a benchmark result.",
+  "ca3_capacity_only": true,
+  "consolidate": false,
+  "corpus": "diverse_entities",
+  "episode_history_enabled": true,
+  "git_sha": "10c03ed",
+  "memory_overrides": {
+    "ca3_exc": 512,
+    "ca3_inh": 128,
+    "ca3_recurrent_scale": 0.05,
+    "dg_bridge_fanout": 8,
+    "dg_bridge_gain": 60,
+    "dg_bridge_random_probability": 0.001,
+    "dg_output_dim": 2400,
+    "dg_target_sparsity": 0.005,
+    "familiarity_jaccard_threshold": 0.4,
+    "familiarity_min_intersection": 8,
+    "learn_dg_dictionary": false
+  },
+  "model_path": "full_multimodal_memory_exact",
+  "preset": "fast",
+  "run_id": "20261002T174148_466533Z",
+  "run_status": "aborted_incomplete",
+  "sample_size": 16,
+  "seeds": [
+    0
+  ],
+  "sizes": [
+    30
+  ],
+  "source_sha256": "5e9dd195a74239f953ec564e908f51c5dab459a5552a09af5a423d31dee1774a",
+  "spike_trace_storage_enabled": false,
+  "text_use_pretrained": false,
+  "timestamp_utc": "2026-10-02T17:41:48.467415+00:00",
+  "use_text": true
+}

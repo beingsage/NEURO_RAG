@@ -1,0 +1,49 @@
+[full-capacity] seed=0 checkpoints=[100, 500]
+[progress] seed=0 records=50/500 engrams=50 encode_s=45.3
+[checkpoint] seed=0 records=100 engrams=100 distinct_inputs=100 encode_s=83.8 eval_s=102.8
+[progress] seed=0 records=150/500 engrams=147 encode_s=215.5
+[progress] seed=0 records=200/500 engrams=189 encode_s=244.3
+[progress] seed=0 records=250/500 engrams=228 encode_s=278.5
+[progress] seed=0 records=300/500 engrams=254 encode_s=323.5
+[progress] seed=0 records=350/500 engrams=284 encode_s=365.5
+[progress] seed=0 records=400/500 engrams=310 encode_s=403.7
+[progress] seed=0 records=450/500 engrams=340 encode_s=443.3
+[checkpoint] seed=0 records=500 engrams=367 distinct_inputs=500 encode_s=477.9 eval_s=100.8
+[full-capacity] seed=1 checkpoints=[100, 500]
+[progress] seed=1 records=50/500 engrams=50 encode_s=36.0
+[checkpoint] seed=1 records=100 engrams=100 distinct_inputs=100 encode_s=68.4 eval_s=96.8
+[progress] seed=1 records=150/500 engrams=148 encode_s=198.6
+[progress] seed=1 records=200/500 engrams=196 encode_s=249.8
+[progress] seed=1 records=250/500 engrams=243 encode_s=280.8
+[progress] seed=1 records=300/500 engrams=286 encode_s=310.4
+[progress] seed=1 records=350/500 engrams=326 encode_s=339.9
+[progress] seed=1 records=400/500 engrams=367 encode_s=374.4
+[progress] seed=1 records=450/500 engrams=401 encode_s=412.9
+[checkpoint] seed=1 records=500 engrams=432 distinct_inputs=500 encode_s=452.1 eval_s=104.2
+[full-capacity] seed=2 checkpoints=[100, 500]
+[progress] seed=2 records=50/500 engrams=50 encode_s=39.2
+[checkpoint] seed=2 records=100 engrams=100 distinct_inputs=100 encode_s=76.4 eval_s=100.6
+[progress] seed=2 records=150/500 engrams=148 encode_s=216.2
+[progress] seed=2 records=200/500 engrams=195 encode_s=253.8
+[progress] seed=2 records=250/500 engrams=237 encode_s=287.9
+[progress] seed=2 records=300/500 engrams=276 encode_s=327.2
+[progress] seed=2 records=350/500 engrams=314 encode_s=372.3
+[progress] seed=2 records=400/500 engrams=344 encode_s=416.7
+[progress] seed=2 records=450/500 engrams=381 encode_s=461.2
+[checkpoint] seed=2 records=500 engrams=408 distinct_inputs=500 encode_s=502.7 eval_s=126.5
+/home/sagesujal/miniforge3/lib/python3.13/site-packages/scipy/stats/_axis_nan_policy.py:431: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  return hypotest_fun_in(*args, **kwds)
+{
+  "run_dir": "/media/sagesujal/DEV1/bytes/research/outputs/full_capacity_current_512_ablation/20261003T153801_654588Z",
+  "summary": "/media/sagesujal/DEV1/bytes/research/outputs/full_capacity_current_512_ablation/20261003T153801_654588Z/summary.md",
+  "plot": "/media/sagesujal/DEV1/bytes/research/outputs/full_capacity_current_512_ablation/20261003T153801_654588Z/capacity_scaling.png",
+  "sizes": [
+    100,
+    500
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ]
+}

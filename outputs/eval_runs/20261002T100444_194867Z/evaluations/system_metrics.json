@@ -1,0 +1,120 @@
+{
+  "architecture_purity": {
+    "ca3_input_count": 24,
+    "ca3_input_source_count": 1,
+    "ca3_input_sources": [
+      "dg"
+    ],
+    "dg_input_count": 24,
+    "pure_ec_dg_ca3": true,
+    "raw_modality_source_count": 3,
+    "raw_modality_sources": [
+      "sql",
+      "graph",
+      "text"
+    ]
+  },
+  "completion_curve": {
+    "curve": {
+      "0.2": 0.5952380952380952,
+      "0.4": 0.6994047619047619,
+      "0.6": 0.5798611111111112,
+      "0.8": 0.6116071428571428
+    },
+    "mean_completion": 0.6215277777777778
+  },
+  "continuity": {
+    "adjacent_overlap_mean": 0.7666666666666666,
+    "continuity_margin_mean": 0.11904761904761907,
+    "link_consistency": 0.75,
+    "non_adjacent_overlap_mean": 0.6476190476190475
+  },
+  "exact_lookup_text": "Alice works at Google",
+  "false_retrieval_rate": {
+    "false_retrieval_count": 3,
+    "false_retrieval_rate": 0.75,
+    "mean_best_impostor_overlap": 0.7991071428571428,
+    "mean_margin": 0.0,
+    "mean_target_overlap": 0.7991071428571428,
+    "num_records": 4
+  },
+  "graph_retrieval_accuracy": {
+    "ca3_overlap_pct": 2.5,
+    "edge_accuracy": 0.0,
+    "graph_recon_top_overlap": 0.2,
+    "relation_accuracy": 1.0,
+    "relation_confidence": 0.2501942726185746,
+    "relation_prediction": "WORKS_AT",
+    "source_node_accuracy": 0.4,
+    "source_node_classification": 0.0,
+    "src_neurons_active": 2,
+    "structure_accuracy": 0.5333333333333333,
+    "target_node_accuracy": 0.2,
+    "target_node_classification": 0.0,
+    "temporal_delay_accuracy": 1.0,
+    "tgt_neurons_active": 1
+  },
+  "interference": {
+    "mean_retention": 0.7991071428571428,
+    "newest_retention": 1.0,
+    "oldest_retention": 1.0,
+    "retention": [
+      1.0,
+      0.5714285714285714,
+      0.625,
+      1.0
+    ]
+  },
+  "modality_dropout": {
+    "best_score": 0.7991071428571428,
+    "best_subset": "sql+graph+text",
+    "mean_score": 0.5237244897959183,
+    "subset_scores": {
+      "graph": 0.09166666666666667,
+      "graph+text": 0.6479166666666667,
+      "sql": 0.6428571428571428,
+      "sql+graph": 0.6011904761904762,
+      "sql+graph+text": 0.7991071428571428,
+      "sql+text": 0.6666666666666666,
+      "text": 0.21666666666666667
+    },
+    "worst_score": 0.09166666666666667,
+    "worst_subset": "graph"
+  },
+  "num_episodes": 4,
+  "provenance": {
+    "ca3_assembly_size": 4,
+    "dg_assembly_size": 24,
+    "energy": 930000.0,
+    "engram_id": 0,
+    "episode_id": 0,
+    "familiar": false,
+    "graph_edge": [
+      0,
+      "WORKS_AT",
+      1
+    ],
+    "neuromodulator": 2.0,
+    "predecessor_episode_id": null,
+    "sql_row": {
+      "age": 30,
+      "city": "NYC",
+      "dept": "AI",
+      "role": "Engineer",
+      "salary": 85000
+    },
+    "successor_episode_id": 1,
+    "text": "Alice works at Google",
+    "timestamp": 0.0
+  },
+  "separation": {
+    "best_impostor_overlap_mean": 0.7991071428571428,
+    "false_retrieval_rate": 0.5,
+    "max_pairwise_assembly_overlap": 1.0,
+    "mean_pairwise_assembly_overlap": 0.7071428571428572,
+    "num_records": 4,
+    "separation_margin_mean": 0.0,
+    "separation_top1_accuracy": 0.5,
+    "target_overlap_mean": 0.7991071428571428
+  }
+}
