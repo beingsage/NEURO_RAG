@@ -1,0 +1,139 @@
+{
+  "episodes_per_seed": 8,
+  "fresh_seed_rule": "Fresh seeds run only when shared-cell count uniquely wins queries that Jaccard loses in the original group.",
+  "model_frozen": true,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:00:33) [GCC 14.3.0]",
+  "run_id": "20261223T144435_788310Z",
+  "seed_groups": {
+    "fresh": {
+      "seeds": [
+        3,
+        4,
+        5
+      ],
+      "summary": {
+        "ordinary_count_tie_oracle_count_unique": [
+          "s3-e001",
+          "s3-e002",
+          "s3-e003",
+          "s3-e004",
+          "s3-e005",
+          "s4-e005",
+          "s4-e007",
+          "s5-e004"
+        ],
+        "ordinary_count_tie_oracle_count_unique_count": 8,
+        "ordinary_jaccard_not_unique_oracle_jaccard_unique": [
+          "s3-e000",
+          "s3-e001",
+          "s3-e002",
+          "s3-e003",
+          "s3-e005",
+          "s3-e006",
+          "s4-e000",
+          "s4-e001",
+          "s4-e002",
+          "s4-e005",
+          "s5-e001",
+          "s5-e002",
+          "s5-e006"
+        ],
+        "ordinary_jaccard_not_unique_oracle_jaccard_unique_count": 13,
+        "outcome_counts": {
+          "oracle": {
+            "jaccard": {
+              "loss": 1,
+              "tie_for_first": 0,
+              "unique_win": 23
+            },
+            "shared_cell_count": {
+              "loss": 0,
+              "tie_for_first": 5,
+              "unique_win": 19
+            }
+          },
+          "ordinary": {
+            "jaccard": {
+              "loss": 14,
+              "tie_for_first": 0,
+              "unique_win": 10
+            },
+            "shared_cell_count": {
+              "loss": 4,
+              "tie_for_first": 12,
+              "unique_win": 8
+            }
+          }
+        },
+        "query_count": 24,
+        "shared_count_unique_win_jaccard_loss": 6
+      }
+    },
+    "original": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "summary": {
+        "ordinary_count_tie_oracle_count_unique": [
+          "s0-e001",
+          "s0-e003",
+          "s0-e004",
+          "s1-e000",
+          "s1-e004",
+          "s1-e006",
+          "s2-e000",
+          "s2-e001",
+          "s2-e003",
+          "s2-e004",
+          "s2-e006",
+          "s2-e007"
+        ],
+        "ordinary_count_tie_oracle_count_unique_count": 12,
+        "ordinary_jaccard_not_unique_oracle_jaccard_unique": [
+          "s0-e001",
+          "s0-e007",
+          "s1-e002",
+          "s1-e003",
+          "s1-e006",
+          "s2-e000",
+          "s2-e001",
+          "s2-e004",
+          "s2-e006"
+        ],
+        "ordinary_jaccard_not_unique_oracle_jaccard_unique_count": 9,
+        "outcome_counts": {
+          "oracle": {
+            "jaccard": {
+              "loss": 4,
+              "tie_for_first": 0,
+              "unique_win": 20
+            },
+            "shared_cell_count": {
+              "loss": 0,
+              "tie_for_first": 3,
+              "unique_win": 21
+            }
+          },
+          "ordinary": {
+            "jaccard": {
+              "loss": 13,
+              "tie_for_first": 0,
+              "unique_win": 11
+            },
+            "shared_cell_count": {
+              "loss": 5,
+              "tie_for_first": 13,
+              "unique_win": 6
+            }
+          }
+        },
+        "query_count": 24,
+        "shared_count_unique_win_jaccard_loss": 3
+      }
+    }
+  },
+  "status": "FROZEN_CUE_SCORING_AUDIT"
+}

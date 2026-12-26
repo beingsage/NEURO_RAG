@@ -1,0 +1,11 @@
+# .kenvignore - what kenv does NOT sync between this folder and the Kaggle kernel (.gitignore syntax).
+# Always ignored (built in): .git .venv venv node_modules __pycache__ .ipynb_checkpoints .kenv
+#
+# Ignored paths are not uploaded to the kernel and are not pulled back automatically.
+# Big inputs: upload once as a private Kaggle dataset ->  kenv data push <folder>
+# Big outputs: fetch them on purpose ->  kenv save <path>
+#
+# data/
+# models/
+# *.pt
+# *.ckpt

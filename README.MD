@@ -25,6 +25,204 @@ The system models a spiking-memory pipeline inspired by hippocampal computation:
 - CA3 recurrent dynamics bind the multimodal signals into a shared episodic engram
 - CA1-like readout reconstructs or retrieves associated representations
 
+## Research evaluation safeguards
+
+The SQL encoder distinguishes an absent field from an observed zero. Partial
+cue evaluation can use `SQLEncoder.encode_masked()` or pass the complete row
+and `sql_field_mask` to `MultiModalMemory.retrieve()`; field-specific seeding
+keeps retained feature spike trains unchanged when other fields are masked.
+Text reconstruction dictionaries use global CA1 output indices, and shared
+cosine scoring aligns those indices to each modality's feature slice.
+
+Retrieval defaults to the direct EC pathway. `retrieve(use_dg=True)` adds a
+read-only DG pathway for an architectural control: it uses the current cue's
+DG activity to generate spike latencies without changing the dictionary,
+usage, or adaptation state. Retrieval output also separates cue-present,
+early post-cue, and late post-cue CA3 spike windows.
+
+Exact-episode evaluation reports ties and silent responses separately and
+uses expected rank metrics instead of awarding an arbitrary candidate-order
+winner. The experimental `masked_cue_replay_modality` option is disabled by
+default; it enables bounded activity-based EC-to-CA3 correction during
+encoding and should be compared against matched controls before any research
+claim is made. `benchmark.evaluate_end_to_end_sql_reconstruction()` measures
+SQL field recovery through graph/text cue → CA3 → CA1, separately from the
+standalone encoder-fidelity diagnostic. `benchmark.evaluate_read_only_dg_control()`
+compares EC-only and read-only-DG retrieval on the same held-out queries and
+checks that the DG dictionary remains unchanged.
+
+For a reproducible synthetic comparison with independent train/development/test
+source groups, development-only selection between CA3 and CA1 candidate
+scorers, matched hard distractors, query/group/seed uncertainty, a one-shot
+Hebbian associative baseline, EC-only/read-only-DG retrieval, count-preserving
+timing shuffles, recurrence ablation, masked-cue replay, interference probes,
+per-query operation counts, and CA3/CA1 stage diagnostics, run:
+
+```bash
+python tools/run_corrected_research_suite.py
+```
+
+The default run uses five seeds, 32 train episodes, 32 development episodes,
+and 96 held-out test candidates per seed. The run writes source hashes,
+generated split hashes, per-query results, stage diagnostics, summary tables,
+and figures under `outputs/corrected_research_runs/`. These are synthetic
+diagnostics, not external generalization evidence.
+After a run completes, add matched query- and source-group-level comparisons
+with:
+
+```bash
+python tools/analyze_paired_synthetic_run.py outputs/corrected_research_runs/<run-id>
+```
+
+This writes paired confidence intervals without changing the evaluator code or
+its recorded source hash.
+
+## Fixed-budget Hopfield-style rewiring study
+
+The research sequence and its advance/stop gates are documented in
+[`roadmapcodex.md`](roadmapcodex.md).
+
+The first mechanism experiment for the associative-memory paper is implemented
+in `tools/run_hopfield_rewiring_study.py`. It runs eight independent 32-episode
+streams and compares the existing graph-only masked replay, 16-cell assembly
+readout, random fixed-budget swaps, and margin-selected swaps. Each episode is
+stored once with SQL and graph input, then queried with its graph edge alone.
+The targeted arm tests up to eight possible rewires for each cue with a
+non-positive direct-access margin, keeps at most one, and requires the winners
+under the direct cue-to-assembly score for the 16 most recent older cues to
+remain unchanged. It reports graph encoder
+rank, direct cue-to-assembly access, CA3 rank and margin, direct reach,
+intervention counts, and stream-level bootstrap intervals.
+
+On Kaggle with GPU T4 x2 enabled, run from the repository directory:
+
+```bash
+python tools/run_hopfield_rewiring_study.py \
+  --device cuda:0 \
+  --streams 8 \
+  --episodes 32 \
+  --candidate-swaps 8 \
+  --buffer-size 16 \
+  --output-root /kaggle/working/hopfield_rewiring_study
+```
+
+The script chooses one visible T4 for batched candidate scoring. CA3 event
+simulation and final retrieval currently use the project's NumPy/Python model,
+so the accelerator does not run those steps. Results are written as
+`summary.md`, `summary.json`, `per_query.jsonl`, `adaptations.jsonl`, a PNG, and
+a source/environment manifest under a timestamped output folder. Use
+`--device auto` for a local CPU fallback. These generated streams are a
+development mechanism test and do not establish external generalization.
+After a run, validate its protocol and write a go/no-go report with:
+
+```bash
+python tools/audit_hopfield_rewiring_study.py outputs/hopfield_rewiring_study/<run-id>
+```
+
+`tools/run_hopfield_roadmap.py` is the stage entry point for the rest of the
+roadmap. Stages 1 and 2 run the matched-budget sparse sequential-retention and
+capacity studies. The synthetic sparse model is explicitly separate from the
+spiking CA3 mechanism test in Stage 0. Run Stage 1 with:
+
+```bash
+python tools/run_hopfield_roadmap.py stage1 \
+  --device auto \
+  --development-streams 8 \
+  --test-streams 32 \
+  --output-root outputs/hopfield_roadmap
+```
+
+Run the full Stage 2 surface with:
+
+```bash
+python tools/run_hopfield_roadmap.py stage2 \
+  --device auto \
+  --loads 64 128 256 512 \
+  --overlaps 0 0.5 0.75 \
+  --erasures 0 0.25 0.5 \
+  --fanouts 4 8 11 \
+  --capacity-streams 5 \
+  --output-root outputs/hopfield_roadmap
+```
+
+The default fanouts are 4, 8, and 11. Degree 11 fits the load-64 zero-overlap
+feature universe within the key/value byte budget; the runner rejects
+infeasible fanout and load combinations.
+
+Stage 3 uses a pinned local inductive test file and local entity text, alias,
+and relation-label TSVs. It runs 16 disjoint pools of 64 source entities and
+compares BM25, frozen MiniLM, the current spiking retriever, and the sparse
+targeted model on 1,024 alias-masked linked-triple queries:
+
+```bash
+python tools/run_hopfield_roadmap.py stage3 \
+  --triples <wikidata5m-inductive-test.tsv> \
+  --entity-text <entity-text.tsv> \
+  --entity-aliases <entity-aliases.tsv> \
+  --relation-labels <relation-labels.tsv> \
+  --output-root outputs/hopfield_roadmap/wikidata5m
+```
+
+The alias TSV stores `entity_id<TAB>alias1|alias2|...`. Stage 4 connects
+LongMemEval or LoCoMo retrieval contexts to one pinned extractive reader:
+
+```bash
+python tools/run_hopfield_roadmap.py stage4 \
+  --dataset longmemeval \
+  --reader-model deepset/minilm-uncased-squad2 \
+  --reader-revision 934656cdda79824eabf503ed56e15c01ddbdbe3f \
+  --reader-device 0 \
+  --seeds 0 1 2 \
+  --output-root outputs/hopfield_roadmap/stage4
+```
+
+The cleaned LongMemEval-S and LoCoMo-10 data are already in `data/`. The
+reader defaults reuse the pinned model revision recorded by the earlier
+reader checkpoint; `--reader-device -1` selects CPU inference.
+
+Each stage writes a timestamped run directory with its summary and provenance
+manifest. Stages 3 and 4 require local public-dataset inputs or model weights;
+no run is implied by the code being available.
+
+The source-disjoint Wikidata5M linked-record runner compares BM25, frozen
+MiniLM, and the spiking memory with identical text-only query/candidate inputs:
+
+```bash
+python tools/wikidata5m_linked_retrieval.py \
+  --triples <triples.tsv> \
+  --entity-text <entity-text.tsv> \
+  --seeds 13 29 47
+```
+
+Relation labels can optionally be supplied with `--relation-labels`; otherwise
+the runner resolves English labels from the Wikidata API. It requires local
+triple and entity-text files and does not download the corpus. The runner
+records input hashes and source-group uncertainty, but explicitly leaves the
+exact Wikidata5M release and bundled-text license verification as a publication
+prerequisite. Wikidata structured data is CC0; the aligned Wikipedia text is
+generally CC BY-SA 4.0, but the project's package-specific terms remain
+unverified. To bound memory and encoder cost, the runner streams the corpus,
+samples subject IDs deterministically (seeded CRC32 modulus 8192 by default),
+and clips each linked text to its first 1,000 characters. Its query cue is
+templated from source text and relation labels, so this is not naturally
+authored QA, answer generation, or a multimodal validation claim.
+
+`evals.md` is a generated index of the newest local run in each output family.
+After running an experiment or public benchmark, refresh it with:
+
+```bash
+python tools/generate_evals_report.py
+```
+
+This index only discovers saved local summaries; it does not silently download
+datasets or launch expensive jobs. LoCoMo-10 provides natural dialogue text
+with annotated evidence links but only ten conversation clusters and no native
+SQL/graph triple track. The upstream repository page did not expose a license
+file when checked. FB15k-237 is a structured link-prediction benchmark; text
+generated from its triples is not an independent text modality. Keep these
+external evaluations separate and verify dataset reuse terms before
+redistribution or publication.
+
 The implementation is centered around the main model in `spiking_multimodal_memory.py`, with supporting research notes, benchmarks, and evaluation runs in the repository.
 
 ## Key capabilities
@@ -66,7 +264,17 @@ graph embeddings.
 - Regenerate this section with: `python tools/update_readme_from_latest_run.py`
 <!-- AUTO-GENERATED:END -->
 
-The newest saved evaluation is the 20261008T193013_749391Z mechanism-diagnostics run. It records the conductance_synapse and synaptic_kernel checks only, so it is a mechanism validation artifact rather than a public benchmark or hardware-evidence result. The full evidence boundary and remaining claims are tracked in [the novelty status map](NOVELTIES_IMPLEMENTATION_STATUS.md).
+The corrected synthetic retrieval run and full-split FB15k-237 run are
+summarized in [evals.md](evals.md), which indexes the newest saved local run in
+each output family. The latest synthetic result is a near-chance diagnostic,
+not evidence of an advantage over associative retrieval. FB15k-237 is a
+separate triples-only track and does not validate multimodal retrieval. A
+completed LoCoMo pilot sampled ten of 1,986 available questions across ten
+conversation groups; it is explicitly insufficient for strong claims. The
+full component diagnostics remain in progress and will not be reported until
+their run writes a complete summary and manifest. The full evidence boundary
+and remaining claims are tracked in [the novelty status
+map](NOVELTIES_IMPLEMENTATION_STATUS.md).
 
 ## Repository structure
 
@@ -74,6 +282,8 @@ The newest saved evaluation is the 20261008T193013_749391Z mechanism-diagnostics
 - `benchmark.py` — benchmark and evaluation utilities
 - `run_experiments.py` — experiment orchestration and evaluation pipeline
 - `tools/run_full_capacity_scaling.py` — exact-model episode-storage and retrieval scaling experiment
+- `tools/run_corrected_research_suite.py` — matched multi-seed research controls and uncertainty reporting
+- `tools/generate_evals_report.py` — generated latest-run index in `evals.md`
 - `tools/fixed_reader_qa.py` — fixed-reader answer quality and validation-calibrated abstention
 - `tools/tune_retrieval_validation.py` — source-disjoint validation tuning for public retrieval JSONL
 - `tools/associative_image_benchmarks.py` — local-NPZ MNIST/CIFAR occlusion and capacity controls
@@ -647,6 +857,37 @@ Run methods on identical candidates and evidence labels. LoCoMo reports 95% conv
 Only describe scalability based on full-model runs, and only describe a method as a baseline reproduction when the version, settings, and evaluation protocol are recorded. Keep synthetic mechanism tests, public benchmark results, and proxy scaling results in separate tables. Update the autogenerated benchmark section only with component-test outputs; link the retrieval benchmark report separately so a component PASS is not mistaken for end-to-end retrieval quality.
 
 **Completion criteria:** at least 1,000 distinct CA3 engrams stored and queried by the full model (not merely 1,000 episode events); retrieval metrics reported with uncertainty on public QA and KG benchmarks; stronger matched semantic, lexical, graph, associative-memory, and SNN comparisons.
+
+## NEURO-RAG V3 (isolated prototype)
+
+Iteration 020 is stopped as a research direction. A separate, NumPy-only
+`neuro_rag_v3/` implementation has been added without replacing the legacy
+simulator. Start with the [V3 architecture specification](neuro_rag_v3/ARCHITECTURE.md),
+[fault register](neuro_rag_v3/FAULT_REGISTER.md), and
+[research report](neuro_rag_v3/RESEARCH_REPORT.md).
+
+Run the focused V3 regressions with:
+
+```bash
+python -m pytest -q neuro_rag_v3/tests/test_v3_core.py
+```
+
+Run the ten-seed paired synthetic evaluation with:
+
+```bash
+python -m neuro_rag_v3.benchmarks.run \
+  --seeds 30 31 32 33 34 35 36 37 38 39 \
+  --load 24 --corruption 0.15 \
+  --output-root outputs/neuro_rag_v3/repair_load24_eval_30_39
+```
+
+This is not a passed advancement gate: immediate acquisition error is zero,
+but final direct payload NRE, partial/corrupted identification, and
+selective-verification coverage/risk remain outside the targets. See the
+research report and per-seed artifacts for measured values. The package has
+no pretrained inference dependency, no episode lookup bank, and no hidden
+replay. Recurrence remains disabled by default because its end-to-end effects
+are mixed despite the CA3 feedforward-preservation check passing.
 
 ## Notes
 

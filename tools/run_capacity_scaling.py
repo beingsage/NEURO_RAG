@@ -253,7 +253,7 @@ class FastCapacityProxy:
     def _encode_support(self, sql_row: Dict[str, Any], graph_edge: Tuple[int, str, int],
                         text: Optional[str], cue_fraction: float) -> Tuple[np.ndarray, np.ndarray]:
         partial_sql = _partial_sql_row(sql_row, cue_fraction)
-        sql_spikes = self.sql_enc.encode(partial_sql)
+        sql_spikes = self.sql_enc.encode_masked(sql_row, list(partial_sql))
         graph_spikes = self.graph_enc.encode(graph_edge)
         text_spikes: Dict[int, List[float]] = {}
         if text and self.text_enc:
@@ -370,7 +370,11 @@ def _evaluate_exact_model(n: int, seed: int, cue_fraction: float, use_text: bool
 
     for idx, record in enumerate(mem.episode_records):
         partial_sql = mem._partial_sql_row(record.sql_row, cue_fraction)
-        retrieved = mem.retrieve(sql_cue=partial_sql, duration=50.0)
+        retrieved = mem.retrieve(
+            sql_cue=record.sql_row,
+            sql_field_mask=list(partial_sql),
+            duration=50.0,
+        )
         target_overlap = _jaccard(retrieved["ca3_active"], record.ca3_assembly)
         impostor_scores = [
             _jaccard(retrieved["ca3_active"], other.ca3_assembly)

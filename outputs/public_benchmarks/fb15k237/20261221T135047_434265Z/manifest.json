@@ -1,0 +1,102 @@
+{
+  "files": [
+    "summary.json",
+    "summary.md",
+    "rankings.jsonl",
+    "episodes.jsonl",
+    "queries.jsonl"
+  ],
+  "metadata": {
+    "code_revision": "2739c98",
+    "data_content_provenance": "Structured triples use the published FB15k-237 train/valid/test split files downloaded from the configured ConvE repository URL; the combined split checksum is recorded.",
+    "dataset": "FB15k-237",
+    "dataset_license_status": "License terms were not verified in the download source; consult the original dataset and Freebase attribution terms before redistribution or publication.",
+    "dataset_sha256": "7eb9b9393f880f4ee04676696901300958cb62d8a2079f21f6fd3e897487ef67",
+    "dataset_source": "https://raw.githubusercontent.com/TimDettmers/ConvE/master/FB15k-237.tar.gz",
+    "dataset_version": "official train/valid/test text splits; combined split checksum recorded",
+    "entity_count": 14541,
+    "epoch_selection": {
+      "enabled": false,
+      "filter_splits": [],
+      "metric": null,
+      "test_split_used_for_selection": false
+    },
+    "evaluated_fraction": 1.0,
+    "evaluated_test_triples": 20466,
+    "evaluation_source_sha256": "42afb22901c2df9edebf8f74743ce830785bcdf1c73a377f38ecb936503164e9",
+    "evidence_status": {
+      "full_split_required": true,
+      "minimum_candidate_count": 0,
+      "minimum_independent_cluster_count": 10,
+      "minimum_query_count": 100,
+      "minimum_seed_count": 3,
+      "requires_public_dataset": true,
+      "status": "insufficient_for_strong_claims",
+      "task": "FB15k-237",
+      "warnings": [
+        "Method reproductions are still weak or approximate controls: distmult:published_score_function_with_local_training_protocol|partial_reproduction, relation_frequency:heuristic_control|frequency_only_control."
+      ],
+      "weak_method_names": [
+        "distmult:published_score_function_with_local_training_protocol|partial_reproduction",
+        "relation_frequency:heuristic_control|frequency_only_control"
+      ]
+    },
+    "full_split_evaluated": true,
+    "independent_cluster_count": 20466,
+    "methods": [
+      "distmult",
+      "relation_frequency"
+    ],
+    "model": {
+      "batch_size": 1024,
+      "dimension": 100,
+      "epochs": 20,
+      "evaluation_batch_size": 256,
+      "learning_rate": 0.001,
+      "name": "DistMult",
+      "negative_samples": 16,
+      "optimizer": "Adam"
+    },
+    "models": {
+      "distmult": {
+        "batch_size": 1024,
+        "dimension": 100,
+        "epochs": 20,
+        "evaluation_batch_size": 256,
+        "learning_rate": 0.001,
+        "name": "DistMult",
+        "negative_samples": 16,
+        "optimizer": "Adam",
+        "reference": "https://arxiv.org/abs/1412.6575",
+        "reproduction_status": "published_score_function_with_local_training_protocol",
+        "training_objective": "uniform head/tail negative sampling with logistic softplus loss"
+      }
+    },
+    "per_query_results_file": "rankings.jsonl",
+    "query_count": 40932,
+    "rank_tie_policy": "midrank among exactly tied scores",
+    "ranking_protocol": "all-entity head and tail prediction; filter every other known true triple across train, valid, and test; preserve target candidate",
+    "relation_count": 237,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "split": "train for fitting; valid and test positives included only in filtered candidate removal; test for reported ranks",
+    "statistics": "per-query 95% bootstrap intervals and paired triple-cluster sign-flip tests; BH correction across shared ranking metrics",
+    "test_triples": 20466,
+    "text_dependency": "The reported DistMult/ComplEx link-prediction task consumes triples and entity/relation IDs only; no text is used. A separate retrieval adapter may template text from triples, but such text is not independent evidence and is not part of this score.",
+    "train_triples": 272115,
+    "valid_triples": 17535,
+    "validation_hyperparameter_search": {
+      "candidate_configurations": [],
+      "enabled": false,
+      "evaluation_policy": null,
+      "filter_splits": [],
+      "selection_metric": null,
+      "test_split_used_for_selection": false
+    },
+    "validation_query_count": 35070
+  },
+  "run_dir": "/media/sagesujal/DEV2/bytes/research/outputs/public_benchmarks/fb15k237/20261221T135047_434265Z"
+}

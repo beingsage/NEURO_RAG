@@ -1,0 +1,1939 @@
+{
+  "gate_targets": {
+    "ambiguous_false_acceptance_below": 0.05,
+    "clean_identifying_nre_below": 0.2,
+    "corrupted_identifying_nre_below": 0.2,
+    "identifying_coverage_at_least": 0.9,
+    "unstored_false_acceptance_below": 0.05
+  },
+  "mirp_enabled": false,
+  "profile": "smoke",
+  "records": [
+    {
+      "codebook": {
+        "age": {
+          "collision_probability": 0.008064516129032258,
+          "guaranteed_error_correction_radius": 0,
+          "mean_hamming_distance": 15.806451612903226,
+          "minimum_hamming_distance": 0,
+          "nearest_codeword_distances": [
+            11,
+            10,
+            0,
+            0,
+            10,
+            11,
+            0,
+            0,
+            10,
+            10,
+            10,
+            13,
+            10,
+            11,
+            11,
+            11,
+            11,
+            12,
+            10,
+            10,
+            11,
+            11,
+            11,
+            11,
+            0,
+            0,
+            10,
+            11,
+            0,
+            0,
+            10,
+            11
+          ],
+          "nearest_minimum": 0,
+          "pair_count": 496,
+          "pairwise_hamming_histogram": {
+            "0": 4,
+            "10": 12,
+            "11": 23,
+            "12": 21,
+            "13": 45,
+            "14": 44,
+            "15": 67,
+            "16": 70,
+            "17": 64,
+            "18": 65,
+            "19": 29,
+            "20": 23,
+            "21": 21,
+            "22": 5,
+            "23": 3
+          },
+          "representation_width": 32,
+          "second_nearest_codeword_distances": [
+            12,
+            10,
+            10,
+            11,
+            11,
+            12,
+            11,
+            10,
+            11,
+            10,
+            11,
+            13,
+            10,
+            11,
+            11,
+            11,
+            11,
+            12,
+            11,
+            10,
+            12,
+            11,
+            12,
+            13,
+            10,
+            11,
+            11,
+            11,
+            11,
+            10,
+            10,
+            12
+          ],
+          "second_nearest_minimum": 10,
+          "vocabulary_size": 32
+        },
+        "graph": {
+          "collision_probability": 0.0967741935483871,
+          "guaranteed_error_correction_radius": 0,
+          "mean_hamming_distance": 13.290322580645162,
+          "minimum_hamming_distance": 0,
+          "nearest_codeword_distances": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nearest_minimum": 0,
+          "pair_count": 496,
+          "pairwise_hamming_histogram": {
+            "0": 48,
+            "10": 16,
+            "11": 16,
+            "12": 64,
+            "13": 80,
+            "14": 48,
+            "15": 48,
+            "16": 64,
+            "17": 64,
+            "19": 32,
+            "21": 16
+          },
+          "representation_width": 32,
+          "second_nearest_codeword_distances": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "second_nearest_minimum": 0,
+          "vocabulary_size": 32
+        },
+        "role": {
+          "collision_probability": 0.16129032258064516,
+          "guaranteed_error_correction_radius": 0,
+          "mean_hamming_distance": 13.35483870967742,
+          "minimum_hamming_distance": 0,
+          "nearest_codeword_distances": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "nearest_minimum": 0,
+          "pair_count": 496,
+          "pairwise_hamming_histogram": {
+            "0": 80,
+            "13": 32,
+            "14": 112,
+            "15": 80,
+            "16": 80,
+            "18": 32,
+            "19": 64,
+            "23": 16
+          },
+          "representation_width": 32,
+          "second_nearest_codeword_distances": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "second_nearest_minimum": 0,
+          "vocabulary_size": 32
+        }
+      },
+      "corruption_intensity": 0.15,
+      "development_seed": 0,
+      "dimension": 128,
+      "elapsed_seconds": 2.6573546870022255,
+      "load": 32,
+      "mirp_enabled": false,
+      "process_peak_rss_bytes": 53456896,
+      "recurrence_scale": 0.0,
+      "representations": {
+        "learned_sparse_competitive": {
+          "membership": {
+            "cached_inverse_covariance_shape": [
+              128,
+              128
+            ],
+            "covariance_scores": [
+              29.5014526248009,
+              29.14363053610773,
+              28.390938084656227,
+              28.924640086001734,
+              28.339781656365524,
+              28.343157098932476,
+              27.861416862557206,
+              27.994512014001675,
+              28.322700335151495,
+              28.09143274813033,
+              28.758900638844885,
+              28.886799169235,
+              29.02589752580814,
+              28.799214370708775,
+              29.390467533157842,
+              28.69342904548006,
+              29.136880654496565,
+              29.93873229828361,
+              29.60612475111145,
+              28.006977824859106,
+              29.072710361365868,
+              29.118487754423647,
+              29.014757570628323,
+              28.732263669971434,
+              30.06267068028133,
+              28.78292612911718,
+              29.089022013179466,
+              29.579214274430253,
+              27.86914536530233,
+              29.540584497514406,
+              29.00921728748527,
+              28.71388844818093
+            ],
+            "valid_unstored_exact_match_count": 0
+          },
+          "oracle": {
+            "mean_candidate_count": 1.0,
+            "mean_maximum_identity_accuracy": 0.9,
+            "mean_risk_coverage": 0.9,
+            "unsupported_count": 0
+          },
+          "serialization": {
+            "bytes": 156462,
+            "full_prediction_parity": true,
+            "path": "/media/sagesujal/DEV2/bytes/research/outputs/iteration020g_error_correction/20261225T163914Z/model_iteration020g-smoke-20261225T163914Z_learned_sparse_competitive_augmented_identifying_ridge_seed20_load32_dim128_corr0.15_exp16.pkl"
+          },
+          "stagewise": {
+            "0": {
+              "nre": {
+                "clean_identifying": 1.827446270549155,
+                "complete": 1.7257998788551245,
+                "corrupted_identifying": 2.5668332900580686,
+                "nearest_codeword_corrected": 1.827446270549155,
+                "oracle_corrected": 1.827446270549155
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.5668332900580686,
+                "nearest_codeword_corrected": 1.827446270549155,
+                "oracle_corrected": 1.827446270549155
+              },
+              "training_overlap": true
+            },
+            "1": {
+              "nre": {
+                "clean_identifying": 2.1852760398902165,
+                "complete": 2.363468395473566,
+                "corrupted_identifying": 2.5804200375868622,
+                "nearest_codeword_corrected": 2.1852760398902165,
+                "oracle_corrected": 2.1852760398902165
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.5804200375868622,
+                "nearest_codeword_corrected": 2.1852760398902165,
+                "oracle_corrected": 2.1852760398902165
+              },
+              "training_overlap": true
+            },
+            "10": {
+              "nre": {
+                "clean_identifying": 1.1857015182161734,
+                "complete": 0.8651511477432341,
+                "corrupted_identifying": 1.1288060152924886,
+                "nearest_codeword_corrected": 1.1857015182161734,
+                "oracle_corrected": 1.1857015182161734
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.1288060152924886,
+                "nearest_codeword_corrected": 1.1857015182161734,
+                "oracle_corrected": 1.1857015182161734
+              },
+              "training_overlap": true
+            },
+            "11": {
+              "nre": {
+                "clean_identifying": 1.1515137560094142,
+                "complete": 1.4782533339431652,
+                "corrupted_identifying": 3.2978212704874643,
+                "nearest_codeword_corrected": 1.1515137560094142,
+                "oracle_corrected": 1.1515137560094142
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 3.2978212704874643,
+                "nearest_codeword_corrected": 1.1515137560094142,
+                "oracle_corrected": 1.1515137560094142
+              },
+              "training_overlap": true
+            },
+            "12": {
+              "nre": {
+                "clean_identifying": 1.6635123724650736,
+                "complete": 2.2879365618722343,
+                "corrupted_identifying": 3.132466575525166,
+                "nearest_codeword_corrected": 1.6635123724650736,
+                "oracle_corrected": 1.6635123724650736
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 3.132466575525166,
+                "nearest_codeword_corrected": 1.6635123724650736,
+                "oracle_corrected": 1.6635123724650736
+              },
+              "training_overlap": true
+            },
+            "13": {
+              "nre": {
+                "clean_identifying": 1.2301104945986368,
+                "complete": 1.8415194528130168,
+                "corrupted_identifying": 1.8212421368196794,
+                "nearest_codeword_corrected": 1.2301104945986368,
+                "oracle_corrected": 1.2301104945986368
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.8212421368196794,
+                "nearest_codeword_corrected": 1.2301104945986368,
+                "oracle_corrected": 1.2301104945986368
+              },
+              "training_overlap": true
+            },
+            "14": {
+              "nre": {
+                "clean_identifying": 1.5992754476051343,
+                "complete": 2.486974792632131,
+                "corrupted_identifying": 2.3417069160589725,
+                "nearest_codeword_corrected": 1.5992754476051343,
+                "oracle_corrected": 1.5992754476051343
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.3417069160589725,
+                "nearest_codeword_corrected": 1.5992754476051343,
+                "oracle_corrected": 1.5992754476051343
+              },
+              "training_overlap": true
+            },
+            "15": {
+              "nre": {
+                "clean_identifying": 2.0235821735950967,
+                "complete": 2.098614899194525,
+                "corrupted_identifying": 1.9976307072862882,
+                "nearest_codeword_corrected": 2.0235821735950967,
+                "oracle_corrected": 2.0235821735950967
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.9976307072862882,
+                "nearest_codeword_corrected": 2.0235821735950967,
+                "oracle_corrected": 2.0235821735950967
+              },
+              "training_overlap": true
+            },
+            "16": {
+              "nre": {
+                "clean_identifying": 1.602388025504567,
+                "complete": 1.4365184684353516,
+                "corrupted_identifying": 1.9022934651537757,
+                "nearest_codeword_corrected": 1.602388025504567,
+                "oracle_corrected": 1.602388025504567
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.9022934651537757,
+                "nearest_codeword_corrected": 1.602388025504567,
+                "oracle_corrected": 1.602388025504567
+              },
+              "training_overlap": true
+            },
+            "17": {
+              "nre": {
+                "clean_identifying": 1.682264337435384,
+                "complete": 1.9708309489606426,
+                "corrupted_identifying": 2.891350446227384,
+                "nearest_codeword_corrected": 1.682264337435384,
+                "oracle_corrected": 1.682264337435384
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.891350446227384,
+                "nearest_codeword_corrected": 1.682264337435384,
+                "oracle_corrected": 1.682264337435384
+              },
+              "training_overlap": true
+            },
+            "18": {
+              "nre": {
+                "clean_identifying": 2.284831643295075,
+                "complete": 1.9098299171221167,
+                "corrupted_identifying": 1.9501432519057564,
+                "nearest_codeword_corrected": 2.284831643295075,
+                "oracle_corrected": 2.284831643295075
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.9501432519057564,
+                "nearest_codeword_corrected": 2.284831643295075,
+                "oracle_corrected": 2.284831643295075
+              },
+              "training_overlap": true
+            },
+            "19": {
+              "nre": {
+                "clean_identifying": 1.3918563920326414,
+                "complete": 1.600875797575449,
+                "corrupted_identifying": 2.0149367333331965,
+                "nearest_codeword_corrected": 1.3918563920326414,
+                "oracle_corrected": 1.3918563920326414
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.0149367333331965,
+                "nearest_codeword_corrected": 1.3918563920326414,
+                "oracle_corrected": 1.3918563920326414
+              },
+              "training_overlap": true
+            },
+            "2": {
+              "nre": {
+                "clean_identifying": 1.2049471361002444,
+                "complete": 1.786370497124358,
+                "corrupted_identifying": 3.7161701818779442,
+                "nearest_codeword_corrected": 1.2049471361002444,
+                "oracle_corrected": 1.2049471361002444
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 3.7161701818779442,
+                "nearest_codeword_corrected": 1.2049471361002444,
+                "oracle_corrected": 1.2049471361002444
+              },
+              "training_overlap": true
+            },
+            "20": {
+              "nre": {
+                "clean_identifying": 2.274653558241502,
+                "complete": 2.495816084014921,
+                "corrupted_identifying": 3.077626807784505,
+                "nearest_codeword_corrected": 2.274653558241502,
+                "oracle_corrected": 2.274653558241502
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 3.077626807784505,
+                "nearest_codeword_corrected": 2.274653558241502,
+                "oracle_corrected": 2.274653558241502
+              },
+              "training_overlap": true
+            },
+            "21": {
+              "nre": {
+                "clean_identifying": 1.5859431301807523,
+                "complete": 1.5263164770862008,
+                "corrupted_identifying": 1.9286965178213498,
+                "nearest_codeword_corrected": 1.5859431301807523,
+                "oracle_corrected": 1.5859431301807523
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.9286965178213498,
+                "nearest_codeword_corrected": 1.5859431301807523,
+                "oracle_corrected": 1.5859431301807523
+              },
+              "training_overlap": true
+            },
+            "22": {
+              "nre": {
+                "clean_identifying": 2.140925086681985,
+                "complete": 1.6089724717385308,
+                "corrupted_identifying": 1.4020515971194984,
+                "nearest_codeword_corrected": 2.140925086681985,
+                "oracle_corrected": 2.140925086681985
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.4020515971194984,
+                "nearest_codeword_corrected": 2.140925086681985,
+                "oracle_corrected": 2.140925086681985
+              },
+              "training_overlap": true
+            },
+            "23": {
+              "nre": {
+                "clean_identifying": 1.9367433261356903,
+                "complete": 1.7934858824153908,
+                "corrupted_identifying": 2.058904451929085,
+                "nearest_codeword_corrected": 1.9367433261356903,
+                "oracle_corrected": 1.9367433261356903
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.058904451929085,
+                "nearest_codeword_corrected": 1.9367433261356903,
+                "oracle_corrected": 1.9367433261356903
+              },
+              "training_overlap": true
+            },
+            "24": {
+              "nre": {
+                "clean_identifying": 1.9465925154539732,
+                "complete": 2.154191291111308,
+                "corrupted_identifying": 2.5605860048502094,
+                "nearest_codeword_corrected": 1.9465925154539732,
+                "oracle_corrected": 1.9465925154539732
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.5605860048502094,
+                "nearest_codeword_corrected": 1.9465925154539732,
+                "oracle_corrected": 1.9465925154539732
+              },
+              "training_overlap": true
+            },
+            "25": {
+              "nre": {
+                "clean_identifying": 1.3805624601100546,
+                "complete": 1.2894361089812856,
+                "corrupted_identifying": 2.0592359253178003,
+                "nearest_codeword_corrected": 1.3805624601100546,
+                "oracle_corrected": 1.3805624601100546
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.0592359253178003,
+                "nearest_codeword_corrected": 1.3805624601100546,
+                "oracle_corrected": 1.3805624601100546
+              },
+              "training_overlap": true
+            },
+            "26": {
+              "nre": {
+                "clean_identifying": 2.382325579940326,
+                "complete": 3.048538411413216,
+                "corrupted_identifying": 3.0515221043330043,
+                "nearest_codeword_corrected": 2.382325579940326,
+                "oracle_corrected": 2.382325579940326
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 3.0515221043330043,
+                "nearest_codeword_corrected": 2.382325579940326,
+                "oracle_corrected": 2.382325579940326
+              },
+              "training_overlap": true
+            },
+            "27": {
+              "nre": {
+                "clean_identifying": 2.1534164761377292,
+                "complete": 1.0644402557566,
+                "corrupted_identifying": 2.1708513778141154,
+                "nearest_codeword_corrected": 2.1534164761377292,
+                "oracle_corrected": 2.1534164761377292
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.1708513778141154,
+                "nearest_codeword_corrected": 2.1534164761377292,
+                "oracle_corrected": 2.1534164761377292
+              },
+              "training_overlap": true
+            },
+            "28": {
+              "nre": {
+                "clean_identifying": 1.4054442963508462,
+                "complete": 1.929201099812293,
+                "corrupted_identifying": 2.080735932451622,
+                "nearest_codeword_corrected": 1.4054442963508462,
+                "oracle_corrected": 1.4054442963508462
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.080735932451622,
+                "nearest_codeword_corrected": 1.4054442963508462,
+                "oracle_corrected": 1.4054442963508462
+              },
+              "training_overlap": true
+            },
+            "29": {
+              "nre": {
+                "clean_identifying": 2.639617654516362,
+                "complete": 2.8254710485726253,
+                "corrupted_identifying": 1.8867701251885673,
+                "nearest_codeword_corrected": 2.639617654516362,
+                "oracle_corrected": 2.639617654516362
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.8867701251885673,
+                "nearest_codeword_corrected": 2.639617654516362,
+                "oracle_corrected": 2.639617654516362
+              },
+              "training_overlap": true
+            },
+            "3": {
+              "nre": {
+                "clean_identifying": 1.7590974980972183,
+                "complete": 1.5137003900995776,
+                "corrupted_identifying": 1.8072180369049513,
+                "nearest_codeword_corrected": 1.7590974980972183,
+                "oracle_corrected": 1.7590974980972183
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.8072180369049513,
+                "nearest_codeword_corrected": 1.7590974980972183,
+                "oracle_corrected": 1.7590974980972183
+              },
+              "training_overlap": true
+            },
+            "30": {
+              "nre": {
+                "clean_identifying": 3.1793765497912982,
+                "complete": 2.3763691419072863,
+                "corrupted_identifying": 2.4798967282600146,
+                "nearest_codeword_corrected": 3.1793765497912982,
+                "oracle_corrected": 3.1793765497912982
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.4798967282600146,
+                "nearest_codeword_corrected": 3.1793765497912982,
+                "oracle_corrected": 3.1793765497912982
+              },
+              "training_overlap": true
+            },
+            "31": {
+              "nre": {
+                "clean_identifying": 2.053186990546003,
+                "complete": 2.0846851282219903,
+                "corrupted_identifying": 1.998301506162654,
+                "nearest_codeword_corrected": 2.053186990546003,
+                "oracle_corrected": 2.053186990546003
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.998301506162654,
+                "nearest_codeword_corrected": 2.053186990546003,
+                "oracle_corrected": 2.053186990546003
+              },
+              "training_overlap": true
+            },
+            "4": {
+              "nre": {
+                "clean_identifying": 1.8491713902720959,
+                "complete": 2.19445771136281,
+                "corrupted_identifying": 2.1406490938465694,
+                "nearest_codeword_corrected": 1.8491713902720959,
+                "oracle_corrected": 1.8491713902720959
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.1406490938465694,
+                "nearest_codeword_corrected": 1.8491713902720959,
+                "oracle_corrected": 1.8491713902720959
+              },
+              "training_overlap": true
+            },
+            "5": {
+              "nre": {
+                "clean_identifying": 2.292247580518096,
+                "complete": 3.0120380550862067,
+                "corrupted_identifying": 2.3804462362178023,
+                "nearest_codeword_corrected": 2.292247580518096,
+                "oracle_corrected": 2.292247580518096
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.3804462362178023,
+                "nearest_codeword_corrected": 2.292247580518096,
+                "oracle_corrected": 2.292247580518096
+              },
+              "training_overlap": true
+            },
+            "6": {
+              "nre": {
+                "clean_identifying": 2.320937185773154,
+                "complete": 2.7511856558255143,
+                "corrupted_identifying": 2.7568796890594727,
+                "nearest_codeword_corrected": 2.320937185773154,
+                "oracle_corrected": 2.320937185773154
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.7568796890594727,
+                "nearest_codeword_corrected": 2.320937185773154,
+                "oracle_corrected": 2.320937185773154
+              },
+              "training_overlap": true
+            },
+            "7": {
+              "nre": {
+                "clean_identifying": 2.049857834313987,
+                "complete": 2.7785950847387553,
+                "corrupted_identifying": 2.880551111801484,
+                "nearest_codeword_corrected": 2.049857834313987,
+                "oracle_corrected": 2.049857834313987
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.880551111801484,
+                "nearest_codeword_corrected": 2.049857834313987,
+                "oracle_corrected": 2.049857834313987
+              },
+              "training_overlap": true
+            },
+            "8": {
+              "nre": {
+                "clean_identifying": 1.5318770095180498,
+                "complete": 1.6080248382870497,
+                "corrupted_identifying": 3.0815484150663384,
+                "nearest_codeword_corrected": 1.5318770095180498,
+                "oracle_corrected": 1.5318770095180498
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 3.0815484150663384,
+                "nearest_codeword_corrected": 1.5318770095180498,
+                "oracle_corrected": 1.5318770095180498
+              },
+              "training_overlap": true
+            },
+            "9": {
+              "nre": {
+                "clean_identifying": 1.1792433114432666,
+                "complete": 0.9325301076479687,
+                "corrupted_identifying": 1.3399634549410677,
+                "nearest_codeword_corrected": 1.1792433114432666,
+                "oracle_corrected": 1.1792433114432666
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.3399634549410677,
+                "nearest_codeword_corrected": 1.1792433114432666,
+                "oracle_corrected": 1.1792433114432666
+              },
+              "training_overlap": true
+            }
+          },
+          "summary": {
+            "clean_identifying_mean_nre": 1.8466851575412253,
+            "corrupted_identifying_mean_nre": 2.3276330045150986,
+            "nearest_codeword_corrected_mean_nre": 1.8466851575412253,
+            "nearest_recovery_improvement": 0.48094784697387327,
+            "oracle_corrected_mean_nre": 1.8466851575412253,
+            "oracle_recovery_improvement": 0.48094784697387327
+          }
+        },
+        "maskaware_raw": {
+          "membership": {
+            "cached_inverse_covariance_shape": [
+              128,
+              128
+            ],
+            "covariance_scores": [
+              28.15682773601292,
+              27.347775010340015,
+              19.901474383195648,
+              21.285640794364806,
+              28.55143993692356,
+              29.018524413531892,
+              21.87465429041553,
+              22.069231235414197,
+              27.654442666553255,
+              29.41983787909236,
+              28.961453623366843,
+              29.524321644822688,
+              29.151417874487716,
+              28.69530640753961,
+              28.915336403018813,
+              29.014452746209535,
+              29.142168490916305,
+              30.009021010009285,
+              28.33781106080143,
+              27.47848216486053,
+              28.957414023174906,
+              29.111679156032945,
+              28.801889478685467,
+              28.77416002123267,
+              22.31762379533777,
+              21.671061415270508,
+              28.00063061951932,
+              27.556356019994496,
+              21.823232809096453,
+              21.49062793307066,
+              27.713687268125415,
+              29.475840934510355
+            ],
+            "valid_unstored_exact_match_count": 0
+          },
+          "oracle": {
+            "mean_candidate_count": 1.0,
+            "mean_maximum_identity_accuracy": 0.9,
+            "mean_risk_coverage": 0.9,
+            "unsupported_count": 0
+          },
+          "serialization": {
+            "bytes": 156449,
+            "full_prediction_parity": true,
+            "path": "/media/sagesujal/DEV2/bytes/research/outputs/iteration020g_error_correction/20261225T163914Z/model_iteration020g-smoke-20261225T163914Z_maskaware_raw_augmented_identifying_ridge_seed20_load32_dim128_corr0.15_exp16.pkl"
+          },
+          "stagewise": {
+            "0": {
+              "nre": {
+                "clean_identifying": 0.5746152345463218,
+                "complete": 0.522591367388059,
+                "corrupted_identifying": 0.812891979418661,
+                "nearest_codeword_corrected": 0.5746152345463218,
+                "oracle_corrected": 0.5746152345463218
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.812891979418661,
+                "nearest_codeword_corrected": 0.5746152345463218,
+                "oracle_corrected": 0.5746152345463218
+              },
+              "training_overlap": true
+            },
+            "1": {
+              "nre": {
+                "clean_identifying": 0.5872593806997606,
+                "complete": 0.5998946373042174,
+                "corrupted_identifying": 0.9701999283970043,
+                "nearest_codeword_corrected": 0.5872593806997606,
+                "oracle_corrected": 0.5872593806997606
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.9701999283970043,
+                "nearest_codeword_corrected": 0.5872593806997606,
+                "oracle_corrected": 0.5872593806997606
+              },
+              "training_overlap": true
+            },
+            "10": {
+              "nre": {
+                "clean_identifying": 0.633634005786352,
+                "complete": 0.6492022623589773,
+                "corrupted_identifying": 1.1568908244966947,
+                "nearest_codeword_corrected": 0.633634005786352,
+                "oracle_corrected": 0.633634005786352
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.1568908244966947,
+                "nearest_codeword_corrected": 0.633634005786352,
+                "oracle_corrected": 0.633634005786352
+              },
+              "training_overlap": true
+            },
+            "11": {
+              "nre": {
+                "clean_identifying": 0.7869035501526043,
+                "complete": 0.7296996746286789,
+                "corrupted_identifying": 1.0536506799532,
+                "nearest_codeword_corrected": 0.7869035501526043,
+                "oracle_corrected": 0.7869035501526043
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.0536506799532,
+                "nearest_codeword_corrected": 0.7869035501526043,
+                "oracle_corrected": 0.7869035501526043
+              },
+              "training_overlap": true
+            },
+            "12": {
+              "nre": {
+                "clean_identifying": 0.5704963664444429,
+                "complete": 0.5508447998280508,
+                "corrupted_identifying": 0.5661292429119633,
+                "nearest_codeword_corrected": 0.5704963664444429,
+                "oracle_corrected": 0.5704963664444429
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.5661292429119633,
+                "nearest_codeword_corrected": 0.5704963664444429,
+                "oracle_corrected": 0.5704963664444429
+              },
+              "training_overlap": true
+            },
+            "13": {
+              "nre": {
+                "clean_identifying": 0.515408289210174,
+                "complete": 0.5563459865658775,
+                "corrupted_identifying": 1.0374083761505795,
+                "nearest_codeword_corrected": 0.515408289210174,
+                "oracle_corrected": 0.515408289210174
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.0374083761505795,
+                "nearest_codeword_corrected": 0.515408289210174,
+                "oracle_corrected": 0.515408289210174
+              },
+              "training_overlap": true
+            },
+            "14": {
+              "nre": {
+                "clean_identifying": 0.38061036386329616,
+                "complete": 0.330922331982765,
+                "corrupted_identifying": 0.7262098731649356,
+                "nearest_codeword_corrected": 0.38061036386329616,
+                "oracle_corrected": 0.38061036386329616
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.7262098731649356,
+                "nearest_codeword_corrected": 0.38061036386329616,
+                "oracle_corrected": 0.38061036386329616
+              },
+              "training_overlap": true
+            },
+            "15": {
+              "nre": {
+                "clean_identifying": 0.8585836071567363,
+                "complete": 0.7797637250206416,
+                "corrupted_identifying": 1.1561454200659573,
+                "nearest_codeword_corrected": 0.8585836071567363,
+                "oracle_corrected": 0.8585836071567363
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.1561454200659573,
+                "nearest_codeword_corrected": 0.8585836071567363,
+                "oracle_corrected": 0.8585836071567363
+              },
+              "training_overlap": true
+            },
+            "16": {
+              "nre": {
+                "clean_identifying": 0.5930556745980382,
+                "complete": 0.5750622906051558,
+                "corrupted_identifying": 1.0518316109247148,
+                "nearest_codeword_corrected": 0.5930556745980382,
+                "oracle_corrected": 0.5930556745980382
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.0518316109247148,
+                "nearest_codeword_corrected": 0.5930556745980382,
+                "oracle_corrected": 0.5930556745980382
+              },
+              "training_overlap": true
+            },
+            "17": {
+              "nre": {
+                "clean_identifying": 0.5116344805578729,
+                "complete": 0.44681410716188386,
+                "corrupted_identifying": 0.8580103973764567,
+                "nearest_codeword_corrected": 0.5116344805578729,
+                "oracle_corrected": 0.5116344805578729
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.8580103973764567,
+                "nearest_codeword_corrected": 0.5116344805578729,
+                "oracle_corrected": 0.5116344805578729
+              },
+              "training_overlap": true
+            },
+            "18": {
+              "nre": {
+                "clean_identifying": 0.6341152270658041,
+                "complete": 0.5895421113417424,
+                "corrupted_identifying": 0.8882204732676164,
+                "nearest_codeword_corrected": 0.6341152270658041,
+                "oracle_corrected": 0.6341152270658041
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.8882204732676164,
+                "nearest_codeword_corrected": 0.6341152270658041,
+                "oracle_corrected": 0.6341152270658041
+              },
+              "training_overlap": true
+            },
+            "19": {
+              "nre": {
+                "clean_identifying": 0.5529857442641396,
+                "complete": 0.5797941955150382,
+                "corrupted_identifying": 0.7675137515506886,
+                "nearest_codeword_corrected": 0.5529857442641396,
+                "oracle_corrected": 0.5529857442641396
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.7675137515506886,
+                "nearest_codeword_corrected": 0.5529857442641396,
+                "oracle_corrected": 0.5529857442641396
+              },
+              "training_overlap": true
+            },
+            "2": {
+              "nre": {
+                "clean_identifying": 0.8164160075284678,
+                "complete": 0.7419628080282052,
+                "corrupted_identifying": 1.1927138834495783,
+                "nearest_codeword_corrected": 0.8164160075284678,
+                "oracle_corrected": 0.8164160075284678
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.1927138834495783,
+                "nearest_codeword_corrected": 0.8164160075284678,
+                "oracle_corrected": 0.8164160075284678
+              },
+              "training_overlap": true
+            },
+            "20": {
+              "nre": {
+                "clean_identifying": 0.9654558834873666,
+                "complete": 0.8552832514535821,
+                "corrupted_identifying": 1.4825863784767945,
+                "nearest_codeword_corrected": 0.9654558834873666,
+                "oracle_corrected": 0.9654558834873666
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.4825863784767945,
+                "nearest_codeword_corrected": 0.9654558834873666,
+                "oracle_corrected": 0.9654558834873666
+              },
+              "training_overlap": true
+            },
+            "21": {
+              "nre": {
+                "clean_identifying": 0.7817617297040954,
+                "complete": 0.7950092150741108,
+                "corrupted_identifying": 0.8886541667263615,
+                "nearest_codeword_corrected": 0.7817617297040954,
+                "oracle_corrected": 0.7817617297040954
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.8886541667263615,
+                "nearest_codeword_corrected": 0.7817617297040954,
+                "oracle_corrected": 0.7817617297040954
+              },
+              "training_overlap": true
+            },
+            "22": {
+              "nre": {
+                "clean_identifying": 0.37190765906178164,
+                "complete": 0.3961115630448518,
+                "corrupted_identifying": 0.737195615154872,
+                "nearest_codeword_corrected": 0.37190765906178164,
+                "oracle_corrected": 0.37190765906178164
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.737195615154872,
+                "nearest_codeword_corrected": 0.37190765906178164,
+                "oracle_corrected": 0.37190765906178164
+              },
+              "training_overlap": true
+            },
+            "23": {
+              "nre": {
+                "clean_identifying": 0.5074482790118051,
+                "complete": 0.46390254309460427,
+                "corrupted_identifying": 0.7699580854230645,
+                "nearest_codeword_corrected": 0.5074482790118051,
+                "oracle_corrected": 0.5074482790118051
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.7699580854230645,
+                "nearest_codeword_corrected": 0.5074482790118051,
+                "oracle_corrected": 0.5074482790118051
+              },
+              "training_overlap": true
+            },
+            "24": {
+              "nre": {
+                "clean_identifying": 0.7478592391857118,
+                "complete": 0.7325790645687947,
+                "corrupted_identifying": 1.0996787351701358,
+                "nearest_codeword_corrected": 0.7478592391857118,
+                "oracle_corrected": 0.7478592391857118
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.0996787351701358,
+                "nearest_codeword_corrected": 0.7478592391857118,
+                "oracle_corrected": 0.7478592391857118
+              },
+              "training_overlap": true
+            },
+            "25": {
+              "nre": {
+                "clean_identifying": 0.7542501629060172,
+                "complete": 0.7297388070193037,
+                "corrupted_identifying": 1.3076449783894106,
+                "nearest_codeword_corrected": 0.7542501629060172,
+                "oracle_corrected": 0.7542501629060172
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.3076449783894106,
+                "nearest_codeword_corrected": 0.7542501629060172,
+                "oracle_corrected": 0.7542501629060172
+              },
+              "training_overlap": true
+            },
+            "26": {
+              "nre": {
+                "clean_identifying": 0.8966788823448766,
+                "complete": 0.8168725290154534,
+                "corrupted_identifying": 1.3099094609356101,
+                "nearest_codeword_corrected": 0.8966788823448766,
+                "oracle_corrected": 0.8966788823448766
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.3099094609356101,
+                "nearest_codeword_corrected": 0.8966788823448766,
+                "oracle_corrected": 0.8966788823448766
+              },
+              "training_overlap": true
+            },
+            "27": {
+              "nre": {
+                "clean_identifying": 0.6117405168002644,
+                "complete": 0.5653372155543436,
+                "corrupted_identifying": 1.17839562048585,
+                "nearest_codeword_corrected": 0.6117405168002644,
+                "oracle_corrected": 0.6117405168002644
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.17839562048585,
+                "nearest_codeword_corrected": 0.6117405168002644,
+                "oracle_corrected": 0.6117405168002644
+              },
+              "training_overlap": true
+            },
+            "28": {
+              "nre": {
+                "clean_identifying": 1.0097643438884905,
+                "complete": 0.8836356640191131,
+                "corrupted_identifying": 1.3374563994191517,
+                "nearest_codeword_corrected": 1.0097643438884905,
+                "oracle_corrected": 1.0097643438884905
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.3374563994191517,
+                "nearest_codeword_corrected": 1.0097643438884905,
+                "oracle_corrected": 1.0097643438884905
+              },
+              "training_overlap": true
+            },
+            "29": {
+              "nre": {
+                "clean_identifying": 0.7861527109480285,
+                "complete": 0.7347513646461501,
+                "corrupted_identifying": 1.0203599536701133,
+                "nearest_codeword_corrected": 0.7861527109480285,
+                "oracle_corrected": 0.7861527109480285
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.0203599536701133,
+                "nearest_codeword_corrected": 0.7861527109480285,
+                "oracle_corrected": 0.7861527109480285
+              },
+              "training_overlap": true
+            },
+            "3": {
+              "nre": {
+                "clean_identifying": 0.9799549766844886,
+                "complete": 0.9464668533066164,
+                "corrupted_identifying": 1.5292132612107372,
+                "nearest_codeword_corrected": 0.9799549766844886,
+                "oracle_corrected": 0.9799549766844886
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.5292132612107372,
+                "nearest_codeword_corrected": 0.9799549766844886,
+                "oracle_corrected": 0.9799549766844886
+              },
+              "training_overlap": true
+            },
+            "30": {
+              "nre": {
+                "clean_identifying": 0.5669947864528522,
+                "complete": 0.5731484569348212,
+                "corrupted_identifying": 1.2739214021514815,
+                "nearest_codeword_corrected": 0.5669947864528522,
+                "oracle_corrected": 0.5669947864528522
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.2739214021514815,
+                "nearest_codeword_corrected": 0.5669947864528522,
+                "oracle_corrected": 0.5669947864528522
+              },
+              "training_overlap": true
+            },
+            "31": {
+              "nre": {
+                "clean_identifying": 0.5660428310764752,
+                "complete": 0.5048666714843395,
+                "corrupted_identifying": 1.147192698431389,
+                "nearest_codeword_corrected": 0.5660428310764752,
+                "oracle_corrected": 0.5660428310764752
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.147192698431389,
+                "nearest_codeword_corrected": 0.5660428310764752,
+                "oracle_corrected": 0.5660428310764752
+              },
+              "training_overlap": true
+            },
+            "4": {
+              "nre": {
+                "clean_identifying": 0.6697312737020283,
+                "complete": 0.7032911550616838,
+                "corrupted_identifying": 0.9647823037017673,
+                "nearest_codeword_corrected": 0.6697312737020283,
+                "oracle_corrected": 0.6697312737020283
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.9647823037017673,
+                "nearest_codeword_corrected": 0.6697312737020283,
+                "oracle_corrected": 0.6697312737020283
+              },
+              "training_overlap": true
+            },
+            "5": {
+              "nre": {
+                "clean_identifying": 0.8358231755043486,
+                "complete": 0.7308134656755778,
+                "corrupted_identifying": 0.9325110817684629,
+                "nearest_codeword_corrected": 0.8358231755043486,
+                "oracle_corrected": 0.8358231755043486
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.9325110817684629,
+                "nearest_codeword_corrected": 0.8358231755043486,
+                "oracle_corrected": 0.8358231755043486
+              },
+              "training_overlap": true
+            },
+            "6": {
+              "nre": {
+                "clean_identifying": 0.6789592447784809,
+                "complete": 0.6254362218780347,
+                "corrupted_identifying": 0.7524264574516357,
+                "nearest_codeword_corrected": 0.6789592447784809,
+                "oracle_corrected": 0.6789592447784809
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.7524264574516357,
+                "nearest_codeword_corrected": 0.6789592447784809,
+                "oracle_corrected": 0.6789592447784809
+              },
+              "training_overlap": true
+            },
+            "7": {
+              "nre": {
+                "clean_identifying": 0.6920892215075733,
+                "complete": 0.7244193299605889,
+                "corrupted_identifying": 1.1469497142893772,
+                "nearest_codeword_corrected": 0.6920892215075733,
+                "oracle_corrected": 0.6920892215075733
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.1469497142893772,
+                "nearest_codeword_corrected": 0.6920892215075733,
+                "oracle_corrected": 0.6920892215075733
+              },
+              "training_overlap": true
+            },
+            "8": {
+              "nre": {
+                "clean_identifying": 0.6572225622480827,
+                "complete": 0.6606049430981769,
+                "corrupted_identifying": 0.9394228050913087,
+                "nearest_codeword_corrected": 0.6572225622480827,
+                "oracle_corrected": 0.6572225622480827
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.9394228050913087,
+                "nearest_codeword_corrected": 0.6572225622480827,
+                "oracle_corrected": 0.6572225622480827
+              },
+              "training_overlap": true
+            },
+            "9": {
+              "nre": {
+                "clean_identifying": 0.7150969059677904,
+                "complete": 0.6939876620468911,
+                "corrupted_identifying": 1.1373564124984679,
+                "nearest_codeword_corrected": 0.7150969059677904,
+                "oracle_corrected": 0.7150969059677904
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.1373564124984679,
+                "nearest_codeword_corrected": 0.7150969059677904,
+                "oracle_corrected": 0.7150969059677904
+              },
+              "training_overlap": true
+            }
+          },
+          "summary": {
+            "clean_identifying_mean_nre": 0.6815828849104553,
+            "corrupted_identifying_mean_nre": 1.0372947491116888,
+            "nearest_codeword_corrected_mean_nre": 0.6815828849104553,
+            "nearest_recovery_improvement": 0.3557118642012336,
+            "oracle_corrected_mean_nre": 0.6815828849104553,
+            "oracle_recovery_improvement": 0.3557118642012336
+          }
+        },
+        "random_fourier": {
+          "membership": {
+            "cached_inverse_covariance_shape": [
+              128,
+              128
+            ],
+            "covariance_scores": [
+              25.949945667774422,
+              26.06225134134184,
+              23.280803426574483,
+              24.889455625602782,
+              26.50953005905185,
+              25.37906477346285,
+              24.666200675729883,
+              26.496546472083807,
+              26.577244752018608,
+              27.181983662228923,
+              26.688617508955396,
+              28.28039803446395,
+              26.70363960879557,
+              26.70040170382031,
+              27.627916301456615,
+              27.474547230669103,
+              25.547749905971774,
+              27.940165718789792,
+              27.127602645187018,
+              24.44457738216152,
+              27.68268501709001,
+              26.4443406423103,
+              27.075982593839594,
+              27.78659297516611,
+              24.978421739457172,
+              23.90246418634645,
+              26.445461514881064,
+              24.847432700906076,
+              23.86334892619091,
+              26.88153273233923,
+              26.47614640634236,
+              27.53645863264378
+            ],
+            "valid_unstored_exact_match_count": 0
+          },
+          "oracle": {
+            "mean_candidate_count": 1.0,
+            "mean_maximum_identity_accuracy": 0.9,
+            "mean_risk_coverage": 0.9,
+            "unsupported_count": 0
+          },
+          "serialization": {
+            "bytes": 156450,
+            "full_prediction_parity": true,
+            "path": "/media/sagesujal/DEV2/bytes/research/outputs/iteration020g_error_correction/20261225T163914Z/model_iteration020g-smoke-20261225T163914Z_random_fourier_augmented_identifying_ridge_seed20_load32_dim128_corr0.15_exp16.pkl"
+          },
+          "stagewise": {
+            "0": {
+              "nre": {
+                "clean_identifying": 0.572707217528982,
+                "complete": 3.3785307287056354,
+                "corrupted_identifying": 1.282626243897793,
+                "nearest_codeword_corrected": 0.572707217528982,
+                "oracle_corrected": 0.572707217528982
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.282626243897793,
+                "nearest_codeword_corrected": 0.572707217528982,
+                "oracle_corrected": 0.572707217528982
+              },
+              "training_overlap": true
+            },
+            "1": {
+              "nre": {
+                "clean_identifying": 1.0090451117613979,
+                "complete": 3.5926995896358696,
+                "corrupted_identifying": 1.5120554690386394,
+                "nearest_codeword_corrected": 1.0090451117613979,
+                "oracle_corrected": 1.0090451117613979
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.5120554690386394,
+                "nearest_codeword_corrected": 1.0090451117613979,
+                "oracle_corrected": 1.0090451117613979
+              },
+              "training_overlap": true
+            },
+            "10": {
+              "nre": {
+                "clean_identifying": 0.8887468201835189,
+                "complete": 1.856624799206884,
+                "corrupted_identifying": 1.421071455970154,
+                "nearest_codeword_corrected": 0.8887468201835189,
+                "oracle_corrected": 0.8887468201835189
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.421071455970154,
+                "nearest_codeword_corrected": 0.8887468201835189,
+                "oracle_corrected": 0.8887468201835189
+              },
+              "training_overlap": true
+            },
+            "11": {
+              "nre": {
+                "clean_identifying": 1.2196269647786522,
+                "complete": 2.982424887963208,
+                "corrupted_identifying": 2.196189257232146,
+                "nearest_codeword_corrected": 1.2196269647786522,
+                "oracle_corrected": 1.2196269647786522
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.196189257232146,
+                "nearest_codeword_corrected": 1.2196269647786522,
+                "oracle_corrected": 1.2196269647786522
+              },
+              "training_overlap": true
+            },
+            "12": {
+              "nre": {
+                "clean_identifying": 1.1742980192991308,
+                "complete": 1.620369578281268,
+                "corrupted_identifying": 1.5679233143866254,
+                "nearest_codeword_corrected": 1.1742980192991308,
+                "oracle_corrected": 1.1742980192991308
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.5679233143866254,
+                "nearest_codeword_corrected": 1.1742980192991308,
+                "oracle_corrected": 1.1742980192991308
+              },
+              "training_overlap": true
+            },
+            "13": {
+              "nre": {
+                "clean_identifying": 1.5980034173459603,
+                "complete": 1.9116947074809365,
+                "corrupted_identifying": 1.6937914979807356,
+                "nearest_codeword_corrected": 1.5980034173459603,
+                "oracle_corrected": 1.5980034173459603
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.6937914979807356,
+                "nearest_codeword_corrected": 1.5980034173459603,
+                "oracle_corrected": 1.5980034173459603
+              },
+              "training_overlap": true
+            },
+            "14": {
+              "nre": {
+                "clean_identifying": 0.7749054122162755,
+                "complete": 1.8333248712844543,
+                "corrupted_identifying": 0.7864027659640221,
+                "nearest_codeword_corrected": 0.7749054122162755,
+                "oracle_corrected": 0.7749054122162755
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 0.7864027659640221,
+                "nearest_codeword_corrected": 0.7749054122162755,
+                "oracle_corrected": 0.7749054122162755
+              },
+              "training_overlap": true
+            },
+            "15": {
+              "nre": {
+                "clean_identifying": 1.130934849780693,
+                "complete": 2.709976011810249,
+                "corrupted_identifying": 1.6311636961412392,
+                "nearest_codeword_corrected": 1.130934849780693,
+                "oracle_corrected": 1.130934849780693
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.6311636961412392,
+                "nearest_codeword_corrected": 1.130934849780693,
+                "oracle_corrected": 1.130934849780693
+              },
+              "training_overlap": true
+            },
+            "16": {
+              "nre": {
+                "clean_identifying": 0.8836366409990608,
+                "complete": 2.3006793875870724,
+                "corrupted_identifying": 1.0632064296018153,
+                "nearest_codeword_corrected": 0.8836366409990608,
+                "oracle_corrected": 0.8836366409990608
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.0632064296018153,
+                "nearest_codeword_corrected": 0.8836366409990608,
+                "oracle_corrected": 0.8836366409990608
+              },
+              "training_overlap": true
+            },
+            "17": {
+              "nre": {
+                "clean_identifying": 0.9327555111995948,
+                "complete": 2.1388718725057636,
+                "corrupted_identifying": 1.7106774736764863,
+                "nearest_codeword_corrected": 0.9327555111995948,
+                "oracle_corrected": 0.9327555111995948
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.7106774736764863,
+                "nearest_codeword_corrected": 0.9327555111995948,
+                "oracle_corrected": 0.9327555111995948
+              },
+              "training_overlap": true
+            },
+            "18": {
+              "nre": {
+                "clean_identifying": 0.677667303893504,
+                "complete": 1.8954728358625648,
+                "corrupted_identifying": 1.4025562459084504,
+                "nearest_codeword_corrected": 0.677667303893504,
+                "oracle_corrected": 0.677667303893504
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.4025562459084504,
+                "nearest_codeword_corrected": 0.677667303893504,
+                "oracle_corrected": 0.677667303893504
+              },
+              "training_overlap": true
+            },
+            "19": {
+              "nre": {
+                "clean_identifying": 0.7015178081976273,
+                "complete": 1.3829562900792791,
+                "corrupted_identifying": 1.1067672410126135,
+                "nearest_codeword_corrected": 0.7015178081976273,
+                "oracle_corrected": 0.7015178081976273
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.1067672410126135,
+                "nearest_codeword_corrected": 0.7015178081976273,
+                "oracle_corrected": 0.7015178081976273
+              },
+              "training_overlap": true
+            },
+            "2": {
+              "nre": {
+                "clean_identifying": 1.1376200998303554,
+                "complete": 3.835646510422224,
+                "corrupted_identifying": 2.7872738640331627,
+                "nearest_codeword_corrected": 1.1376200998303554,
+                "oracle_corrected": 1.1376200998303554
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.7872738640331627,
+                "nearest_codeword_corrected": 1.1376200998303554,
+                "oracle_corrected": 1.1376200998303554
+              },
+              "training_overlap": true
+            },
+            "20": {
+              "nre": {
+                "clean_identifying": 1.4212090046356332,
+                "complete": 2.667122545390743,
+                "corrupted_identifying": 1.650640060391741,
+                "nearest_codeword_corrected": 1.4212090046356332,
+                "oracle_corrected": 1.4212090046356332
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.650640060391741,
+                "nearest_codeword_corrected": 1.4212090046356332,
+                "oracle_corrected": 1.4212090046356332
+              },
+              "training_overlap": true
+            },
+            "21": {
+              "nre": {
+                "clean_identifying": 1.0571976115853687,
+                "complete": 2.079954437232307,
+                "corrupted_identifying": 1.8045782459718847,
+                "nearest_codeword_corrected": 1.0571976115853687,
+                "oracle_corrected": 1.0571976115853687
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.8045782459718847,
+                "nearest_codeword_corrected": 1.0571976115853687,
+                "oracle_corrected": 1.0571976115853687
+              },
+              "training_overlap": true
+            },
+            "22": {
+              "nre": {
+                "clean_identifying": 0.8444756325044068,
+                "complete": 1.6645768518086737,
+                "corrupted_identifying": 1.5460913680086763,
+                "nearest_codeword_corrected": 0.8444756325044068,
+                "oracle_corrected": 0.8444756325044068
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.5460913680086763,
+                "nearest_codeword_corrected": 0.8444756325044068,
+                "oracle_corrected": 0.8444756325044068
+              },
+              "training_overlap": true
+            },
+            "23": {
+              "nre": {
+                "clean_identifying": 0.6636955011629168,
+                "complete": 2.2312651923171782,
+                "corrupted_identifying": 1.0935851620256862,
+                "nearest_codeword_corrected": 0.6636955011629168,
+                "oracle_corrected": 0.6636955011629168
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.0935851620256862,
+                "nearest_codeword_corrected": 0.6636955011629168,
+                "oracle_corrected": 0.6636955011629168
+              },
+              "training_overlap": true
+            },
+            "24": {
+              "nre": {
+                "clean_identifying": 0.8122574240967142,
+                "complete": 2.1363811819670953,
+                "corrupted_identifying": 1.896802043937456,
+                "nearest_codeword_corrected": 0.8122574240967142,
+                "oracle_corrected": 0.8122574240967142
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.896802043937456,
+                "nearest_codeword_corrected": 0.8122574240967142,
+                "oracle_corrected": 0.8122574240967142
+              },
+              "training_overlap": true
+            },
+            "25": {
+              "nre": {
+                "clean_identifying": 1.1859100711792427,
+                "complete": 1.6537914499037876,
+                "corrupted_identifying": 2.0317405901903647,
+                "nearest_codeword_corrected": 1.1859100711792427,
+                "oracle_corrected": 1.1859100711792427
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.0317405901903647,
+                "nearest_codeword_corrected": 1.1859100711792427,
+                "oracle_corrected": 1.1859100711792427
+              },
+              "training_overlap": true
+            },
+            "26": {
+              "nre": {
+                "clean_identifying": 1.2802174635900925,
+                "complete": 3.218704516091136,
+                "corrupted_identifying": 1.4331289877377953,
+                "nearest_codeword_corrected": 1.2802174635900925,
+                "oracle_corrected": 1.2802174635900925
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.4331289877377953,
+                "nearest_codeword_corrected": 1.2802174635900925,
+                "oracle_corrected": 1.2802174635900925
+              },
+              "training_overlap": true
+            },
+            "27": {
+              "nre": {
+                "clean_identifying": 1.1253732028986567,
+                "complete": 2.550789875127232,
+                "corrupted_identifying": 1.6216284728950565,
+                "nearest_codeword_corrected": 1.1253732028986567,
+                "oracle_corrected": 1.1253732028986567
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.6216284728950565,
+                "nearest_codeword_corrected": 1.1253732028986567,
+                "oracle_corrected": 1.1253732028986567
+              },
+              "training_overlap": true
+            },
+            "28": {
+              "nre": {
+                "clean_identifying": 0.8983560872069924,
+                "complete": 4.74987660900485,
+                "corrupted_identifying": 1.549606090845922,
+                "nearest_codeword_corrected": 0.8983560872069924,
+                "oracle_corrected": 0.8983560872069924
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.549606090845922,
+                "nearest_codeword_corrected": 0.8983560872069924,
+                "oracle_corrected": 0.8983560872069924
+              },
+              "training_overlap": true
+            },
+            "29": {
+              "nre": {
+                "clean_identifying": 1.509227537265385,
+                "complete": 3.6469294393538725,
+                "corrupted_identifying": 1.714154538559161,
+                "nearest_codeword_corrected": 1.509227537265385,
+                "oracle_corrected": 1.509227537265385
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.714154538559161,
+                "nearest_codeword_corrected": 1.509227537265385,
+                "oracle_corrected": 1.509227537265385
+              },
+              "training_overlap": true
+            },
+            "3": {
+              "nre": {
+                "clean_identifying": 0.6460760491785648,
+                "complete": 2.4766078011169084,
+                "corrupted_identifying": 1.3654607675590402,
+                "nearest_codeword_corrected": 0.6460760491785648,
+                "oracle_corrected": 0.6460760491785648
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.3654607675590402,
+                "nearest_codeword_corrected": 0.6460760491785648,
+                "oracle_corrected": 0.6460760491785648
+              },
+              "training_overlap": true
+            },
+            "30": {
+              "nre": {
+                "clean_identifying": 1.493200075668112,
+                "complete": 3.477525895795517,
+                "corrupted_identifying": 1.560645275960714,
+                "nearest_codeword_corrected": 1.493200075668112,
+                "oracle_corrected": 1.493200075668112
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.560645275960714,
+                "nearest_codeword_corrected": 1.493200075668112,
+                "oracle_corrected": 1.493200075668112
+              },
+              "training_overlap": true
+            },
+            "31": {
+              "nre": {
+                "clean_identifying": 1.3207463258057928,
+                "complete": 3.0389469344660025,
+                "corrupted_identifying": 1.2740208662107857,
+                "nearest_codeword_corrected": 1.3207463258057928,
+                "oracle_corrected": 1.3207463258057928
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.2740208662107857,
+                "nearest_codeword_corrected": 1.3207463258057928,
+                "oracle_corrected": 1.3207463258057928
+              },
+              "training_overlap": true
+            },
+            "4": {
+              "nre": {
+                "clean_identifying": 1.3360887153940666,
+                "complete": 2.562915080052692,
+                "corrupted_identifying": 1.1432207699381447,
+                "nearest_codeword_corrected": 1.3360887153940666,
+                "oracle_corrected": 1.3360887153940666
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.1432207699381447,
+                "nearest_codeword_corrected": 1.3360887153940666,
+                "oracle_corrected": 1.3360887153940666
+              },
+              "training_overlap": true
+            },
+            "5": {
+              "nre": {
+                "clean_identifying": 1.2587798476788268,
+                "complete": 2.4929207243097946,
+                "corrupted_identifying": 1.7615418825883715,
+                "nearest_codeword_corrected": 1.2587798476788268,
+                "oracle_corrected": 1.2587798476788268
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.7615418825883715,
+                "nearest_codeword_corrected": 1.2587798476788268,
+                "oracle_corrected": 1.2587798476788268
+              },
+              "training_overlap": true
+            },
+            "6": {
+              "nre": {
+                "clean_identifying": 0.9559571122676754,
+                "complete": 2.441709075277596,
+                "corrupted_identifying": 1.2773872920443319,
+                "nearest_codeword_corrected": 0.9559571122676754,
+                "oracle_corrected": 0.9559571122676754
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.2773872920443319,
+                "nearest_codeword_corrected": 0.9559571122676754,
+                "oracle_corrected": 0.9559571122676754
+              },
+              "training_overlap": true
+            },
+            "7": {
+              "nre": {
+                "clean_identifying": 1.0273776229445415,
+                "complete": 2.275546506710269,
+                "corrupted_identifying": 1.7366381799546828,
+                "nearest_codeword_corrected": 1.0273776229445415,
+                "oracle_corrected": 1.0273776229445415
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 1.7366381799546828,
+                "nearest_codeword_corrected": 1.0273776229445415,
+                "oracle_corrected": 1.0273776229445415
+              },
+              "training_overlap": true
+            },
+            "8": {
+              "nre": {
+                "clean_identifying": 0.9544922791555234,
+                "complete": 2.3994743929495703,
+                "corrupted_identifying": 2.066403851593371,
+                "nearest_codeword_corrected": 0.9544922791555234,
+                "oracle_corrected": 0.9544922791555234
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.066403851593371,
+                "nearest_codeword_corrected": 0.9544922791555234,
+                "oracle_corrected": 0.9544922791555234
+              },
+              "training_overlap": true
+            },
+            "9": {
+              "nre": {
+                "clean_identifying": 0.9007800695164635,
+                "complete": 2.5066619224499584,
+                "corrupted_identifying": 2.0075905928545876,
+                "nearest_codeword_corrected": 0.9007800695164635,
+                "oracle_corrected": 0.9007800695164635
+              },
+              "target_recovery_nre": {
+                "corrupted_identifying": 2.0075905928545876,
+                "nearest_codeword_corrected": 0.9007800695164635,
+                "oracle_corrected": 0.9007800695164635
+              },
+              "training_overlap": true
+            }
+          },
+          "summary": {
+            "clean_identifying_mean_nre": 1.0435275878359291,
+            "corrupted_identifying_mean_nre": 1.5842678123159892,
+            "nearest_codeword_corrected_mean_nre": 1.0435275878359291,
+            "nearest_recovery_improvement": 0.5407402244800601,
+            "oracle_corrected_mean_nre": 1.0435275878359291,
+            "oracle_recovery_improvement": 0.5407402244800601
+          }
+        }
+      },
+      "seed": 20
+    }
+  ],
+  "recurrence_scale": 0.0,
+  "run_id": "iteration020g-smoke-20261225T163914Z"
+}

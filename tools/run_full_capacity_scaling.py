@@ -37,6 +37,7 @@ from run_experiments import (
     build_memory,
 )
 from tools.retrieval_schema import episode_record, query_record, write_dataset_jsonl
+from tools.feature_metrics import expected_target_ranking
 
 
 DEFAULT_OUTPUT_ROOT = ROOT / "outputs" / "full_capacity_runs"
@@ -293,12 +294,14 @@ def _query_cues(memory: Any, episode: EpisodeSpec) -> Dict[str, Dict[str, Any]]:
             "text_cue": episode.text,
         },
         "partial_sql_40": {
-            "sql_cue": partial_sql,
+            "sql_cue": dict(episode.sql_row),
+            "sql_field_mask": list(partial_sql),
             "graph_cue": None,
             "text_cue": None,
         },
         "partial_sql_40_plus_graph": {
-            "sql_cue": partial_sql,
+            "sql_cue": dict(episode.sql_row),
+            "sql_field_mask": list(partial_sql),
             "graph_cue": tuple(episode.graph_edge),
             "text_cue": None,
         },
@@ -332,13 +335,18 @@ def _evaluate_checkpoint(memory: Any, anchors: Sequence[Dict[str, Any]],
         for condition, cues in _query_cues(memory, episode).items():
             start = time.perf_counter()
             retrieved = memory.retrieve(**cues, duration=50.0)
-            latency_ms = (time.perf_counter() - start) * 1000.0
             ranking, scores = _rank_engram(set(retrieved["ca3_active"]), matrix, assembly_sizes)
             positions = np.flatnonzero(ranking == target_id)
             if positions.size == 0:
-                rank = len(ranking) + 1
+                display_order_rank = len(ranking) + 1
             else:
-                rank = int(positions[0]) + 1
+                display_order_rank = int(positions[0]) + 1
+            ranking_stats = expected_target_ranking(
+                scores,
+                target_id,
+                silent=not bool(retrieved["ca3_active"]),
+            )
+            latency_ms = (time.perf_counter() - start) * 1000.0
 
             target_score = float(scores[target_id])
             non_target_scores = np.delete(scores, target_id)
@@ -346,11 +354,29 @@ def _evaluate_checkpoint(memory: Any, anchors: Sequence[Dict[str, Any]],
             rows[condition].append({
                 "episode_index": int(anchor["episode_index"]),
                 "target_engram_id": target_id,
-                "rank": rank,
-                "precision_at_1": float(rank <= 1),
-                "precision_at_5": float(rank <= 5) / 5.0,
-                "precision_at_10": float(rank <= 10) / 10.0,
-                "reciprocal_rank": 1.0 / rank,
+                "rank": float(ranking_stats["expected_rank"]),
+                "display_order_rank": display_order_rank,
+                "first_rank": int(ranking_stats["first_rank"]),
+                "expected_rank": float(ranking_stats["expected_rank"]),
+                "expected_reciprocal_rank": float(ranking_stats["expected_reciprocal_rank"]),
+                "expected_recall_at_1": float(ranking_stats["expected_recall_at_1"]),
+                "top_tie": bool(ranking_stats["top_tie"]),
+                "tie_count": int(ranking_stats["tie_count"]),
+                "silent_query": bool(ranking_stats["silent"]),
+                "precision_at_1": float(ranking_stats["expected_recall_at_1"]),
+                "precision_at_5": (
+                    max(0, min(int(ranking_stats["tie_count"]),
+                               5 - int(ranking_stats["first_rank"]) + 1))
+                    / int(ranking_stats["tie_count"]) / 5.0
+                    if not ranking_stats["silent"] and ranking_stats["first_rank"] <= 5 else 0.0
+                ),
+                "precision_at_10": (
+                    max(0, min(int(ranking_stats["tie_count"]),
+                               10 - int(ranking_stats["first_rank"]) + 1))
+                    / int(ranking_stats["tie_count"]) / 10.0
+                    if not ranking_stats["silent"] and ranking_stats["first_rank"] <= 10 else 0.0
+                ),
+                "reciprocal_rank": float(ranking_stats["expected_reciprocal_rank"]),
                 "target_jaccard": target_score,
                 "best_impostor_jaccard": best_impostor,
                 "margin": target_score - best_impostor,
@@ -369,23 +395,36 @@ def _evaluate_checkpoint(memory: Any, anchors: Sequence[Dict[str, Any]],
     for condition, query_rows in rows.items():
         if not query_rows:
             continue
-        ranks = np.asarray([row["rank"] for row in query_rows], dtype=int)
         latencies = np.asarray([row["latency_ms"] for row in query_rows], dtype=float)
+        expected_recall_at_5 = [
+            0.0 if row["silent_query"] else
+            max(0, min(row["tie_count"], 5 - row["first_rank"] + 1)) / row["tie_count"]
+            if row["first_rank"] <= 5 else 0.0
+            for row in query_rows
+        ]
+        expected_recall_at_10 = [
+            0.0 if row["silent_query"] else
+            max(0, min(row["tie_count"], 10 - row["first_rank"] + 1)) / row["tie_count"]
+            if row["first_rank"] <= 10 else 0.0
+            for row in query_rows
+        ]
         condition_results[condition] = {
             "query_count": int(len(query_rows)),
             "candidate_engram_count": int(len(assemblies)),
-            "recall_at_1": float(np.mean(ranks <= 1)),
-            "recall_at_5": float(np.mean(ranks <= 5)),
-            "recall_at_10": float(np.mean(ranks <= 10)),
+            "recall_at_1": float(np.mean([row["expected_recall_at_1"] for row in query_rows])),
+            "recall_at_5": float(np.mean(expected_recall_at_5)),
+            "recall_at_10": float(np.mean(expected_recall_at_10)),
             # Capacity probes have exactly one relevant target per query, so
             # Precision@K is hit@K divided by K (equal to Recall@K/K).
-            "precision_at_1": float(np.mean(ranks <= 1)),
-            "precision_at_5": float(np.mean(ranks <= 5)) / 5.0,
-            "precision_at_10": float(np.mean(ranks <= 10)) / 10.0,
-            "mrr": float(np.mean([row["reciprocal_rank"] for row in query_rows])),
-            "retrieval_accuracy": float(np.mean(ranks == 1)),
-            "top1_accuracy": float(np.mean(ranks == 1)),
-            "false_retrieval_rate": float(np.mean(ranks != 1)),
+            "precision_at_1": float(np.mean([row["expected_recall_at_1"] for row in query_rows])),
+            "precision_at_5": float(np.mean(expected_recall_at_5)) / 5.0,
+            "precision_at_10": float(np.mean(expected_recall_at_10)) / 10.0,
+            "mrr": float(np.mean([row["expected_reciprocal_rank"] for row in query_rows])),
+            "retrieval_accuracy": float(np.mean([row["expected_recall_at_1"] for row in query_rows])),
+            "top1_accuracy": float(np.mean([row["expected_recall_at_1"] for row in query_rows])),
+            "false_retrieval_rate": float(1.0 - np.mean([row["expected_recall_at_1"] for row in query_rows])),
+            "top_tie_count": int(sum(row["top_tie"] for row in query_rows)),
+            "silent_query_count": int(sum(row["silent_query"] for row in query_rows)),
             "mean_target_jaccard": float(np.mean([row["target_jaccard"] for row in query_rows])),
             "mean_best_impostor_jaccard": float(np.mean([row["best_impostor_jaccard"] for row in query_rows])),
             "mean_margin": float(np.mean([row["margin"] for row in query_rows])),
@@ -424,11 +463,18 @@ def _evaluate_checkpoint(memory: Any, anchors: Sequence[Dict[str, Any]],
                     )
                     positions = np.flatnonzero(ranking == target_id)
                     rank = int(positions[0]) + 1 if positions.size else len(ranking) + 1
+                    ranking_stats = expected_target_ranking(
+                        scores,
+                        target_id,
+                        silent=not bool(retrieved["ca3_active"]),
+                    )
                     key = f"value_noise={value_noise:.3f}|spike_dropout={dropout:.3f}"
                     cells.setdefault(key, []).append({
-                        "recall_at_1": float(rank == 1),
-                        "reciprocal_rank": float(1.0 / rank),
+                        "recall_at_1": float(ranking_stats["expected_recall_at_1"]),
+                        "reciprocal_rank": float(ranking_stats["expected_reciprocal_rank"]),
                         "target_jaccard": float(scores[target_id]),
+                        "top_tie": bool(ranking_stats["top_tie"]),
+                        "silent_query": bool(ranking_stats["silent"]),
                     })
         noise_results = {
             key: {
@@ -436,6 +482,8 @@ def _evaluate_checkpoint(memory: Any, anchors: Sequence[Dict[str, Any]],
                 "recall_at_1": float(np.mean([row["recall_at_1"] for row in rows])),
                 "mrr": float(np.mean([row["reciprocal_rank"] for row in rows])),
                 "mean_target_jaccard": float(np.mean([row["target_jaccard"] for row in rows])),
+                "top_tie_count": int(sum(row["top_tie"] for row in rows)),
+                "silent_query_count": int(sum(row["silent_query"] for row in rows)),
             }
             for key, rows in cells.items()
         }
@@ -507,7 +555,14 @@ def _export_checkpoint_jsonl(
         for condition, cues in _query_cues(memory, episode).items():
             observed = condition_rows.get(condition, {}).get(episode_index)
             graph_cue = cues.get("graph_cue")
-            sql_cue = cues.get("sql_cue") or {}
+            sql_cue = dict(cues.get("sql_cue") or {})
+            field_mask = cues.get("sql_field_mask")
+            if field_mask is not None:
+                visible_fields = set(field_mask)
+                sql_cue = {
+                    field: value for field, value in sql_cue.items()
+                    if field in visible_fields
+                }
             text_cue = str(cues.get("text_cue") or "")
             query_records.append(query_record(
                 query_id=f"{run_key}:episode:{episode_index}:cue:{condition}",
@@ -531,7 +586,7 @@ def _export_checkpoint_jsonl(
                 metadata={
                     "input_episode_index": episode_index,
                     "target_engram_id": engram_id,
-                    "observed_rank": int(observed["rank"]) if observed else None,
+                    "observed_rank": float(observed["rank"]) if observed else None,
                     "evaluation_protocol": "exact CA3 activity Jaccard over all checkpoint engrams",
                     "retrieval_activity": ({
                         key: observed[key]

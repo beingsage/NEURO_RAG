@@ -1,0 +1,27 @@
+{
+  "budget_policy": "sparse graph logical bytes (feature_dim*fanout*6) matched to packed key-value bytes (items*(16*uint16+int16)); ceiling may add fewer than fanout*6 bytes",
+  "buffer_size": 16,
+  "candidate_budget": 8,
+  "development_streams": 2,
+  "erased_count": 8,
+  "fanout": 8,
+  "feature_dim": 182,
+  "key_size": 16,
+  "methods": [
+    "key_value_nn",
+    "modern_hopfield",
+    "sparse_no_repair",
+    "weight_only_replay",
+    "random_swaps",
+    "targeted_swaps",
+    "gradient_rewiring"
+  ],
+  "modern_hopfield_beta": 8.0,
+  "new_items": 128,
+  "old_items": 128,
+  "overlap_count": 12,
+  "selected_score_device": "cpu",
+  "selection_protocol": "choose strongest non-target baseline using development-stream final old Recall@1; freeze for test streams",
+  "stage": "stage1_sequential_retention",
+  "test_streams": 4
+}

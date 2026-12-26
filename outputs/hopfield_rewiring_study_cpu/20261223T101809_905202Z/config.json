@@ -1,0 +1,26 @@
+{
+  "buffer_size": 16,
+  "ca3_query_device": "cpu",
+  "candidate_swaps": 8,
+  "conditions": [
+    "current_replay",
+    "assembly_16",
+    "random_swaps",
+    "targeted_swaps"
+  ],
+  "connection_count_must_remain_fixed": true,
+  "device": "cpu",
+  "episodes": 32,
+  "margin_threshold": 0.0,
+  "matched_state_protocol": "identical initialization and episode order; each arm receives graph-only replay at every write; rewiring arms evolve separate memory instances",
+  "primary_endpoint": "tie-aware CA3 Recall@1 after all online rewiring decisions",
+  "query_candidates": 32,
+  "random_rule": "on a non-positive direct-access margin, choose one uniformly from up to K valid connection swaps",
+  "seed_start": 101,
+  "stream_count": 8,
+  "stream_worker_count": 8,
+  "study": "first fixed-budget associative-memory rewiring mechanism study",
+  "swap_budget_counts_candidates": true,
+  "swap_modifies": "one active ec_graph input synapse target; weight and delay are preserved",
+  "targeted_rule": "on a non-positive direct-access margin, score up to K connection swaps and keep the one with the largest positive margin increase that preserves the winners of the most recent B older cues"
+}

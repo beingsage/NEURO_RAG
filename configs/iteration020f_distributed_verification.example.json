@@ -1,0 +1,31 @@
+{
+  "run_id": "iteration020f-distributed-verification",
+  "profiles": {
+    "smoke": {
+      "evaluation_seeds": [20],
+      "development_seeds": [0],
+      "loads": [32],
+      "dimensions": [128],
+      "feature_dimensions": [128],
+      "corruption_intensities": [0.15],
+      "write_views": [16]
+    },
+    "decisive": {
+      "evaluation_seeds": [20, 21, 22],
+      "development_seeds": [0, 1, 2],
+      "loads": [32, 64],
+      "dimensions": [128],
+      "feature_dimensions": [128, 512, 1024],
+      "corruption_intensities": [0.0, 0.05, 0.15],
+      "write_views": [16]
+    }
+  },
+  "recurrence_scale": 0.0,
+  "mirp_enabled": false,
+  "gate_targets": {
+    "clean_identifying_partial_nre_below": 0.20,
+    "identifying_coverage_at_least": 0.90,
+    "ambiguous_false_acceptance_below": 0.05,
+    "unstored_false_acceptance_below": 0.05
+  }
+}

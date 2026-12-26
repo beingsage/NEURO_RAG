@@ -1,0 +1,40 @@
+{
+  "command": {
+    "development_groups": 1,
+    "group_size": 2,
+    "seeds": [
+      0,
+      1
+    ],
+    "test_groups": 2,
+    "train_groups": 1
+  },
+  "git_revision": "2739c987654413805c3fe3b7b50c1a6c42e672c6",
+  "outputs": [
+    "summary.json",
+    "summary.md",
+    "manifest.json",
+    "per_query.jsonl",
+    "interference.csv",
+    "primary_comparison.png",
+    "interference.png",
+    "splits/",
+    "paired_comparisons.json"
+  ],
+  "run_id": "20261223T085435_676205Z",
+  "source_sha256": {
+    "spiking_multimodal_memory.py": "26d254ac5ce0ac36ba67ac987c30fc9d3176b8695b43feb52d3da1a7af3cf063",
+    "tools/analyze_paired_synthetic_run.py": "ab7657c93914005f82b18a2e74c64aa8956030bf013fc3715c0ea6625f21d1af",
+    "tools/feature_metrics.py": "1f56e9e631c0103e969a8b43f514b52350a0f5ac062e51f75aeb13355efa96cb",
+    "tools/run_corrected_research_suite.py": "e0a0ccb5831033fc917095f5f00a4188e4b9a7dcca5b5ecbfd62f312e9a65cc7"
+  },
+  "synthetic_data": {
+    "license": "synthetic generated for this repository",
+    "source": "tools/run_corrected_research_suite.py",
+    "split_policy": "independent random seeds, disjoint source namespaces, hard distractor groups"
+  },
+  "paired_analysis": {
+    "script": "analyze_paired_synthetic_run.py",
+    "source_sha256": "ab7657c93914005f82b18a2e74c64aa8956030bf013fc3715c0ea6625f21d1af"
+  }
+}

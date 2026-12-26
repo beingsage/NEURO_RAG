@@ -138,7 +138,11 @@ def _relation_accuracy_under_partial_sql(mem: MultiModalMemory, cue_fraction: fl
 
     for record in mem.episode_records:
         partial_sql = _partial_sql_row(mem, record.sql_row, cue_fraction)
-        retrieved = mem.retrieve(sql_cue=partial_sql, duration=duration)
+        retrieved = mem.retrieve(
+            sql_cue=record.sql_row,
+            sql_field_mask=list(partial_sql),
+            duration=duration,
+        )
         graph_metrics = mem.compute_graph_retrieval_accuracy(retrieved, record.graph_edge)
         per_episode.append(float(graph_metrics.get("relation_accuracy", 0.0)))
         per_prediction.append(str(graph_metrics.get("relation_prediction", None)))

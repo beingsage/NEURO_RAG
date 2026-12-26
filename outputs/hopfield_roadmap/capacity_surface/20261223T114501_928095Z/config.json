@@ -1,0 +1,28 @@
+{
+  "buffer_size": 16,
+  "candidate_budget": 8,
+  "erasures": [
+    0.25
+  ],
+  "fanouts": [
+    4,
+    8
+  ],
+  "feature_dimension_policy": "max(ceil(load*(16*uint16+int16)/(fanout*6)), 32-overlap_count); rejects settings whose fresh-feature universe cannot fit the matched byte budget",
+  "frozen_prediction": "fixed-fanout no-repair model with paired and random feature overlap and tie-aware expected Recall@1",
+  "held_out_load": 128,
+  "key_size": 16,
+  "loads": [
+    64,
+    128
+  ],
+  "modern_hopfield_beta": 8.0,
+  "output_dim": 512,
+  "overlaps": [
+    0.0,
+    0.5
+  ],
+  "selected_score_device": "cpu",
+  "stage": "stage2_capacity_surface",
+  "streams_per_condition": 2
+}

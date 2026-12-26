@@ -1,0 +1,1111 @@
+{
+  "conditions": {
+    "assembly_16": {
+      "ca3_expected_rank": {
+        "mean": 13.44921875,
+        "stream_bootstrap_ci95": [
+          12.783203125,
+          14.166015625
+        ],
+        "stream_mean_std": 1.0789738506157134,
+        "stream_means": [
+          13.34375,
+          13.125,
+          12.640625,
+          11.96875,
+          15.234375,
+          13.84375,
+          12.796875,
+          14.640625
+        ]
+      },
+      "ca3_expected_recall_at_1": {
+        "mean": 0.06188556229054851,
+        "stream_bootstrap_ci95": [
+          0.05241529833269263,
+          0.07240350029872089
+        ],
+        "stream_mean_std": 0.015530940083103188,
+        "stream_means": [
+          0.07531293767507002,
+          0.041666666666666664,
+          0.05712526597177332,
+          0.09068509615384615,
+          0.05023674242424243,
+          0.0671741452991453,
+          0.05295138888888889,
+          0.05993225524475524
+        ]
+      },
+      "ca3_target_margin": {
+        "mean": -0.03993540427161317,
+        "stream_bootstrap_ci95": [
+          -0.04618628747022079,
+          -0.033782825229993874
+        ],
+        "stream_mean_std": 0.009593115162733775,
+        "stream_means": [
+          -0.03864661387927307,
+          -0.05533920232821819,
+          -0.027418581851007047,
+          -0.03783268219800354,
+          -0.02812751025986633,
+          -0.041206503115530646,
+          -0.04086438259601141,
+          -0.05004775794499512
+        ]
+      },
+      "direct_access_expected_recall_at_1": {
+        "mean": 0.30078125,
+        "stream_bootstrap_ci95": [
+          0.265625,
+          0.34375
+        ],
+        "stream_mean_std": 0.057712872651106674,
+        "stream_means": [
+          0.40625,
+          0.28125,
+          0.375,
+          0.28125,
+          0.28125,
+          0.28125,
+          0.25,
+          0.25
+        ]
+      },
+      "direct_access_target_margin": {
+        "mean": -0.009009672212414443,
+        "stream_bootstrap_ci95": [
+          -0.011747608316363766,
+          -0.0068913925206288695
+        ],
+        "stream_mean_std": 0.0038211525567448668,
+        "stream_means": [
+          -0.005412931554019451,
+          -0.007480570115149021,
+          -0.006192944943904877,
+          -0.009209363721311092,
+          -0.00635907705873251,
+          -0.010677824728190899,
+          -0.0173147888854146,
+          -0.009429876692593098
+        ]
+      },
+      "direct_reach_fraction": {
+        "mean": 0.4601978866321771,
+        "stream_bootstrap_ci95": [
+          0.44599963902108286,
+          0.47270154963257016
+        ],
+        "stream_mean_std": 0.020515315336774535,
+        "stream_means": [
+          0.4643819803163162,
+          0.45536818691759656,
+          0.41985546519762734,
+          0.4614164581586022,
+          0.4876264780591843,
+          0.46533961107025873,
+          0.4484410271726601,
+          0.4791538861651713
+        ]
+      },
+      "graph_encoder_expected_recall_at_1": {
+        "mean": 1.0,
+        "stream_bootstrap_ci95": [
+          1.0,
+          1.0
+        ],
+        "stream_mean_std": 0.0,
+        "stream_means": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "p95_query_latency_ms": 4380.283053749736,
+      "query_count": 256,
+      "query_latency_ms": {
+        "mean": 3507.178536320282,
+        "stream_bootstrap_ci95": [
+          3404.920696535129,
+          3619.703834641442
+        ],
+        "stream_mean_std": 166.88224961516485,
+        "stream_means": [
+          3691.2533179687443,
+          3368.9923512497444,
+          3468.0724175001387,
+          3310.7502027500004,
+          3797.4738729374167,
+          3549.052970406251,
+          3489.180483468658,
+          3382.652674281303
+        ]
+      }
+    },
+    "current_replay": {
+      "ca3_expected_rank": {
+        "mean": 5.611328125,
+        "stream_bootstrap_ci95": [
+          4.826171875,
+          6.46875
+        ],
+        "stream_mean_std": 1.2738636584253027,
+        "stream_means": [
+          7.71875,
+          4.78125,
+          4.234375,
+          4.1875,
+          5.78125,
+          5.21875,
+          7.03125,
+          5.9375
+        ]
+      },
+      "ca3_expected_recall_at_1": {
+        "mean": 0.208984375,
+        "stream_bootstrap_ci95": [
+          0.154296875,
+          0.267578125
+        ],
+        "stream_mean_std": 0.08875750565596048,
+        "stream_means": [
+          0.125,
+          0.1875,
+          0.25,
+          0.3125,
+          0.125,
+          0.34375,
+          0.21875,
+          0.109375
+        ]
+      },
+      "ca3_target_margin": {
+        "mean": -0.03057993216447043,
+        "stream_bootstrap_ci95": [
+          -0.03961564125430471,
+          -0.02198991536721886
+        ],
+        "stream_mean_std": 0.013433480001544979,
+        "stream_means": [
+          -0.04009003915719021,
+          -0.03395309790418296,
+          -0.021323661188716744,
+          -0.013583605850893334,
+          -0.051276865040078994,
+          -0.017787733588981385,
+          -0.042796435320397286,
+          -0.02382801926532255
+        ]
+      },
+      "direct_access_expected_recall_at_1": {
+        "mean": 0.30078125,
+        "stream_bootstrap_ci95": [
+          0.265625,
+          0.33984375
+        ],
+        "stream_mean_std": 0.057712872651106674,
+        "stream_means": [
+          0.40625,
+          0.28125,
+          0.375,
+          0.28125,
+          0.28125,
+          0.28125,
+          0.25,
+          0.25
+        ]
+      },
+      "direct_access_target_margin": {
+        "mean": -0.009009672212414443,
+        "stream_bootstrap_ci95": [
+          -0.011759335527312943,
+          -0.0068638201657449825
+        ],
+        "stream_mean_std": 0.0038211525567448668,
+        "stream_means": [
+          -0.005412931554019451,
+          -0.007480570115149021,
+          -0.006192944943904877,
+          -0.009209363721311092,
+          -0.00635907705873251,
+          -0.010677824728190899,
+          -0.0173147888854146,
+          -0.009429876692593098
+        ]
+      },
+      "direct_reach_fraction": {
+        "mean": 0.4601978866321771,
+        "stream_bootstrap_ci95": [
+          0.4464110194491503,
+          0.4727593570394071
+        ],
+        "stream_mean_std": 0.020515315336774535,
+        "stream_means": [
+          0.4643819803163162,
+          0.45536818691759656,
+          0.41985546519762734,
+          0.4614164581586022,
+          0.4876264780591843,
+          0.46533961107025873,
+          0.4484410271726601,
+          0.4791538861651713
+        ]
+      },
+      "graph_encoder_expected_recall_at_1": {
+        "mean": 1.0,
+        "stream_bootstrap_ci95": [
+          1.0,
+          1.0
+        ],
+        "stream_mean_std": 0.0,
+        "stream_means": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "p95_query_latency_ms": 4275.009766749918,
+      "query_count": 256,
+      "query_latency_ms": {
+        "mean": 3530.6080530898143,
+        "stream_bootstrap_ci95": [
+          3404.3652203007186,
+          3668.0827498437143
+        ],
+        "stream_mean_std": 206.0917305434137,
+        "stream_means": [
+          3605.0433977188163,
+          3302.564129156167,
+          3714.2232252186886,
+          3342.271078906208,
+          3899.108430249953,
+          3574.000506093853,
+          3384.279193687348,
+          3423.3744636874803
+        ]
+      }
+    },
+    "paired_differences_vs_current_replay": {
+      "assembly_16": {
+        "ca3_expected_recall_at_1": {
+          "mean_paired_stream_difference": -0.1470988127094515,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            -0.20107662245587338,
+            -0.09377613871524718
+          ],
+          "stream_differences": [
+            -0.049687062324929976,
+            -0.14583333333333334,
+            -0.1928747340282267,
+            -0.22181490384615385,
+            -0.07476325757575758,
+            -0.2765758547008547,
+            -0.1657986111111111,
+            -0.04944274475524476
+          ]
+        },
+        "ca3_target_margin": {
+          "mean_paired_stream_difference": -0.009355472107142736,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            -0.020248988050829028,
+            0.0026676586564697595
+          ],
+          "stream_differences": [
+            0.0014434252779171458,
+            -0.021386104424035234,
+            -0.006094920662290303,
+            -0.024249076347110203,
+            0.023149354780212662,
+            -0.02341876952654926,
+            0.0019320527243858743,
+            -0.02621973867967257
+          ]
+        },
+        "direct_access_expected_recall_at_1": {
+          "mean_paired_stream_difference": 0.0,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "stream_differences": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "direct_reach_fraction": {
+          "mean_paired_stream_difference": 0.0,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "stream_differences": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "random_swaps": {
+        "ca3_expected_recall_at_1": {
+          "mean_paired_stream_difference": 0.033203125,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            0.001953125,
+            0.060546875
+          ],
+          "stream_differences": [
+            0.046875,
+            0.03125,
+            0.09375,
+            -0.015625,
+            -0.046875,
+            0.0625,
+            0.03125,
+            0.0625
+          ]
+        },
+        "ca3_target_margin": {
+          "mean_paired_stream_difference": -0.0029434485035485358,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            -0.005536697436567845,
+            8.467013568322227e-05
+          ],
+          "stream_differences": [
+            -0.0039021738899755604,
+            -0.0005824499696346006,
+            -0.006813076453470426,
+            -0.006039791887432883,
+            0.0002998972001447206,
+            -0.005977876904526815,
+            0.005626585512296972,
+            -0.006158701635789694
+          ]
+        },
+        "direct_access_expected_recall_at_1": {
+          "mean_paired_stream_difference": -0.00390625,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            -0.05859375,
+            0.046875
+          ],
+          "stream_differences": [
+            -0.09375,
+            0.0625,
+            -0.125,
+            0.09375,
+            -0.03125,
+            0.0,
+            0.09375,
+            -0.03125
+          ]
+        },
+        "direct_reach_fraction": {
+          "mean_paired_stream_difference": 0.018029239847829732,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            0.013565013688932747,
+            0.021944150595638194
+          ],
+          "stream_differences": [
+            0.013951238312812142,
+            0.01834494589723573,
+            0.02209364565449995,
+            0.016837018402371284,
+            0.018183965871832408,
+            0.005292174997984123,
+            0.022408823476599338,
+            0.027122106169302884
+          ]
+        }
+      },
+      "targeted_swaps": {
+        "ca3_expected_recall_at_1": {
+          "mean_paired_stream_difference": 0.0390625,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            -0.0078125,
+            0.08984375
+          ],
+          "stream_differences": [
+            0.15625,
+            -0.03125,
+            0.03125,
+            0.0,
+            0.015625,
+            -0.0625,
+            0.078125,
+            0.125
+          ]
+        },
+        "ca3_target_margin": {
+          "mean_paired_stream_difference": 0.0014924764766027034,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            -0.002478294820067587,
+            0.006168155213232796
+          ],
+          "stream_differences": [
+            0.0036313701664244524,
+            0.0014865500707836737,
+            -0.0017257987857577164,
+            -0.004069852691388598,
+            0.002231909638580075,
+            -0.007482558188321754,
+            0.014828546433794734,
+            0.003039645168706761
+          ]
+        },
+        "direct_access_expected_recall_at_1": {
+          "mean_paired_stream_difference": -0.00390625,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            -0.03515625,
+            0.0234375
+          ],
+          "stream_differences": [
+            0.0,
+            0.0,
+            -0.09375,
+            0.0625,
+            -0.03125,
+            0.0,
+            0.03125,
+            0.0
+          ]
+        },
+        "direct_reach_fraction": {
+          "mean_paired_stream_difference": 0.0064632693535538605,
+          "reference_condition": "current_replay",
+          "stream_bootstrap_ci95": [
+            0.0029809281870927865,
+            0.009960744599413431
+          ],
+          "stream_differences": [
+            0.00036056221823949075,
+            0.007726401197555299,
+            0.008717895634634543,
+            0.014763962385773488,
+            0.002858584018644972,
+            0.007022659926846808,
+            -0.0007520020048152887,
+            0.011008091451551572
+          ]
+        }
+      }
+    },
+    "random_swaps": {
+      "ca3_expected_rank": {
+        "mean": 6.400390625,
+        "stream_bootstrap_ci95": [
+          5.587841796875,
+          7.337890625
+        ],
+        "stream_mean_std": 1.3715698260268818,
+        "stream_means": [
+          9.171875,
+          4.890625,
+          6.0625,
+          4.796875,
+          6.140625,
+          6.390625,
+          6.921875,
+          6.828125
+        ]
+      },
+      "ca3_expected_recall_at_1": {
+        "mean": 0.2421875,
+        "stream_bootstrap_ci95": [
+          0.173828125,
+          0.310546875
+        ],
+        "stream_mean_std": 0.10531362600076294,
+        "stream_means": [
+          0.171875,
+          0.21875,
+          0.34375,
+          0.296875,
+          0.078125,
+          0.40625,
+          0.25,
+          0.171875
+        ]
+      },
+      "ca3_target_margin": {
+        "mean": -0.03352338066801897,
+        "stream_bootstrap_ci95": [
+          -0.040536921335241186,
+          -0.026962526837431038
+        ],
+        "stream_mean_std": 0.010409424752950015,
+        "stream_means": [
+          -0.043992213047165774,
+          -0.03453554787381756,
+          -0.02813673764218717,
+          -0.019623397738326217,
+          -0.05097696783993427,
+          -0.0237656104935082,
+          -0.037169849808100314,
+          -0.029986720901112245
+        ]
+      },
+      "direct_access_expected_recall_at_1": {
+        "mean": 0.296875,
+        "stream_bootstrap_ci95": [
+          0.26171875,
+          0.33203125
+        ],
+        "stream_mean_std": 0.055400328776744896,
+        "stream_means": [
+          0.3125,
+          0.34375,
+          0.25,
+          0.375,
+          0.25,
+          0.28125,
+          0.34375,
+          0.21875
+        ]
+      },
+      "direct_access_target_margin": {
+        "mean": -0.010052093537524343,
+        "stream_bootstrap_ci95": [
+          -0.011430269660195336,
+          -0.008759116055443883
+        ],
+        "stream_mean_std": 0.0021057385927040167,
+        "stream_means": [
+          -0.009993644431233406,
+          -0.008016007952392101,
+          -0.010066477581858635,
+          -0.008592069149017334,
+          -0.007273628376424313,
+          -0.013363613747060299,
+          -0.012436160817742348,
+          -0.010675146244466305
+        ]
+      },
+      "direct_reach_fraction": {
+        "mean": 0.47822712648000687,
+        "stream_bootstrap_ci95": [
+          0.46524864916622616,
+          0.49078562673537707
+        ],
+        "stream_mean_std": 0.020688762230997963,
+        "stream_means": [
+          0.47833321862912836,
+          0.4737131328148323,
+          0.4419491108521273,
+          0.4782534765609735,
+          0.5058104439310167,
+          0.47063178606824285,
+          0.47084985064925944,
+          0.5062759923344742
+        ]
+      },
+      "graph_encoder_expected_recall_at_1": {
+        "mean": 1.0,
+        "stream_bootstrap_ci95": [
+          1.0,
+          1.0
+        ],
+        "stream_mean_std": 0.0,
+        "stream_means": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "p95_query_latency_ms": 4284.182183499979,
+      "query_count": 256,
+      "query_latency_ms": {
+        "mean": 3129.132866863365,
+        "stream_bootstrap_ci95": [
+          2920.4326497969787,
+          3311.2912576602866
+        ],
+        "stream_mean_std": 309.29593916264923,
+        "stream_means": [
+          3245.7616504063935,
+          3367.3662479689597,
+          2899.132307187358,
+          3271.284527906346,
+          3410.449951968758,
+          2921.304042718873,
+          2543.021363937555,
+          3374.7428428126796
+        ]
+      }
+    },
+    "stream_count": 8,
+    "targeted_swaps": {
+      "ca3_expected_rank": {
+        "mean": 6.087890625,
+        "stream_bootstrap_ci95": [
+          5.4765625,
+          6.884765625
+        ],
+        "stream_mean_std": 1.0978220594771055,
+        "stream_means": [
+          8.484375,
+          5.515625,
+          6.125,
+          5.109375,
+          6.015625,
+          6.359375,
+          6.15625,
+          4.9375
+        ]
+      },
+      "ca3_expected_recall_at_1": {
+        "mean": 0.248046875,
+        "stream_bootstrap_ci95": [
+          0.203125,
+          0.287109375
+        ],
+        "stream_mean_std": 0.06546403516094598,
+        "stream_means": [
+          0.28125,
+          0.15625,
+          0.28125,
+          0.3125,
+          0.140625,
+          0.28125,
+          0.296875,
+          0.234375
+        ]
+      },
+      "ca3_target_margin": {
+        "mean": -0.029087455687867726,
+        "stream_bootstrap_ci95": [
+          -0.03598249802321724,
+          -0.023141854887424693
+        ],
+        "stream_mean_std": 0.010113268882763387,
+        "stream_means": [
+          -0.03645866899076576,
+          -0.032466547833399285,
+          -0.02304945997447446,
+          -0.01765345854228193,
+          -0.04904495540149892,
+          -0.02527029177730314,
+          -0.02796788888660255,
+          -0.02078837409661579
+        ]
+      },
+      "direct_access_expected_recall_at_1": {
+        "mean": 0.296875,
+        "stream_bootstrap_ci95": [
+          0.265625,
+          0.33203125
+        ],
+        "stream_mean_std": 0.052822140920532286,
+        "stream_means": [
+          0.40625,
+          0.28125,
+          0.28125,
+          0.34375,
+          0.25,
+          0.28125,
+          0.28125,
+          0.25
+        ]
+      },
+      "direct_access_target_margin": {
+        "mean": -0.008450731402263045,
+        "stream_bootstrap_ci95": [
+          -0.008922769743367098,
+          -0.008009365369798616
+        ],
+        "stream_mean_std": 0.0007194744653855888,
+        "stream_means": [
+          -0.00796865951269865,
+          -0.00824807956814766,
+          -0.007616155780851841,
+          -0.008792992681264877,
+          -0.007738618180155754,
+          -0.009153365157544613,
+          -0.009688843972980976,
+          -0.008399136364459991
+        ]
+      },
+      "direct_reach_fraction": {
+        "mean": 0.466661155985731,
+        "stream_bootstrap_ci95": [
+          0.4525734727563413,
+          0.47950357483528017
+        ],
+        "stream_mean_std": 0.02094212978765631,
+        "stream_means": [
+          0.4647425425345557,
+          0.46309458811515186,
+          0.4285733608322619,
+          0.4761804205443757,
+          0.49048506207782927,
+          0.47236227099710554,
+          0.4476890251678448,
+          0.49016197761672287
+        ]
+      },
+      "graph_encoder_expected_recall_at_1": {
+        "mean": 1.0,
+        "stream_bootstrap_ci95": [
+          1.0,
+          1.0
+        ],
+        "stream_mean_std": 0.0,
+        "stream_means": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "p95_query_latency_ms": 4074.7196119991713,
+      "query_count": 256,
+      "query_latency_ms": {
+        "mean": 2809.661581109388,
+        "stream_bootstrap_ci95": [
+          2571.4332855647317,
+          3052.767032875039
+        ],
+        "stream_mean_std": 378.3448783523835,
+        "stream_means": [
+          2866.7948886250088,
+          3384.572210218721,
+          2251.5625233436936,
+          2989.6273785313383,
+          2476.566005343784,
+          2515.6470835937625,
+          2826.955116531167,
+          3165.5674426876317
+        ]
+      }
+    }
+  },
+  "config": {
+    "buffer_size": 16,
+    "ca3_query_device": "cpu",
+    "candidate_swaps": 8,
+    "conditions": [
+      "current_replay",
+      "assembly_16",
+      "random_swaps",
+      "targeted_swaps"
+    ],
+    "connection_count_must_remain_fixed": true,
+    "device": "cpu",
+    "episodes": 32,
+    "margin_threshold": 0.0,
+    "matched_state_protocol": "identical initialization and episode order; each arm receives graph-only replay at every write; rewiring arms evolve separate memory instances",
+    "primary_endpoint": "tie-aware CA3 Recall@1 after all online rewiring decisions",
+    "query_candidates": 32,
+    "random_rule": "on a non-positive direct-access margin, choose one uniformly from up to K valid connection swaps",
+    "seed_start": 101,
+    "stream_count": 8,
+    "stream_worker_count": 8,
+    "study": "first fixed-budget associative-memory rewiring mechanism study",
+    "swap_budget_counts_candidates": true,
+    "swap_modifies": "one active ec_graph input synapse target; weight and delay are preserved",
+    "targeted_rule": "on a non-positive direct-access margin, score up to K connection swaps and keep the one with the largest positive margin increase that preserves the winners of the most recent B older cues"
+  },
+  "development_gate": {
+    "best_condition": "targeted_swaps",
+    "best_mean": 0.248046875,
+    "endpoint": "mean tie-aware CA3 Recall@1 on unique graph cues",
+    "met": false,
+    "threshold": 0.8
+  },
+  "intervention_summary": {
+    "all_connection_counts_fixed": true,
+    "all_selected_targeted_swaps_preserved_buffer": true,
+    "mean_random_swaps_per_stream": 13.875,
+    "mean_targeted_swaps_per_stream": 11.625,
+    "streams": [
+      {
+        "episode_count": 32,
+        "existing_masked_replay_presentations": 32,
+        "existing_masked_replay_synaptic_updates": 295,
+        "graph_connection_count_after_random_swaps": 342,
+        "graph_connection_count_after_targeted_swaps": 342,
+        "graph_connection_count_before_swaps": 342,
+        "online_search_wall_seconds_by_arm": {
+          "random_swaps": 0.12696144300389278,
+          "targeted_swaps": 0.2153226100053871
+        },
+        "query_wall_seconds_by_condition": {
+          "assembly_16": 118.12125477199879,
+          "current_replay": 115.36214280400054,
+          "random_swaps": 103.86551639100071,
+          "targeted_swaps": 91.73854223199851
+        },
+        "random_candidate_proposals_generated": 120,
+        "random_swap_count": 15,
+        "seed": 101,
+        "stream_write_and_online_adaptation_wall_seconds": 1640.6473866310007,
+        "targeted_buffer_cues_scored": 1392,
+        "targeted_buffer_preservation_checks_passed": true,
+        "targeted_candidate_proposals_scored": 96,
+        "targeted_swap_count": 11,
+        "write_wall_seconds_by_arm": {
+          "current_replay": 552.9307673839994,
+          "random_swaps": 539.2483899729959,
+          "targeted_swaps": 547.9903026060038
+        }
+      },
+      {
+        "episode_count": 32,
+        "existing_masked_replay_presentations": 32,
+        "existing_masked_replay_synaptic_updates": 278,
+        "graph_connection_count_after_random_swaps": 346,
+        "graph_connection_count_after_targeted_swaps": 346,
+        "graph_connection_count_before_swaps": 346,
+        "online_search_wall_seconds_by_arm": {
+          "random_swaps": 0.10605397000654193,
+          "targeted_swaps": 0.2122089060048893
+        },
+        "query_wall_seconds_by_condition": {
+          "assembly_16": 107.80900760800068,
+          "current_replay": 105.68313657900035,
+          "random_swaps": 107.75690552800006,
+          "targeted_swaps": 108.30746121500124
+        },
+        "random_candidate_proposals_generated": 72,
+        "random_swap_count": 9,
+        "seed": 102,
+        "stream_write_and_online_adaptation_wall_seconds": 1491.7084775160001,
+        "targeted_buffer_cues_scored": 904,
+        "targeted_buffer_preservation_checks_passed": true,
+        "targeted_candidate_proposals_scored": 64,
+        "targeted_swap_count": 8,
+        "write_wall_seconds_by_arm": {
+          "current_replay": 505.940865777,
+          "random_swaps": 488.4939047969965,
+          "targeted_swaps": 496.85234399100045
+        }
+      },
+      {
+        "episode_count": 32,
+        "existing_masked_replay_presentations": 32,
+        "existing_masked_replay_synaptic_updates": 282,
+        "graph_connection_count_after_random_swaps": 342,
+        "graph_connection_count_after_targeted_swaps": 342,
+        "graph_connection_count_before_swaps": 342,
+        "online_search_wall_seconds_by_arm": {
+          "random_swaps": 0.11754296999242797,
+          "targeted_swaps": 0.3331311510064552
+        },
+        "query_wall_seconds_by_condition": {
+          "assembly_16": 110.97945121900011,
+          "current_replay": 118.85615085600148,
+          "random_swaps": 92.77309939299994,
+          "targeted_swaps": 72.05107765700086
+        },
+        "random_candidate_proposals_generated": 112,
+        "random_swap_count": 14,
+        "seed": 103,
+        "stream_write_and_online_adaptation_wall_seconds": 1734.5663696949996,
+        "targeted_buffer_cues_scored": 1896,
+        "targeted_buffer_preservation_checks_passed": true,
+        "targeted_candidate_proposals_scored": 128,
+        "targeted_swap_count": 13,
+        "write_wall_seconds_by_arm": {
+          "current_replay": 569.7866557419984,
+          "random_swaps": 571.9323303840101,
+          "targeted_swaps": 592.2859859549935
+        }
+      },
+      {
+        "episode_count": 32,
+        "existing_masked_replay_presentations": 32,
+        "existing_masked_replay_synaptic_updates": 328,
+        "graph_connection_count_after_random_swaps": 341,
+        "graph_connection_count_after_targeted_swaps": 341,
+        "graph_connection_count_before_swaps": 341,
+        "online_search_wall_seconds_by_arm": {
+          "random_swaps": 0.10504207999474602,
+          "targeted_swaps": 0.26073044700206083
+        },
+        "query_wall_seconds_by_condition": {
+          "assembly_16": 105.9452323280002,
+          "current_replay": 106.95371885200075,
+          "random_swaps": 104.6824131659996,
+          "targeted_swaps": 95.66926779800087
+        },
+        "random_candidate_proposals_generated": 112,
+        "random_swap_count": 14,
+        "seed": 104,
+        "stream_write_and_online_adaptation_wall_seconds": 1558.3449432029993,
+        "targeted_buffer_cues_scored": 1888,
+        "targeted_buffer_preservation_checks_passed": true,
+        "targeted_candidate_proposals_scored": 120,
+        "targeted_swap_count": 13,
+        "write_wall_seconds_by_arm": {
+          "current_replay": 523.1220926990027,
+          "random_swaps": 517.8422276939982,
+          "targeted_swaps": 516.9186925529975
+        }
+      },
+      {
+        "episode_count": 32,
+        "existing_masked_replay_presentations": 32,
+        "existing_masked_replay_synaptic_updates": 306,
+        "graph_connection_count_after_random_swaps": 346,
+        "graph_connection_count_after_targeted_swaps": 346,
+        "graph_connection_count_before_swaps": 346,
+        "online_search_wall_seconds_by_arm": {
+          "random_swaps": 0.10176151499945263,
+          "targeted_swaps": 0.28248621999773604
+        },
+        "query_wall_seconds_by_condition": {
+          "assembly_16": 121.52036774799853,
+          "current_replay": 124.7726086799994,
+          "random_swaps": 109.13541106299999,
+          "targeted_swaps": 79.25118348199976
+        },
+        "random_candidate_proposals_generated": 112,
+        "random_swap_count": 14,
+        "seed": 105,
+        "stream_write_and_online_adaptation_wall_seconds": 1686.5274963330012,
+        "targeted_buffer_cues_scored": 1776,
+        "targeted_buffer_preservation_checks_passed": true,
+        "targeted_candidate_proposals_scored": 112,
+        "targeted_swap_count": 9,
+        "write_wall_seconds_by_arm": {
+          "current_replay": 553.9931053250039,
+          "random_swaps": 571.2970078519993,
+          "targeted_swaps": 560.7581001380022
+        }
+      },
+      {
+        "episode_count": 32,
+        "existing_masked_replay_presentations": 32,
+        "existing_masked_replay_synaptic_updates": 284,
+        "graph_connection_count_after_random_swaps": 337,
+        "graph_connection_count_after_targeted_swaps": 337,
+        "graph_connection_count_before_swaps": 337,
+        "online_search_wall_seconds_by_arm": {
+          "random_swaps": 0.13388085900078295,
+          "targeted_swaps": 0.32707384399691364
+        },
+        "query_wall_seconds_by_condition": {
+          "assembly_16": 113.57070918299905,
+          "current_replay": 114.36905160199967,
+          "random_swaps": 93.48283898099908,
+          "targeted_swaps": 80.50181826299922
+        },
+        "random_candidate_proposals_generated": 112,
+        "random_swap_count": 14,
+        "seed": 106,
+        "stream_write_and_online_adaptation_wall_seconds": 1709.965004275,
+        "targeted_buffer_cues_scored": 1736,
+        "targeted_buffer_preservation_checks_passed": true,
+        "targeted_candidate_proposals_scored": 112,
+        "targeted_swap_count": 12,
+        "write_wall_seconds_by_arm": {
+          "current_replay": 565.0098726170036,
+          "random_swaps": 569.6204735299925,
+          "targeted_swaps": 574.7622346499938
+        }
+      },
+      {
+        "episode_count": 32,
+        "existing_masked_replay_presentations": 32,
+        "existing_masked_replay_synaptic_updates": 337,
+        "graph_connection_count_after_random_swaps": 335,
+        "graph_connection_count_after_targeted_swaps": 335,
+        "graph_connection_count_before_swaps": 335,
+        "online_search_wall_seconds_by_arm": {
+          "random_swaps": 0.11576620399318927,
+          "targeted_swaps": 0.3366819859984389
+        },
+        "query_wall_seconds_by_condition": {
+          "assembly_16": 111.65490739500092,
+          "current_replay": 108.2979065870004,
+          "random_swaps": 81.37759062999976,
+          "targeted_swaps": 90.46362098499958
+        },
+        "random_candidate_proposals_generated": 128,
+        "random_swap_count": 16,
+        "seed": 107,
+        "stream_write_and_online_adaptation_wall_seconds": 1705.6002050770003,
+        "targeted_buffer_cues_scored": 1816,
+        "targeted_buffer_preservation_checks_passed": true,
+        "targeted_candidate_proposals_scored": 128,
+        "targeted_swap_count": 15,
+        "write_wall_seconds_by_arm": {
+          "current_replay": 562.3227727359972,
+          "random_swaps": 559.3408078770062,
+          "targeted_swaps": 583.3696333989956
+        }
+      },
+      {
+        "episode_count": 32,
+        "existing_masked_replay_presentations": 32,
+        "existing_masked_replay_synaptic_updates": 405,
+        "graph_connection_count_after_random_swaps": 349,
+        "graph_connection_count_after_targeted_swaps": 349,
+        "graph_connection_count_before_swaps": 349,
+        "online_search_wall_seconds_by_arm": {
+          "random_swaps": 0.10519312999349495,
+          "targeted_swaps": 0.2773262730006536
+        },
+        "query_wall_seconds_by_condition": {
+          "assembly_16": 108.24611486399954,
+          "current_replay": 109.54911428200103,
+          "random_swaps": 107.99599030100035,
+          "targeted_swaps": 101.29954400499992
+        },
+        "random_candidate_proposals_generated": 120,
+        "random_swap_count": 15,
+        "seed": 108,
+        "stream_write_and_online_adaptation_wall_seconds": 1517.996895968001,
+        "targeted_buffer_cues_scored": 1800,
+        "targeted_buffer_preservation_checks_passed": true,
+        "targeted_candidate_proposals_scored": 120,
+        "targeted_swap_count": 12,
+        "write_wall_seconds_by_arm": {
+          "current_replay": 495.6941510180004,
+          "random_swaps": 505.36894929200207,
+          "targeted_swaps": 516.4552169840026
+        }
+      }
+    ]
+  },
+  "run_id": "20261223T101809_905202Z"
+}

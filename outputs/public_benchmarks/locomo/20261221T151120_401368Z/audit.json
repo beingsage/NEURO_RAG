@@ -1,0 +1,541 @@
+{
+  "audit_script_sha256": "9ce0a641c8f104b83452d5a30985ea43295bb638d53ff64209dbdc05376cc214",
+  "bm25_correct_query_count": 10,
+  "bm25_mean_question_term_coverage_in_gold_sessions": 0.8494264069264069,
+  "candidate_count": 272,
+  "candidate_unit": "conversation session, relevant when it contains an annotated evidence dia_id",
+  "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "evaluation_source_sha256": "42afb22901c2df9edebf8f74743ce830785bcdf1c73a377f38ecb936503164e9",
+  "integrity_checks": {
+    "all_evidence_ids_resolve": true,
+    "all_methods_reported_for_saved_queries": true,
+    "candidate_rankings_stay_within_query_source_group": true,
+    "evidence_candidates_share_query_source_group": true,
+    "evidence_labels_match_source_qa_ids": true,
+    "query_records_contain_no_answer_fields": true,
+    "query_text_matches_source_question": true,
+    "unique_candidate_ids": true,
+    "unique_query_ids": true
+  },
+  "methods": {
+    "bm25": {
+      "query_count": 10,
+      "top1_accuracy": 1.0,
+      "top1_hits": 10
+    },
+    "dense_vector_rag": {
+      "query_count": 10,
+      "top1_accuracy": 0.5,
+      "top1_hits": 5
+    },
+    "semantic_vector_rag": {
+      "query_count": 10,
+      "top1_accuracy": 0.2,
+      "top1_hits": 2
+    },
+    "spiking_multimodal_memory": {
+      "query_count": 10,
+      "top1_accuracy": 0.0,
+      "top1_hits": 0
+    }
+  },
+  "per_conversation": {
+    "bm25|seed=0|conv-26": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-26"
+    },
+    "bm25|seed=0|conv-30": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-30"
+    },
+    "bm25|seed=0|conv-41": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-41"
+    },
+    "bm25|seed=0|conv-42": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-42"
+    },
+    "bm25|seed=0|conv-43": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-43"
+    },
+    "bm25|seed=0|conv-44": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-44"
+    },
+    "bm25|seed=0|conv-47": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-47"
+    },
+    "bm25|seed=0|conv-48": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-48"
+    },
+    "bm25|seed=0|conv-49": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-49"
+    },
+    "bm25|seed=0|conv-50": {
+      "method": "bm25",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-50"
+    },
+    "dense_vector_rag|seed=0|conv-26": {
+      "method": "dense_vector_rag",
+      "mrr": 0.3333333333333333,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-26"
+    },
+    "dense_vector_rag|seed=0|conv-30": {
+      "method": "dense_vector_rag",
+      "mrr": 0.2,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-30"
+    },
+    "dense_vector_rag|seed=0|conv-41": {
+      "method": "dense_vector_rag",
+      "mrr": 0.3333333333333333,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-41"
+    },
+    "dense_vector_rag|seed=0|conv-42": {
+      "method": "dense_vector_rag",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-42"
+    },
+    "dense_vector_rag|seed=0|conv-43": {
+      "method": "dense_vector_rag",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-43"
+    },
+    "dense_vector_rag|seed=0|conv-44": {
+      "method": "dense_vector_rag",
+      "mrr": 0.5,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-44"
+    },
+    "dense_vector_rag|seed=0|conv-47": {
+      "method": "dense_vector_rag",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-47"
+    },
+    "dense_vector_rag|seed=0|conv-48": {
+      "method": "dense_vector_rag",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-48"
+    },
+    "dense_vector_rag|seed=0|conv-49": {
+      "method": "dense_vector_rag",
+      "mrr": 0.2,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-49"
+    },
+    "dense_vector_rag|seed=0|conv-50": {
+      "method": "dense_vector_rag",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-50"
+    },
+    "semantic_vector_rag|seed=0|conv-26": {
+      "method": "semantic_vector_rag",
+      "mrr": 0.5,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-26"
+    },
+    "semantic_vector_rag|seed=0|conv-30": {
+      "method": "semantic_vector_rag",
+      "mrr": 0.07692307692307693,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-30"
+    },
+    "semantic_vector_rag|seed=0|conv-41": {
+      "method": "semantic_vector_rag",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-41"
+    },
+    "semantic_vector_rag|seed=0|conv-42": {
+      "method": "semantic_vector_rag",
+      "mrr": 0.14285714285714285,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-42"
+    },
+    "semantic_vector_rag|seed=0|conv-43": {
+      "method": "semantic_vector_rag",
+      "mrr": 0.5,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-43"
+    },
+    "semantic_vector_rag|seed=0|conv-44": {
+      "method": "semantic_vector_rag",
+      "mrr": 0.047619047619047616,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-44"
+    },
+    "semantic_vector_rag|seed=0|conv-47": {
+      "method": "semantic_vector_rag",
+      "mrr": 0.03333333333333333,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-47"
+    },
+    "semantic_vector_rag|seed=0|conv-48": {
+      "method": "semantic_vector_rag",
+      "mrr": 0.125,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-48"
+    },
+    "semantic_vector_rag|seed=0|conv-49": {
+      "method": "semantic_vector_rag",
+      "mrr": 0.09090909090909091,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-49"
+    },
+    "semantic_vector_rag|seed=0|conv-50": {
+      "method": "semantic_vector_rag",
+      "mrr": 1.0,
+      "query_count": 1,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-50"
+    },
+    "spiking_multimodal_memory|seed=0|conv-26": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.058823529411764705,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-26"
+    },
+    "spiking_multimodal_memory|seed=0|conv-30": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.06666666666666667,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-30"
+    },
+    "spiking_multimodal_memory|seed=0|conv-41": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.05555555555555555,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-41"
+    },
+    "spiking_multimodal_memory|seed=0|conv-42": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.0625,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-42"
+    },
+    "spiking_multimodal_memory|seed=0|conv-43": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.3333333333333333,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-43"
+    },
+    "spiking_multimodal_memory|seed=0|conv-44": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.25,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-44"
+    },
+    "spiking_multimodal_memory|seed=0|conv-47": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.08333333333333333,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-47"
+    },
+    "spiking_multimodal_memory|seed=0|conv-48": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.25,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-48"
+    },
+    "spiking_multimodal_memory|seed=0|conv-49": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.07142857142857142,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-49"
+    },
+    "spiking_multimodal_memory|seed=0|conv-50": {
+      "method": "spiking_multimodal_memory",
+      "mrr": 0.1,
+      "query_count": 1,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-50"
+    }
+  },
+  "queries": {
+    "conv-26:qa_0": {
+      "bm25_question_term_coverage": 0.8888888888888888,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 19,
+      "category": "2",
+      "question_term_count": 9,
+      "relevant_episode_ids": [
+        "conv-26:session_1"
+      ],
+      "source_id": "conv-26"
+    },
+    "conv-30:qa_21": {
+      "bm25_question_term_coverage": 0.625,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 19,
+      "category": "2",
+      "question_term_count": 8,
+      "relevant_episode_ids": [
+        "conv-30:session_12"
+      ],
+      "source_id": "conv-30"
+    },
+    "conv-41:qa_137": {
+      "bm25_question_term_coverage": 1.0,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 32,
+      "category": "4",
+      "question_term_count": 9,
+      "relevant_episode_ids": [
+        "conv-41:session_28"
+      ],
+      "source_id": "conv-41"
+    },
+    "conv-42:qa_164": {
+      "bm25_question_term_coverage": 1.0,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 29,
+      "category": "4",
+      "question_term_count": 17,
+      "relevant_episode_ids": [
+        "conv-42:session_23"
+      ],
+      "source_id": "conv-42"
+    },
+    "conv-43:qa_125": {
+      "bm25_question_term_coverage": 0.7777777777777778,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 29,
+      "category": "4",
+      "question_term_count": 9,
+      "relevant_episode_ids": [
+        "conv-43:session_15"
+      ],
+      "source_id": "conv-43"
+    },
+    "conv-44:qa_103": {
+      "bm25_question_term_coverage": 0.8181818181818182,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 28,
+      "category": "4",
+      "question_term_count": 11,
+      "relevant_episode_ids": [
+        "conv-44:session_22"
+      ],
+      "source_id": "conv-44"
+    },
+    "conv-47:qa_166": {
+      "bm25_question_term_coverage": 0.7272727272727273,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 31,
+      "category": "5",
+      "question_term_count": 11,
+      "relevant_episode_ids": [
+        "conv-47:session_18"
+      ],
+      "source_id": "conv-47"
+    },
+    "conv-48:qa_196": {
+      "bm25_question_term_coverage": 0.8571428571428571,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 30,
+      "category": "5",
+      "question_term_count": 7,
+      "relevant_episode_ids": [
+        "conv-48:session_2"
+      ],
+      "source_id": "conv-48"
+    },
+    "conv-49:qa_178": {
+      "bm25_question_term_coverage": 0.8,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 25,
+      "category": "5",
+      "question_term_count": 10,
+      "relevant_episode_ids": [
+        "conv-49:session_13"
+      ],
+      "source_id": "conv-49"
+    },
+    "conv-50:qa_203": {
+      "bm25_question_term_coverage": 1.0,
+      "bm25_relevant_rank": 1,
+      "bm25_top1_correct": true,
+      "candidate_count": 30,
+      "category": "5",
+      "question_term_count": 9,
+      "relevant_episode_ids": [
+        "conv-50:session_30"
+      ],
+      "source_id": "conv-50"
+    }
+  },
+  "query_count": 10,
+  "run_id": "20261221T151120_401368Z",
+  "source_group_count": 10,
+  "source_groups": [
+    "conv-26",
+    "conv-30",
+    "conv-41",
+    "conv-42",
+    "conv-43",
+    "conv-44",
+    "conv-47",
+    "conv-48",
+    "conv-49",
+    "conv-50"
+  ]
+}

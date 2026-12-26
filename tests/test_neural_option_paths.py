@@ -70,6 +70,9 @@ def test_neural_adapter_passes_opt_in_mechanisms_to_memory():
         dg_neurogenesis=True,
         enable_synaptic_scaling=True,
         enable_delay_learning=True,
+        masked_cue_replay_modality="sql",
+        masked_cue_replay_fraction=0.4,
+        masked_cue_replay_lr=0.02,
     ).fit([])
 
     memory = adapter.memory
@@ -79,4 +82,7 @@ def test_neural_adapter_passes_opt_in_mechanisms_to_memory():
     assert memory.dg.recruit_unseen
     assert memory.ca3.enable_synaptic_scaling
     assert memory.enable_delay_learning
+    assert memory.masked_cue_replay_modality == "sql"
+    assert memory.masked_cue_replay_fraction == 0.4
+    assert memory.masked_cue_replay_lr == 0.02
     assert adapter.reentrant_iterations == 1

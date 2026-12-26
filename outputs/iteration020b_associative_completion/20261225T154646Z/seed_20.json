@@ -1,0 +1,1395 @@
+{
+  "corruption_intensity": 0.15,
+  "development_seed": 0,
+  "dimension": 128,
+  "elapsed_seconds": 10.776065605998156,
+  "identifiability_audit": {
+    "complete_clean": {
+      "candidate_count_histogram": {
+        "1": 32
+      },
+      "candidate_count_mean": 1.0,
+      "candidate_count_median": 1.0,
+      "query_count": 32,
+      "unique_candidate_rate": 1.0,
+      "zero_candidate_rate": 0.0
+    },
+    "complete_corrupted": {
+      "candidate_count_histogram": {
+        "1": 32
+      },
+      "candidate_count_mean": 1.0,
+      "candidate_count_median": 1.0,
+      "query_count": 32,
+      "unique_candidate_rate": 1.0,
+      "zero_candidate_rate": 0.0
+    },
+    "conflicting": {
+      "candidate_count_histogram": {
+        "0": 32
+      },
+      "candidate_count_mean": 0.0,
+      "candidate_count_median": 0.0,
+      "query_count": 32,
+      "unique_candidate_rate": 0.0,
+      "zero_candidate_rate": 1.0
+    },
+    "context_resolvable": {
+      "candidate_count_histogram": {
+        "1": 31
+      },
+      "candidate_count_mean": 1.0,
+      "candidate_count_median": 1.0,
+      "query_count": 31,
+      "unique_candidate_rate": 1.0,
+      "zero_candidate_rate": 0.0
+    },
+    "fundamentally_ambiguous": {
+      "candidate_count_histogram": {
+        "4": 32
+      },
+      "candidate_count_mean": 4.0,
+      "candidate_count_median": 4.0,
+      "query_count": 32,
+      "unique_candidate_rate": 0.0,
+      "zero_candidate_rate": 0.0
+    },
+    "identifying_partial_clean": {
+      "candidate_count_histogram": {
+        "1": 32
+      },
+      "candidate_count_mean": 1.0,
+      "candidate_count_median": 1.0,
+      "query_count": 32,
+      "unique_candidate_rate": 1.0,
+      "zero_candidate_rate": 0.0
+    },
+    "identifying_partial_corrupted": {
+      "candidate_count_histogram": {
+        "1": 32
+      },
+      "candidate_count_mean": 1.0,
+      "candidate_count_median": 1.0,
+      "query_count": 32,
+      "unique_candidate_rate": 1.0,
+      "zero_candidate_rate": 0.0
+    },
+    "valid_unstored": {
+      "candidate_count_histogram": {
+        "0": 32
+      },
+      "candidate_count_mean": 0.0,
+      "candidate_count_median": 0.0,
+      "query_count": 32,
+      "unique_candidate_rate": 0.0,
+      "zero_candidate_rate": 1.0
+    }
+  },
+  "load": 32,
+  "mirp_enabled": false,
+  "process_peak_rss_bytes": 60305408,
+  "recurrence_scale": 0.0,
+  "representations": {
+    "learned_sparse_competitive": {
+      "exposure_results": {
+        "1": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.31205213231447126,
+              "mean_ridge_nre": 0.004742776013808388,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.84375,
+              "mean_representation_margin": 0.09847713808715555,
+              "mean_ridge_nre": 0.9107756060218959,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.25806451612903225,
+              "mean_representation_margin": 0.042621616084544484,
+              "mean_ridge_nre": 0.9433275107866047,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2599407213081175,
+              "mean_ridge_nre": 0.5161551721045784,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.625,
+              "mean_representation_margin": 0.0657870953497822,
+              "mean_ridge_nre": 1.034411184912362,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 7.2145353736015885,
+            "normalized_lms": 2.143695653535537,
+            "ridge": 10.595996813939205,
+            "sequential_rls": 7.258000581420159
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.11386710747925559,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "16": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.31205213231447126,
+              "mean_ridge_nre": 0.004742776013808388,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.84375,
+              "mean_representation_margin": 0.09847713808715555,
+              "mean_ridge_nre": 0.9107756060218959,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.25806451612903225,
+              "mean_representation_margin": 0.042621616084544484,
+              "mean_ridge_nre": 0.9433275107866047,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2599407213081175,
+              "mean_ridge_nre": 0.5161551721045784,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.625,
+              "mean_representation_margin": 0.0657870953497822,
+              "mean_ridge_nre": 1.034411184912362,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 21.963445191965878,
+            "normalized_lms": 3.9772702474859574,
+            "ridge": 10.595996813939205,
+            "sequential_rls": 11.827494974990257
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.11386710747925559,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "2": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.31205213231447126,
+              "mean_ridge_nre": 0.004742776013808388,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.84375,
+              "mean_representation_margin": 0.09847713808715555,
+              "mean_ridge_nre": 0.9107756060218959,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.25806451612903225,
+              "mean_representation_margin": 0.042621616084544484,
+              "mean_ridge_nre": 0.9433275107866047,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2599407213081175,
+              "mean_ridge_nre": 0.5161551721045784,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.625,
+              "mean_representation_margin": 0.0657870953497822,
+              "mean_ridge_nre": 1.034411184912362,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 13.227253446459661,
+            "normalized_lms": 2.682594122451514,
+            "ridge": 10.595996813939205,
+            "sequential_rls": 13.40938536836684
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.11386710747925559,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "4": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.31205213231447126,
+              "mean_ridge_nre": 0.004742776013808388,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.84375,
+              "mean_representation_margin": 0.09847713808715555,
+              "mean_ridge_nre": 0.9107756060218959,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.25806451612903225,
+              "mean_representation_margin": 0.042621616084544484,
+              "mean_ridge_nre": 0.9433275107866047,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2599407213081175,
+              "mean_ridge_nre": 0.5161551721045784,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.625,
+              "mean_representation_margin": 0.0657870953497822,
+              "mean_ridge_nre": 1.034411184912362,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 45.61409119618085,
+            "normalized_lms": 3.4072319293101807,
+            "ridge": 10.595996813939205,
+            "sequential_rls": 78.859493352302
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.11386710747925559,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "8": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.31205213231447126,
+              "mean_ridge_nre": 0.004742776013808388,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.84375,
+              "mean_representation_margin": 0.09847713808715555,
+              "mean_ridge_nre": 0.9107756060218959,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.25806451612903225,
+              "mean_representation_margin": 0.042621616084544484,
+              "mean_ridge_nre": 0.9433275107866047,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2599407213081175,
+              "mean_ridge_nre": 0.5161551721045784,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.625,
+              "mean_representation_margin": 0.0657870953497822,
+              "mean_ridge_nre": 1.034411184912362,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 26.838102144710714,
+            "normalized_lms": 3.948147916611839,
+            "ridge": 10.595996813939205,
+            "sequential_rls": 19.637075942445023
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.11386710747925559,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        }
+      },
+      "persistent_model_bytes": 32768
+    },
+    "maskaware_raw": {
+      "exposure_results": {
+        "1": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2613636363636367,
+              "mean_ridge_nre": 0.1562627845763516,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.15277777777777782,
+              "mean_ridge_nre": 1.2801324434624548,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.22580645161290322,
+              "mean_representation_margin": 0.0,
+              "mean_ridge_nre": 1.2187593499973142,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.3154645880857124,
+              "mean_ridge_nre": 0.6240636947618958,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.19871176259320605,
+              "mean_ridge_nre": 1.862279786900398,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 13.750262620032435,
+            "normalized_lms": 2.127587364628397,
+            "ridge": 26.752026584777568,
+            "sequential_rls": 14.139244821682722
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.12005984071898652,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "16": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2613636363636367,
+              "mean_ridge_nre": 0.1562627845763516,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.15277777777777782,
+              "mean_ridge_nre": 1.2801324434624548,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.22580645161290322,
+              "mean_representation_margin": 0.0,
+              "mean_ridge_nre": 1.2187593499973142,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.3154645880857124,
+              "mean_ridge_nre": 0.6240636947618958,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.19871176259320605,
+              "mean_ridge_nre": 1.862279786900398,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 6.871309678148248,
+            "normalized_lms": 4.33920018296008,
+            "ridge": 26.752026584777568,
+            "sequential_rls": 7.074729764913796
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.12005984071898652,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "2": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2613636363636367,
+              "mean_ridge_nre": 0.1562627845763516,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.15277777777777782,
+              "mean_ridge_nre": 1.2801324434624548,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.22580645161290322,
+              "mean_representation_margin": 0.0,
+              "mean_ridge_nre": 1.2187593499973142,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.3154645880857124,
+              "mean_ridge_nre": 0.6240636947618958,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.19871176259320605,
+              "mean_ridge_nre": 1.862279786900398,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 23.285939301443737,
+            "normalized_lms": 2.9116667476228963,
+            "ridge": 26.752026584777568,
+            "sequential_rls": 24.788652391174825
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.12005984071898652,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "4": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2613636363636367,
+              "mean_ridge_nre": 0.1562627845763516,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.15277777777777782,
+              "mean_ridge_nre": 1.2801324434624548,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.22580645161290322,
+              "mean_representation_margin": 0.0,
+              "mean_ridge_nre": 1.2187593499973142,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.3154645880857124,
+              "mean_ridge_nre": 0.6240636947618958,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.19871176259320605,
+              "mean_ridge_nre": 1.862279786900398,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 49.81952905445725,
+            "normalized_lms": 3.817922679469443,
+            "ridge": 26.752026584777568,
+            "sequential_rls": 153.39629862832808
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.12005984071898652,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "8": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.2613636363636367,
+              "mean_ridge_nre": 0.1562627845763516,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.15277777777777782,
+              "mean_ridge_nre": 1.2801324434624548,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.22580645161290322,
+              "mean_representation_margin": 0.0,
+              "mean_ridge_nre": 1.2187593499973142,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.3154645880857124,
+              "mean_ridge_nre": 0.6240636947618958,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.19871176259320605,
+              "mean_ridge_nre": 1.862279786900398,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 13.145195931917339,
+            "normalized_lms": 4.468151176526964,
+            "ridge": 26.752026584777568,
+            "sequential_rls": 12.579865345802999
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.12005984071898652,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        }
+      },
+      "persistent_model_bytes": 32768
+    },
+    "random_fourier": {
+      "exposure_results": {
+        "1": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.16975032005422763,
+              "mean_ridge_nre": 0.00930357706894363,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.96875,
+              "mean_representation_margin": 0.07332297934526666,
+              "mean_ridge_nre": 0.9107584359709049,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.2903225806451613,
+              "mean_representation_margin": 0.019782532646013002,
+              "mean_ridge_nre": 1.0936687575867128,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.1408961674802049,
+              "mean_ridge_nre": 0.6022770698546103,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.9375,
+              "mean_representation_margin": 0.060265004427612026,
+              "mean_ridge_nre": 0.9284830414695575,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 15.866088318956082,
+            "normalized_lms": 1.778235818447592,
+            "ridge": 13.70280153089382,
+            "sequential_rls": 17.366160520835287
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.06366901767258466,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "16": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.16975032005422763,
+              "mean_ridge_nre": 0.00930357706894363,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.96875,
+              "mean_representation_margin": 0.07332297934526666,
+              "mean_ridge_nre": 0.9107584359709049,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.2903225806451613,
+              "mean_representation_margin": 0.019782532646013002,
+              "mean_ridge_nre": 1.0936687575867128,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.1408961674802049,
+              "mean_ridge_nre": 0.6022770698546103,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.9375,
+              "mean_representation_margin": 0.060265004427612026,
+              "mean_ridge_nre": 0.9284830414695575,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 18.864977828969085,
+            "normalized_lms": 2.976041861240625,
+            "ridge": 13.70280153089382,
+            "sequential_rls": 18.992755162655694
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.06366901767258466,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "2": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.16975032005422763,
+              "mean_ridge_nre": 0.00930357706894363,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.96875,
+              "mean_representation_margin": 0.07332297934526666,
+              "mean_ridge_nre": 0.9107584359709049,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.2903225806451613,
+              "mean_representation_margin": 0.019782532646013002,
+              "mean_ridge_nre": 1.0936687575867128,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.1408961674802049,
+              "mean_ridge_nre": 0.6022770698546103,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.9375,
+              "mean_representation_margin": 0.060265004427612026,
+              "mean_ridge_nre": 0.9284830414695575,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 27.68558543445202,
+            "normalized_lms": 2.227446890065951,
+            "ridge": 13.70280153089382,
+            "sequential_rls": 30.130573953676908
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.06366901767258466,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "4": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.16975032005422763,
+              "mean_ridge_nre": 0.00930357706894363,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.96875,
+              "mean_representation_margin": 0.07332297934526666,
+              "mean_ridge_nre": 0.9107584359709049,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.2903225806451613,
+              "mean_representation_margin": 0.019782532646013002,
+              "mean_ridge_nre": 1.0936687575867128,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.1408961674802049,
+              "mean_ridge_nre": 0.6022770698546103,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.9375,
+              "mean_representation_margin": 0.060265004427612026,
+              "mean_ridge_nre": 0.9284830414695575,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 57.3753146944894,
+            "normalized_lms": 2.8415897278055935,
+            "ridge": 13.70280153089382,
+            "sequential_rls": 209.81143347115616
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.06366901767258466,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "8": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.16975032005422763,
+              "mean_ridge_nre": 0.00930357706894363,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.96875,
+              "mean_representation_margin": 0.07332297934526666,
+              "mean_ridge_nre": 0.9107584359709049,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.2903225806451613,
+              "mean_representation_margin": 0.019782532646013002,
+              "mean_ridge_nre": 1.0936687575867128,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.1408961674802049,
+              "mean_ridge_nre": 0.6022770698546103,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.9375,
+              "mean_representation_margin": 0.060265004427612026,
+              "mean_ridge_nre": 0.9284830414695575,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 31.018236283320945,
+            "normalized_lms": 3.033243255152764,
+            "ridge": 13.70280153089382,
+            "sequential_rls": 32.68809986992907
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.06366901767258466,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        }
+      },
+      "persistent_model_bytes": 32768
+    },
+    "tensor_binding": {
+      "exposure_results": {
+        "1": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.6904387841732345,
+              "mean_ridge_nre": 0.0020551914223381866,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.75,
+              "mean_representation_margin": 0.08894398890604861,
+              "mean_ridge_nre": 0.9692110497034796,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.12903225806451613,
+              "mean_representation_margin": 0.0518177587261663,
+              "mean_ridge_nre": 1.134059464779009,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.09375,
+              "mean_representation_margin": 0.043585279957959605,
+              "mean_ridge_nre": 1.09775673166327,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.03125,
+              "mean_representation_margin": 0.04387732385974644,
+              "mean_ridge_nre": 1.157441210867574,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 5.670844546590328,
+            "normalized_lms": 2.038276279241974,
+            "ridge": 7.111503244407908,
+            "sequential_rls": 6.418720651467761
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.1368467400372329,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "16": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.6904387841732345,
+              "mean_ridge_nre": 0.0020551914223381866,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.75,
+              "mean_representation_margin": 0.08894398890604861,
+              "mean_ridge_nre": 0.9692110497034796,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.12903225806451613,
+              "mean_representation_margin": 0.0518177587261663,
+              "mean_ridge_nre": 1.134059464779009,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.09375,
+              "mean_representation_margin": 0.043585279957959605,
+              "mean_ridge_nre": 1.09775673166327,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.03125,
+              "mean_representation_margin": 0.04387732385974644,
+              "mean_ridge_nre": 1.157441210867574,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 10.145885519118943,
+            "normalized_lms": 6.306622359880473,
+            "ridge": 7.111503244407908,
+            "sequential_rls": 10.439817314657649
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.1368467400372329,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "2": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.6904387841732345,
+              "mean_ridge_nre": 0.0020551914223381866,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.75,
+              "mean_representation_margin": 0.08894398890604861,
+              "mean_ridge_nre": 0.9692110497034796,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.12903225806451613,
+              "mean_representation_margin": 0.0518177587261663,
+              "mean_ridge_nre": 1.134059464779009,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.09375,
+              "mean_representation_margin": 0.043585279957959605,
+              "mean_ridge_nre": 1.09775673166327,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.03125,
+              "mean_representation_margin": 0.04387732385974644,
+              "mean_ridge_nre": 1.157441210867574,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 10.254976202107741,
+            "normalized_lms": 2.941556814092878,
+            "ridge": 7.111503244407908,
+            "sequential_rls": 10.46304115292675
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.1368467400372329,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "4": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.6904387841732345,
+              "mean_ridge_nre": 0.0020551914223381866,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.75,
+              "mean_representation_margin": 0.08894398890604861,
+              "mean_ridge_nre": 0.9692110497034796,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.12903225806451613,
+              "mean_representation_margin": 0.0518177587261663,
+              "mean_ridge_nre": 1.134059464779009,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.09375,
+              "mean_representation_margin": 0.043585279957959605,
+              "mean_ridge_nre": 1.09775673166327,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.03125,
+              "mean_representation_margin": 0.04387732385974644,
+              "mean_ridge_nre": 1.157441210867574,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 47.970337790316286,
+            "normalized_lms": 4.051004923635296,
+            "ridge": 7.111503244407908,
+            "sequential_rls": 107.72910249812539
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.1368467400372329,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        },
+        "8": {
+          "cohorts": {
+            "complete_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 1.0,
+              "mean_representation_margin": 0.6904387841732345,
+              "mean_ridge_nre": 0.0020551914223381866,
+              "query_count": 32
+            },
+            "complete_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.75,
+              "mean_representation_margin": 0.08894398890604861,
+              "mean_ridge_nre": 0.9692110497034796,
+              "query_count": 32
+            },
+            "conflicting": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "context_resolvable": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.12903225806451613,
+              "mean_representation_margin": 0.0518177587261663,
+              "mean_ridge_nre": 1.134059464779009,
+              "query_count": 31
+            },
+            "fundamentally_ambiguous": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            },
+            "identifying_partial_clean": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.09375,
+              "mean_representation_margin": 0.043585279957959605,
+              "mean_ridge_nre": 1.09775673166327,
+              "query_count": 32
+            },
+            "identifying_partial_corrupted": {
+              "accepted_from_model_margin": 1.0,
+              "identifying_recall_at_1": 0.03125,
+              "mean_representation_margin": 0.04387732385974644,
+              "mean_ridge_nre": 1.157441210867574,
+              "query_count": 32
+            },
+            "valid_unstored": {
+              "accepted_from_model_margin": 0.0,
+              "identifying_recall_at_1": null,
+              "query_count": 32
+            }
+          },
+          "decoder_operator_norm": {
+            "multiview_ridge": 16.100231960473007,
+            "normalized_lms": 5.201302378808532,
+            "ridge": 7.111503244407908,
+            "sequential_rls": 16.282914196861793
+          },
+          "evaluation_observations_fixed": true,
+          "nested_view_prefixes": true,
+          "observable_margin_mean": 0.1368467400372329,
+          "oracle_candidate_mean_diagnostic": 1.1254901960784314
+        }
+      },
+      "persistent_model_bytes": 32768
+    }
+  },
+  "seed": 20
+}

@@ -1,0 +1,49 @@
+{
+  "aggregate": {
+    "32d128": {
+      "learned_sparse_competitive": {
+        "exact_kernel_ridge": {
+          "16": {
+            "nre_ci95": [
+              0.07726401074052433,
+              0.07726401074052433
+            ],
+            "nre_mean": 0.07726401074052433,
+            "recall_mean": 1.0
+          }
+        }
+      },
+      "maskaware_raw": {
+        "exact_kernel_ridge": {
+          "16": {
+            "nre_ci95": [
+              0.0806636253372138,
+              0.0806636253372138
+            ],
+            "nre_mean": 0.0806636253372138,
+            "recall_mean": 1.0
+          }
+        }
+      },
+      "random_fourier": {
+        "exact_kernel_ridge": {
+          "16": {
+            "nre_ci95": [
+              0.11515220842801258,
+              0.11515220842801258
+            ],
+            "nre_mean": 0.11515220842801258,
+            "recall_mean": 1.0
+          }
+        }
+      }
+    }
+  },
+  "mirp_enabled": false,
+  "profile": "smoke",
+  "records": [
+    "/media/sagesujal/DEV2/bytes/research/outputs/iteration020d_bank_free_memory/20261225T160256Z/seed_20_load_32_dim_128.json"
+  ],
+  "recurrence_scale": 0.0,
+  "run_id": "iteration020d-smoke-20261225T160256Z"
+}

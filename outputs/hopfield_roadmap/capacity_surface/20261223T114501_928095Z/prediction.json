@@ -1,0 +1,111 @@
+{
+  "assumptions": [
+    "independent fixed-degree edges approximated as Bernoulli(fanout/output_dim)",
+    "initial edge weights are approximated by BASE_WEIGHT; any edge on a stored key feature receives one additive storage update",
+    "independent distractor keys have uniform key_size-feature sets over feature_dim; their accidental cue overlap can also reinforce distractor contacts",
+    "one designated foil shares exactly overlap_count of key_size features",
+    "query erasure uniformly retains key_size-erased_count features",
+    "independent output contacts across features and distractor payloads"
+  ],
+  "conditions": [
+    {
+      "cue_ambiguity_probability": 0.0,
+      "direct_target_access_probability": 0.08982476268514739,
+      "erased_count": 4,
+      "erasure": 0.25,
+      "fanout": 4,
+      "feature_dim": 91,
+      "load": 64,
+      "overlap": 0.0,
+      "overlap_count": 0,
+      "predicted_recall_at_1": 0.05538874139997865
+    },
+    {
+      "cue_ambiguity_probability": 0.0,
+      "direct_target_access_probability": 0.17219717218911657,
+      "erased_count": 4,
+      "erasure": 0.25,
+      "fanout": 8,
+      "feature_dim": 46,
+      "load": 64,
+      "overlap": 0.0,
+      "overlap_count": 0,
+      "predicted_recall_at_1": 0.03954412555434046
+    },
+    {
+      "cue_ambiguity_probability": 0.0,
+      "direct_target_access_probability": 0.08982476268514739,
+      "erased_count": 4,
+      "erasure": 0.25,
+      "fanout": 4,
+      "feature_dim": 91,
+      "load": 64,
+      "overlap": 0.5,
+      "overlap_count": 8,
+      "predicted_recall_at_1": 0.05429906010442478
+    },
+    {
+      "cue_ambiguity_probability": 0.0,
+      "direct_target_access_probability": 0.17219717218911657,
+      "erased_count": 4,
+      "erasure": 0.25,
+      "fanout": 8,
+      "feature_dim": 46,
+      "load": 64,
+      "overlap": 0.5,
+      "overlap_count": 8,
+      "predicted_recall_at_1": 0.03870971670638156
+    },
+    {
+      "cue_ambiguity_probability": 0.0,
+      "direct_target_access_probability": 0.08982476268514739,
+      "erased_count": 4,
+      "erasure": 0.25,
+      "fanout": 4,
+      "feature_dim": 182,
+      "load": 128,
+      "overlap": 0.0,
+      "overlap_count": 0,
+      "predicted_recall_at_1": 0.054836144187582
+    },
+    {
+      "cue_ambiguity_probability": 0.0,
+      "direct_target_access_probability": 0.17219717218911657,
+      "erased_count": 4,
+      "erasure": 0.25,
+      "fanout": 8,
+      "feature_dim": 91,
+      "load": 128,
+      "overlap": 0.0,
+      "overlap_count": 0,
+      "predicted_recall_at_1": 0.037782771273305885
+    },
+    {
+      "cue_ambiguity_probability": 0.0,
+      "direct_target_access_probability": 0.08982476268514739,
+      "erased_count": 4,
+      "erasure": 0.25,
+      "fanout": 4,
+      "feature_dim": 182,
+      "load": 128,
+      "overlap": 0.5,
+      "overlap_count": 8,
+      "predicted_recall_at_1": 0.053759440552491475
+    },
+    {
+      "cue_ambiguity_probability": 0.0,
+      "direct_target_access_probability": 0.17219717218911657,
+      "erased_count": 4,
+      "erasure": 0.25,
+      "fanout": 8,
+      "feature_dim": 91,
+      "load": 128,
+      "overlap": 0.5,
+      "overlap_count": 8,
+      "predicted_recall_at_1": 0.03701856944057063
+    }
+  ],
+  "config_sha256": "a0a446ab9411357e5abb0c88c6375d245adbf712d4e66176b8482fadd20de2c3",
+  "formula": "R = E over hypergeometric paired-key and unrelated-key cue overlap, binomial target/foil contacts, and tie-aware ranks against load-2 distractors",
+  "frozen_before_outcomes": true
+}

@@ -39,6 +39,7 @@ if str(ROOT) not in sys.path:
 
 from benchmark import _reference_corpus
 from spiking_multimodal_memory import MultiModalMemory
+from tools.feature_metrics import aligned_cosine_similarity
 
 
 RUN_ROOT = Path("outputs/ablation_runs")
@@ -125,13 +126,6 @@ def _top_k_overlap_from_scores(score_map: Mapping[int, float], support_counts: n
     vec = np.array([float(score_map.get(i, 0.0)) for i in range(len(support_counts))], dtype=float)
     top = set(int(i) for i in np.argsort(vec)[-k:])
     return float(len(top & support_idx) / max(1, len(support_idx)))
-
-
-def _cosine(a: np.ndarray, b: np.ndarray) -> float:
-    denom = (np.linalg.norm(a) * np.linalg.norm(b)) + 1e-9
-    if denom <= 0:
-        return 0.0
-    return float(np.dot(a, b) / denom)
 
 
 def _mean_std(values: Sequence[float]) -> Tuple[float, float]:
@@ -296,7 +290,11 @@ def _relation_accuracy_under_partial_sql(mem: MultiModalMemory, cue_fraction: fl
 
     for record in mem.episode_records:
         partial_sql = _partial_sql_row(mem, record.sql_row, cue_fraction)
-        retrieved = mem.retrieve(sql_cue=partial_sql, duration=duration)
+        retrieved = mem.retrieve(
+            sql_cue=record.sql_row,
+            sql_field_mask=list(partial_sql),
+            duration=duration,
+        )
         graph_metrics = mem.compute_graph_retrieval_accuracy(retrieved, record.graph_edge)
         per_episode.append(float(graph_metrics.get("relation_accuracy", 0.0)))
         per_prediction.append(str(graph_metrics.get("relation_prediction", None)))
@@ -368,9 +366,9 @@ def _cera_scores_for_record(
 
     text_recon = retrieved.get("text_reconstruction", {})
     if mem.use_text and text_support.size > 0:
-        pred = np.array([float(text_recon.get(i, 0.0)) for i in range(len(text_support))], dtype=float)
-        tgt = np.array(text_support[: len(pred)], dtype=float)
-        scores["text"] = _cosine(pred, tgt)
+        scores["text"] = aligned_cosine_similarity(
+            text_recon, text_support, offset=mem.ca1.text_offset
+        )
     else:
         scores["text"] = 0.0
 

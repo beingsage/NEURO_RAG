@@ -676,6 +676,19 @@ def run_fb15k237_benchmark(
         "dataset_source": data.url,
         "dataset_version": "official train/valid/test text splits; combined split checksum recorded",
         "dataset_sha256": data_sha,
+        "dataset_license_status": (
+            "License terms were not verified in the download source; consult the original dataset "
+            "and Freebase attribution terms before redistribution or publication."
+        ),
+        "data_content_provenance": (
+            "Structured triples use the published FB15k-237 train/valid/test split files downloaded "
+            "from the configured ConvE repository URL; the combined split checksum is recorded."
+        ),
+        "text_dependency": (
+            "The reported DistMult/ComplEx link-prediction task consumes triples and entity/relation IDs "
+            "only; no text is used. A separate retrieval adapter may template text from triples, but "
+            "such text is not independent evidence and is not part of this score."
+        ),
         "train_triples": len(train),
         "valid_triples": len(valid),
         "test_triples": len(test),
@@ -808,6 +821,10 @@ def run_fb15k237_benchmark(
         f"- Test triples evaluated: `{len(selected_test)}` (both head and tail queries); seeds: `{list(seeds)}`",
         f"- Filtered protocol: `{metadata['ranking_protocol']}`",
         f"- Training settings: `{metadata['models']}`",
+        f"- Dataset source: `{metadata['dataset_source']}`",
+        f"- License: {metadata['dataset_license_status']}",
+        f"- Data provenance: {metadata['data_content_provenance']}",
+        f"- Text dependency: {metadata['text_dependency']}",
         f"- Dataset SHA-256: `{data_sha}`",
         "",
         f"- Validation-only KGE grid: `{metadata['validation_hyperparameter_search']['enabled']}`",

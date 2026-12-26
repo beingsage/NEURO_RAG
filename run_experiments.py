@@ -15,6 +15,7 @@ import numpy as np
 import seaborn as sns
 
 from spiking_multimodal_memory import MultiModalMemory
+from tools.feature_metrics import aligned_cosine_similarity
 
 
 RELATIONS = ("WORKS_AT", "FRIENDS_WITH", "MANAGES", "REPORTS_TO")
@@ -361,10 +362,9 @@ def _text_cosine_score(retrieved: Dict[str, Any], memory: MultiModalMemory, reco
     text_support = memory.episode_targets.get(target_key, {}).get("text_support", None)
     if text_support is None or len(text_support) == 0:
         return 0.0
-    pred = np.array([text_recon.get(i, 0.0) for i in range(len(text_support))], dtype=float)
-    tgt = np.array(text_support[: len(pred)], dtype=float)
-    denom = (np.linalg.norm(pred) * np.linalg.norm(tgt)) + 1e-9
-    return float(np.dot(pred, tgt) / denom) if denom > 0 else 0.0
+    return aligned_cosine_similarity(
+        text_recon, text_support, offset=memory.ca1.text_offset
+    )
 
 
 def compute_cera(memory: MultiModalMemory, records: Sequence[Any], cue_fraction: float = 0.4) -> Dict[str, Any]:
@@ -378,7 +378,9 @@ def compute_cera(memory: MultiModalMemory, records: Sequence[Any], cue_fraction:
         for cue in modalities:
             cue_args = {"sql_cue": None, "graph_cue": None, "text_cue": None}
             if cue == "sql":
-                cue_args["sql_cue"] = memory._partial_sql_row(record.sql_row, cue_fraction)
+                partial_sql = memory._partial_sql_row(record.sql_row, cue_fraction)
+                cue_args["sql_cue"] = record.sql_row
+                cue_args["sql_field_mask"] = list(partial_sql)
             elif cue == "graph":
                 cue_args["graph_cue"] = record.graph_edge
             elif cue == "text":
@@ -418,7 +420,11 @@ def _evaluate_record_set(memory: MultiModalMemory, records: Sequence[Any], cue_f
     graph_edge_hits: List[float] = []
     for record in records:
         partial_sql = memory._partial_sql_row(record.sql_row, cue_fraction)
-        retrieved = memory.retrieve(sql_cue=partial_sql, duration=50.0)
+        retrieved = memory.retrieve(
+            sql_cue=record.sql_row,
+            sql_field_mask=list(partial_sql),
+            duration=50.0,
+        )
         relation_hits.append(float(retrieved.get("relation_prediction") == record.graph_edge[1]))
         graph_edge_hits.append(float(memory.compute_graph_retrieval_accuracy(retrieved, record.graph_edge).get("edge_accuracy", 0.0)))
 

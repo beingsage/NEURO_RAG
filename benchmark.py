@@ -17,6 +17,7 @@ import numpy as np
 
 from tools.generate_research_site_data import save_data, stage_example, v2_v3_data, v4_v5_data, v6_data
 from tools.cue_protocols import partial_mapping_cue
+from tools.feature_metrics import aligned_cosine_similarity, expected_target_ranking
 from spiking_multimodal_memory import DelayedSynapse, DentateGyrus, GraphEncoder, MultiModalMemory, SQLEncoder
 
 
@@ -1043,6 +1044,9 @@ class SpikingMultimodalMemoryBaseline(BaselineAdapter):
         enable_synaptic_scaling: bool = False,
         synaptic_scaling_rate: float = 0.01,
         enable_delay_learning: bool = False,
+        masked_cue_replay_modality: Optional[str] = None,
+        masked_cue_replay_fraction: float = 0.4,
+        masked_cue_replay_lr: float = 0.01,
     ):
         super().__init__(seed=seed)
         if not np.isfinite(float(input_spike_dropout)) or not 0.0 <= float(input_spike_dropout) <= 1.0:
@@ -1086,6 +1090,11 @@ class SpikingMultimodalMemoryBaseline(BaselineAdapter):
         self.synaptic_scaling_rate = float(synaptic_scaling_rate)
         if not np.isfinite(self.synaptic_scaling_rate) or not 0.0 <= self.synaptic_scaling_rate <= 1.0:
             raise ValueError("synaptic_scaling_rate must be in [0, 1]")
+        if masked_cue_replay_modality not in {None, "sql", "graph", "text"}:
+            raise ValueError("masked_cue_replay_modality must be None, 'sql', 'graph', or 'text'")
+        self.masked_cue_replay_modality = masked_cue_replay_modality
+        self.masked_cue_replay_fraction = float(masked_cue_replay_fraction)
+        self.masked_cue_replay_lr = float(masked_cue_replay_lr)
 
     def fit(self, episodes: Sequence[Any]) -> "SpikingMultimodalMemoryBaseline":
         episode_rows = list(episodes)
@@ -1123,6 +1132,9 @@ class SpikingMultimodalMemoryBaseline(BaselineAdapter):
             enable_theta_gating=self.enable_theta_gating,
             enable_theta_oscillator=self.enable_theta_oscillator,
             theta_frequency_hz=self.theta_frequency_hz,
+            masked_cue_replay_modality=self.masked_cue_replay_modality,
+            masked_cue_replay_fraction=self.masked_cue_replay_fraction,
+            masked_cue_replay_lr=self.masked_cue_replay_lr,
         )
         for idx, episode in enumerate(episode_rows):
             self.memory.encode_episode(
@@ -1163,6 +1175,8 @@ class SpikingMultimodalMemoryBaseline(BaselineAdapter):
             "sql_cue": query.get("sql_cue"),
             "graph_cue": query.get("graph_cue"),
             "text_cue": query.get("text_cue"),
+            "sql_field_mask": query.get("sql_field_mask"),
+            "use_dg": query.get("use_dg", False),
         }, sort_keys=True, ensure_ascii=False, default=str)
         digest = hashlib.sha256(query_key.encode("utf-8")).digest()
         query_noise_seed = (
@@ -1172,6 +1186,8 @@ class SpikingMultimodalMemoryBaseline(BaselineAdapter):
             sql_cue=query.get("sql_cue"),
             graph_cue=query.get("graph_cue"),
             text_cue=query.get("text_cue"),
+            sql_field_mask=query.get("sql_field_mask"),
+            use_dg=bool(query.get("use_dg", False)),
             duration=50.0,
             input_spike_dropout=self.input_spike_dropout,
             input_spike_jitter_ms=self.input_spike_jitter_ms,
@@ -2486,6 +2502,197 @@ def evaluate_encoder_reconstructibility() -> Dict[str, Any]:
     }
 
 
+def evaluate_end_to_end_sql_reconstruction(seed: int = 42) -> Dict[str, Any]:
+    """Measure graph/text→CA3→CA1 SQL fields and exact held-out episode rank."""
+    mem, _matrix, heldout = _cera_evaluation(
+        seed, include_reconstruction_matrix=False
+    )
+    if not heldout:
+        return {
+            "status": "NOT_MEASURED",
+            "reason": "no held-out episodes are available",
+            "cue_results": {},
+        }
+
+    cue_results: Dict[str, Dict[str, Any]] = {}
+    for cue in ("graph", "text"):
+        age_errors: List[float] = []
+        salary_errors: List[float] = []
+        categorical_matches: List[float] = []
+        exact_row_matches: List[float] = []
+        identity_hits: List[float] = []
+        identity_ranks: List[float] = []
+        for record in heldout:
+            cue_args = {"sql_cue": None, "graph_cue": None, "text_cue": None}
+            cue_args["graph_cue" if cue == "graph" else "text_cue"] = (
+                record.graph_edge if cue == "graph" else record.text
+            )
+            retrieved = mem.retrieve(**cue_args, duration=50.0)
+            predicted_row = mem.sql_enc.decode_row_from_features(
+                retrieved.get("sql_reconstruction", {})
+            )
+            age_errors.append(abs(float(predicted_row["age"]) - float(record.sql_row["age"])))
+            salary_errors.append(
+                abs(float(predicted_row["salary"]) - float(record.sql_row["salary"]))
+            )
+            categories = ("city", "role", "dept")
+            categorical_matches.append(
+                float(np.mean([
+                    predicted_row[field] == record.sql_row[field]
+                    for field in categories
+                ]))
+            )
+            exact_row_matches.append(
+                float(all(predicted_row[field] == record.sql_row[field]
+                          for field in mem.sql_enc.FIELDS))
+            )
+            candidate_scores = np.asarray([
+                _jaccard(retrieved.get("ca3_active", set()), candidate.ca3_assembly)
+                for candidate in heldout
+            ], dtype=float)
+            rank_metrics = expected_target_ranking(
+                candidate_scores,
+                next(
+                    index for index, candidate in enumerate(heldout)
+                    if candidate.episode_id == record.episode_id
+                ),
+                silent=not bool(retrieved.get("ca3_active")),
+            )
+            identity_hits.append(float(rank_metrics["expected_recall_at_1"]))
+            identity_ranks.append(float(rank_metrics["expected_rank"]))
+
+        cue_results[cue] = {
+            "query_count": int(len(heldout)),
+            "age_mae": float(np.mean(age_errors)),
+            "salary_mae": float(np.mean(salary_errors)),
+            "categorical_field_accuracy": float(np.mean(categorical_matches)),
+            "exact_sql_row_accuracy": float(np.mean(exact_row_matches)),
+            "exact_episode_recall_at_1": float(np.mean(identity_hits)),
+            "mean_exact_episode_rank": float(np.mean(identity_ranks)),
+            "evaluation_path": f"{cue} cue→CA3→CA1 SQL feature rates→SQL decoder",
+        }
+    return {
+        "status": "DIAGNOSTIC_ONLY",
+        "candidate_episode_count": int(len(heldout)),
+        "cue_results": cue_results,
+        "note": "The standalone encoder-fidelity diagnostic is not used in these end-to-end scores.",
+    }
+
+
+def evaluate_read_only_dg_control(seed: int = 42) -> Dict[str, Any]:
+    """Compare EC-only and read-only DG recall on identical held-out queries."""
+    mem, _matrix, heldout = _cera_evaluation(
+        seed, include_reconstruction_matrix=False
+    )
+    if not heldout:
+        return {
+            "status": "NOT_MEASURED",
+            "reason": "no held-out episodes are available",
+            "cue_results": {},
+        }
+
+    modalities = ["sql", "graph"] + (["text"] if mem.use_text else [])
+    rows: Dict[str, Dict[str, List[Dict[str, Any]]]] = {
+        cue: {"ec_only": [], "ec_plus_read_only_dg": []} for cue in modalities
+    }
+
+    def dg_state() -> Dict[str, Any]:
+        return {
+            "W": mem.dg.W.copy(),
+            "last_activity": mem.dg.last_activity.copy(),
+            "unit_usage": mem.dg.unit_usage.copy(),
+            "winner_adaptation": mem.dg.winner_adaptation.copy(),
+            "allocated_units": mem.dg.allocated_units.copy(),
+            "recruited_units": mem.dg.recruited_units.copy(),
+            "recently_recruited": set(mem.dg._recently_recruited),
+        }
+
+    for record in heldout:
+        partial_sql = mem._partial_sql_row(record.sql_row, 0.4)
+        cue_args: Dict[str, Any] = {
+            "sql_cue": record.sql_row if modalities else None,
+            "sql_field_mask": list(partial_sql),
+            "graph_cue": None,
+            "text_cue": None,
+        }
+        for cue in modalities:
+            current_cue = dict(cue_args)
+            if cue == "graph":
+                current_cue["sql_cue"] = None
+                current_cue["sql_field_mask"] = None
+                current_cue["graph_cue"] = record.graph_edge
+            elif cue == "text":
+                current_cue["sql_cue"] = None
+                current_cue["sql_field_mask"] = None
+                current_cue["text_cue"] = record.text
+
+            target_index = next(
+                index for index, candidate in enumerate(heldout)
+                if candidate.episode_id == record.episode_id
+            )
+            for label, use_dg in (
+                ("ec_only", False),
+                ("ec_plus_read_only_dg", True),
+            ):
+                before = dg_state()
+                retrieved = mem.retrieve(**current_cue, duration=50.0, use_dg=use_dg)
+                if use_dg:
+                    after = dg_state()
+                    if any(
+                        not np.array_equal(before[key], after[key])
+                        for key in before if isinstance(before[key], np.ndarray)
+                    ) or before["recently_recruited"] != after["recently_recruited"]:
+                        raise RuntimeError("read-only DG retrieval mutated dictionary state")
+                candidate_scores = np.asarray([
+                    _jaccard(retrieved.get("ca3_active", set()), candidate.ca3_assembly)
+                    for candidate in heldout
+                ], dtype=float)
+                ranking = expected_target_ranking(
+                    candidate_scores,
+                    target_index,
+                    silent=not bool(retrieved.get("ca3_active")),
+                )
+                target_score = float(candidate_scores[target_index])
+                wrong_scores = np.delete(candidate_scores, target_index)
+                rows[cue][label].append({
+                    "expected_recall_at_1": float(ranking["expected_recall_at_1"]),
+                    "expected_rank": float(ranking["expected_rank"]),
+                    "target_margin": target_score - (
+                        float(np.max(wrong_scores)) if wrong_scores.size else 0.0
+                    ),
+                    "top_tie": bool(ranking["top_tie"]),
+                    "silent": bool(ranking["silent"]),
+                })
+
+    cue_results: Dict[str, Any] = {}
+    for cue, conditions in rows.items():
+        cue_results[cue] = {}
+        for condition, query_rows in conditions.items():
+            cue_results[cue][condition] = {
+                "query_count": int(len(query_rows)),
+                "expected_recall_at_1": float(np.mean([
+                    row["expected_recall_at_1"] for row in query_rows
+                ])) if query_rows else 0.0,
+                "mean_target_margin": float(np.mean([
+                    row["target_margin"] for row in query_rows
+                ])) if query_rows else 0.0,
+                "mean_target_rank": float(np.mean([
+                    row["expected_rank"] for row in query_rows
+                ])) if query_rows else 0.0,
+                "top_tie_count": int(sum(row["top_tie"] for row in query_rows)),
+                "silent_query_count": int(sum(row["silent"] for row in query_rows)),
+            }
+    return {
+        "status": "DIAGNOSTIC_ONLY",
+        "evaluation_protocol": (
+            "identical CA1-held-out cues and candidate episodes; DG read-only mode "
+            "uses the query activation for latency coding and asserts dictionary state is unchanged"
+        ),
+        "candidate_episode_count": int(len(heldout)),
+        "cue_results": cue_results,
+    }
+
+
 def evaluate_multimodal_binding(seed: int = 42) -> Dict[str, Any]:
     mem = _build_memory(use_text=True, seed=seed, consolidate=True)
     target = mem.episode_records[0]
@@ -2973,15 +3180,16 @@ def _target_reconstruction_score(mem: MultiModalMemory, retrieved: Dict, record,
         reconstruction = retrieved.get("text_reconstruction", {})
         if support is None or len(support) == 0:
             return 0.0
-        pred = np.asarray([reconstruction.get(i, 0.0) for i in range(len(support))], dtype=float)
-        tgt = np.asarray(support, dtype=float)
-        denom = float(np.linalg.norm(pred) * np.linalg.norm(tgt)) + 1e-9
-        return float(np.dot(pred, tgt) / denom) if denom > 0 else 0.0
+        return aligned_cosine_similarity(
+            reconstruction, support, offset=mem.ca1.text_offset
+        )
     return 0.0
 
 
 def _cera_evaluation(seed: int = 42, episode_count: int = 12,
-                     heldout_count: int = 3) -> Tuple[MultiModalMemory, Dict[str, Dict[str, List[float]]], List[Any]]:
+                     heldout_count: int = 6,
+                     include_reconstruction_matrix: bool = True
+                     ) -> Tuple[MultiModalMemory, Dict[str, Dict[str, List[float]]], List[Any]]:
     """Evaluate cross-modal readout on several CA1-held-out synthetic events."""
     count = max(8, int(episode_count))
     holdout_n = min(max(2, int(heldout_count)), count - 2)
@@ -3030,6 +3238,8 @@ def _cera_evaluation(seed: int = 42, episode_count: int = 12,
     records = list(mem.episode_records)
     heldout = records[first_heldout:]
     matrix = {cue: {target: [] for target in modalities if target != cue} for cue in modalities}
+    if not include_reconstruction_matrix:
+        return mem, matrix, heldout
     for record in heldout:
         for cue in modalities:
             cue_args = {"sql_cue": None, "graph_cue": None, "text_cue": None}
@@ -3051,7 +3261,10 @@ def evaluate_cera(
     _prepared: Optional[Tuple[MultiModalMemory, Dict[str, Dict[str, List[float]]], List[Any]]] = None,
 ) -> Dict[str, Any]:
     """Held-out cross-modal reconstruction scores using stable engram IDs."""
-    mem, matrix, heldout = _prepared if _prepared is not None else _cera_evaluation(seed)
+    mem, matrix, heldout = (
+        _prepared if _prepared is not None
+        else _cera_evaluation(seed)
+    )
     out = {
         cue: {target: float(np.mean(values)) if values else 0.0 for target, values in targets.items()}
         for cue, targets in matrix.items()
@@ -3059,7 +3272,7 @@ def evaluate_cera(
     return {
         "cera_matrix": out,
         "evaluation_protocol": (
-            "last three synthetic episodes held out from CA1 target and relation-head learning; "
+            "last six synthetic episodes held out from CA1 target and relation-head learning; "
             "all held-out episodes remain stored in CA3 and are evaluated separately before averaging"
         ),
         "heldout_episode_count": len(heldout),
@@ -3076,42 +3289,75 @@ def evaluate_binding_index(
     *,
     _prepared: Optional[Tuple[MultiModalMemory, Dict[str, Dict[str, List[float]]], List[Any]]] = None,
 ) -> Dict[str, Any]:
-    """Compare held-out correct bindings with a shuffled episode-target control."""
-    mem, matrix, heldout = _prepared if _prepared is not None else _cera_evaluation(seed)
-    heldout_ids = {int(record.episode_id) for record in heldout}
-    train_records = [
-        record for record in mem.episode_records
-        if int(record.episode_id) not in heldout_ids
-    ]
+    """Rank each held-out target against other held-out episode targets."""
+    mem, matrix, heldout = (
+        _prepared if _prepared is not None
+        else _cera_evaluation(seed, include_reconstruction_matrix=False)
+    )
     modalities = ["sql", "graph"] + (["text"] if mem.use_text else [])
-    correct: Dict[str, List[float]] = {f"{cue}->{target}": [] for cue in modalities
-                                       for target in modalities if cue != target}
+    correct: Dict[str, List[float]] = {
+        f"{cue}->{target}": []
+        for cue in modalities for target in modalities if cue != target
+    }
     shuffled: Dict[str, List[float]] = {key: [] for key in correct}
-    control_targets: List[int] = []
-    if train_records:
-        for heldout_index, record in enumerate(heldout):
-            wrong_record = train_records[heldout_index % len(train_records)]
-            control_targets.append(int(wrong_record.episode_id))
-            for cue in modalities:
-                cue_args = {"sql_cue": None, "graph_cue": None, "text_cue": None}
-                if cue == "sql":
-                    cue_args["sql_cue"] = record.sql_row
-                elif cue == "graph":
-                    cue_args["graph_cue"] = record.graph_edge
-                else:
-                    cue_args["text_cue"] = record.text
-                retrieved = mem.retrieve(**cue_args, duration=50.0)
-                for target in modalities:
-                    if target == cue:
-                        continue
-                    key = f"{cue}->{target}"
-                    correct[key].append(_target_reconstruction_score(mem, retrieved, record, target))
-                    shuffled[key].append(_target_reconstruction_score(mem, retrieved, wrong_record, target))
+    margins: Dict[str, List[float]] = {key: [] for key in correct}
+    top1: Dict[str, List[float]] = {key: [] for key in correct}
+    ranks: Dict[str, List[float]] = {key: [] for key in correct}
+    ties: Dict[str, int] = {key: 0 for key in correct}
+    silent_queries: Dict[str, int] = {key: 0 for key in correct}
+    control_targets: Dict[str, List[List[int]]] = {key: [] for key in correct}
+    for record in heldout:
+        for cue in modalities:
+            cue_args = {"sql_cue": None, "graph_cue": None, "text_cue": None}
+            if cue == "sql":
+                cue_args["sql_cue"] = record.sql_row
+            elif cue == "graph":
+                cue_args["graph_cue"] = record.graph_edge
+            else:
+                cue_args["text_cue"] = record.text
+            retrieved = mem.retrieve(**cue_args, duration=50.0)
+            for target in modalities:
+                if target == cue:
+                    continue
+                key = f"{cue}->{target}"
+                candidate_scores = [
+                    _target_reconstruction_score(mem, retrieved, candidate, target)
+                    for candidate in heldout
+                ]
+                target_index = next(
+                    index for index, candidate in enumerate(heldout)
+                    if candidate.episode_id == record.episode_id
+                )
+                ranking = expected_target_ranking(
+                    np.asarray(candidate_scores),
+                    target_index,
+                    silent=not bool(retrieved.get("ca3_active")),
+                )
+                impostor_scores = [
+                    score for index, score in enumerate(candidate_scores)
+                    if index != target_index
+                ]
+                target_score = float(candidate_scores[target_index])
+                correct[key].append(target_score)
+                shuffled[key].extend(impostor_scores)
+                margins[key].append(
+                    target_score - (max(impostor_scores) if impostor_scores else 0.0)
+                )
+                top1[key].append(float(ranking["expected_recall_at_1"]))
+                ranks[key].append(float(ranking["expected_rank"]))
+                ties[key] += int(ranking["top_tie"])
+                silent_queries[key] += int(ranking["silent"])
+                control_targets[key].append([
+                    int(candidate.episode_id)
+                    for index, candidate in enumerate(heldout)
+                    if index != target_index
+                ])
 
     index: Dict[str, float] = {}
     delta: Dict[str, float] = {}
     correct_means: Dict[str, float] = {}
     shuffled_means: Dict[str, float] = {}
+    rank_metrics: Dict[str, Dict[str, Any]] = {}
     for key in correct:
         c = float(np.mean(correct[key])) if correct[key] else 0.0
         s = float(np.mean(shuffled[key])) if shuffled[key] else 0.0
@@ -3119,16 +3365,25 @@ def evaluate_binding_index(
         shuffled_means[key] = s
         index[key] = c / max(s, 1e-6)
         delta[key] = c - s
+        rank_metrics[key] = {
+            "exact_episode_recall_at_1": float(np.mean(top1[key])) if top1[key] else 0.0,
+            "mean_target_rank": float(np.mean(ranks[key])) if ranks[key] else 0.0,
+            "mean_target_margin": float(np.mean(margins[key])) if margins[key] else 0.0,
+            "top_tie_count": int(ties[key]),
+            "silent_query_count": int(silent_queries[key]),
+            "query_count": int(len(top1[key])),
+        }
     return {
         "binding_index": index,
         "correct_binding_score": correct_means,
         "shuffled_control_score": shuffled_means,
         "binding_delta": delta,
+        "episode_ranking": rank_metrics,
         "evaluation_protocol": (
-            "last three synthetic episodes held out from CA1 learning; each cue is preserved "
-            "while its target is scored against a different training episode"
+            "each held-out cue is ranked against all other CA1-held-out episode targets; "
+            "held-out identity and training exposure are matched"
         ),
-        "training_episode_count": len(train_records),
+        "training_episode_count": len(mem.episode_records) - len(heldout),
         "heldout_episode_count": len(heldout),
         "heldout_episode_ids": [int(record.episode_id) for record in heldout],
         "control_target_episode_ids": control_targets,
@@ -3172,6 +3427,8 @@ def evaluate_cera_multiseed(
             "binding_index", "correct_binding_score", "shuffled_control_score", "binding_delta"
         ):
             collect(f"binding/{field}", binding.get(field, {}))
+        for direction, metrics in binding.get("episode_ranking", {}).items():
+            collect(f"binding/episode_ranking/{direction}", metrics)
 
     rng = np.random.RandomState(sum(normalized_seeds) + 9109)
     summaries: Dict[str, Any] = {}
@@ -4157,7 +4414,10 @@ def spec_evaluator_registry() -> Dict[str, Any]:
         "polychronous_binding": evaluate_polychronous_binding,
         "stdp_causality": evaluate_stdp_causality,
         "cera": evaluate_cera,
+        "cera_multiseed": evaluate_cera_multiseed,
         "binding_index": evaluate_binding_index,
+        "end_to_end_sql_reconstruction": evaluate_end_to_end_sql_reconstruction,
+        "read_only_dg_control": evaluate_read_only_dg_control,
         "temporal_relation_decoding": evaluate_temporal_relation_decoding,
         "temporal_context": evaluate_temporal_context,
         "theta_phase_gating": evaluate_theta_phase_gating,

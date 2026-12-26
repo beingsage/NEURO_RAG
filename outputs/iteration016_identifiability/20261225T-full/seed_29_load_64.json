@@ -1,0 +1,3872 @@
+{
+  "cohorts": {
+    "corrupted_identifying": {
+      "method_metrics": {
+        "ca3_v2_adaptive_threshold": {
+          "activity_density": 0.28125,
+          "effective_rank": 12.550286975152202,
+          "feedforward_identity_recall_at_1": 1.0,
+          "mrr": 0.12544158049672335,
+          "recall_at_1": 0.0625
+        },
+        "ca3_v2_baseline": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 1.0,
+          "mrr": 0.15090998470406852,
+          "recall_at_1": 0.078125
+        },
+        "ca3_v2_combined": {
+          "activity_density": 0.0625,
+          "effective_rank": 19.966235253723088,
+          "feedforward_identity_recall_at_1": 1.0,
+          "mrr": 0.10853227583224812,
+          "recall_at_1": 0.03125
+        },
+        "ca3_v2_context_conditioned": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 1.0,
+          "mrr": 0.15090998470406852,
+          "recall_at_1": 0.078125
+        },
+        "ca3_v2_homeostasis": {
+          "activity_density": 0.506103515625,
+          "effective_rank": 9.193756519157743,
+          "feedforward_identity_recall_at_1": 1.0,
+          "mrr": 0.1177150829035016,
+          "recall_at_1": 0.03125
+        },
+        "ca3_v2_kwta": {
+          "activity_density": 0.0625,
+          "effective_rank": 20.867518395318225,
+          "feedforward_identity_recall_at_1": 1.0,
+          "mrr": 0.0952110122280962,
+          "recall_at_1": 0.015625
+        },
+        "ca3_v2_masked_write": {
+          "activity_density": 0.5068359375,
+          "effective_rank": 10.162708872668945,
+          "feedforward_identity_recall_at_1": 0.96875,
+          "mrr": 0.14557512188537133,
+          "recall_at_1": 0.03125
+        },
+        "ca3_v2_sparse_update": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 1.0,
+          "mrr": 0.09760699013174835,
+          "recall_at_1": 0.03125
+        },
+        "classical_sparse_association": {
+          "mrr": 0.12929167907937109,
+          "payload_cosine": 8.452098340209051,
+          "recall_at_1": 0.046875
+        },
+        "competitive_sparse_projection": {
+          "mrr": 1.0,
+          "recall_at_1": 1.0,
+          "set_precision": 1.0,
+          "set_recall": 1.0
+        },
+        "dg_nearest_neighbor": {
+          "mrr": 1.0,
+          "recall_at_1": 1.0,
+          "set_precision": 1.0,
+          "set_recall": 1.0
+        },
+        "ec_nearest_neighbor": {
+          "mrr": 1.0,
+          "recall_at_1": 1.0,
+          "set_precision": 1.0,
+          "set_recall": 1.0
+        },
+        "exact_lookup": {
+          "accepted": 1.0,
+          "correct": 1.0
+        },
+        "existing_ca3_reference": {
+          "mrr": 1.0,
+          "recall_at_1": 1.0,
+          "set_precision": 1.0,
+          "set_recall": 1.0
+        },
+        "modern_hopfield_style": {
+          "mrr": 1.0,
+          "payload_cosine": 0.9998433338291438,
+          "recall_at_1": 1.0
+        },
+        "ridge": {
+          "mrr": 0.9401041666666666,
+          "payload_cosine": 0.6049966762822283,
+          "recall_at_1": 0.890625
+        },
+        "rls": {
+          "mrr": 0.9361979166666666,
+          "payload_cosine": 0.6001825413158491,
+          "recall_at_1": 0.890625
+        },
+        "temporal_context_exact": {
+          "accepted": 0.0,
+          "correct": 0.0
+        }
+      },
+      "queries": [
+        {
+          "compatible_candidates": [
+            0
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023961530000065068,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 0
+        },
+        {
+          "compatible_candidates": [
+            1
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023807719999808796,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 1
+        },
+        {
+          "compatible_candidates": [
+            2
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002469954999980928,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 2
+        },
+        {
+          "compatible_candidates": [
+            3
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0025065959999892584,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 3
+        },
+        {
+          "compatible_candidates": [
+            4
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002593681000007564,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 4
+        },
+        {
+          "compatible_candidates": [
+            5
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0025428010000041468,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 5
+        },
+        {
+          "compatible_candidates": [
+            6
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0024826920000009522,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 6
+        },
+        {
+          "compatible_candidates": [
+            7
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002465639000035935,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 7
+        },
+        {
+          "compatible_candidates": [
+            8
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0024842789999866,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 8
+        },
+        {
+          "compatible_candidates": [
+            9
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002494825999974637,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 9
+        },
+        {
+          "compatible_candidates": [
+            10
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002575000000035743,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 10
+        },
+        {
+          "compatible_candidates": [
+            11
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0025238409999701616,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 11
+        },
+        {
+          "compatible_candidates": [
+            12
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002505684000027486,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 12
+        },
+        {
+          "compatible_candidates": [
+            13
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0025210029999698236,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 13
+        },
+        {
+          "compatible_candidates": [
+            14
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002527473999975882,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 14
+        },
+        {
+          "compatible_candidates": [
+            15
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002556415000015022,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 15
+        },
+        {
+          "compatible_candidates": [
+            16
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002605388999995739,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 16
+        },
+        {
+          "compatible_candidates": [
+            17
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0027241380000191384,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 17
+        },
+        {
+          "compatible_candidates": [
+            18
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0026464470000178153,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 18
+        },
+        {
+          "compatible_candidates": [
+            19
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00269252499998629,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 19
+        },
+        {
+          "compatible_candidates": [
+            20
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002593932000024779,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 20
+        },
+        {
+          "compatible_candidates": [
+            21
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00256248499999856,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 21
+        },
+        {
+          "compatible_candidates": [
+            22
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002621991000012258,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 22
+        },
+        {
+          "compatible_candidates": [
+            23
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004200181999976849,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 23
+        },
+        {
+          "compatible_candidates": [
+            24
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0030241320000072847,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 24
+        },
+        {
+          "compatible_candidates": [
+            25
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0027855459999841514,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 25
+        },
+        {
+          "compatible_candidates": [
+            26
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0041157489999932295,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 26
+        },
+        {
+          "compatible_candidates": [
+            27
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004442277000009653,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 27
+        },
+        {
+          "compatible_candidates": [
+            28
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00286309299997356,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 28
+        },
+        {
+          "compatible_candidates": [
+            29
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002669337000043015,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 29
+        },
+        {
+          "compatible_candidates": [
+            30
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002663901000005353,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 30
+        },
+        {
+          "compatible_candidates": [
+            31
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0027157089999718664,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 31
+        },
+        {
+          "compatible_candidates": [
+            32
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0027424070000279244,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 32
+        },
+        {
+          "compatible_candidates": [
+            33
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00310665599999993,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 33
+        },
+        {
+          "compatible_candidates": [
+            34
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0027794079999807764,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 34
+        },
+        {
+          "compatible_candidates": [
+            35
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0027271860000155357,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 35
+        },
+        {
+          "compatible_candidates": [
+            36
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00428287699998009,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 36
+        },
+        {
+          "compatible_candidates": [
+            37
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0049790420000022095,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 37
+        },
+        {
+          "compatible_candidates": [
+            38
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037869059999593446,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 38
+        },
+        {
+          "compatible_candidates": [
+            39
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002803381999967769,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 39
+        },
+        {
+          "compatible_candidates": [
+            40
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0027135220000218396,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 40
+        },
+        {
+          "compatible_candidates": [
+            41
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002775202000009358,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 41
+        },
+        {
+          "compatible_candidates": [
+            42
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0027845050000223637,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 42
+        },
+        {
+          "compatible_candidates": [
+            43
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0061365509999973256,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 43
+        },
+        {
+          "compatible_candidates": [
+            44
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.005034813999998278,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 44
+        },
+        {
+          "compatible_candidates": [
+            45
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003688742999997885,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 45
+        },
+        {
+          "compatible_candidates": [
+            46
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0031308220000028086,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 46
+        },
+        {
+          "compatible_candidates": [
+            47
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004185765999977775,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 47
+        },
+        {
+          "compatible_candidates": [
+            48
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002920700000004217,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 48
+        },
+        {
+          "compatible_candidates": [
+            49
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004474739000045247,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 49
+        },
+        {
+          "compatible_candidates": [
+            50
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0028799719999597073,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 50
+        },
+        {
+          "compatible_candidates": [
+            51
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037605819999839696,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 51
+        },
+        {
+          "compatible_candidates": [
+            52
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0029945879999786484,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 52
+        },
+        {
+          "compatible_candidates": [
+            53
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0035541089999924225,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 53
+        },
+        {
+          "compatible_candidates": [
+            54
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0028831409999838797,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 54
+        },
+        {
+          "compatible_candidates": [
+            55
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00355576099997279,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 55
+        },
+        {
+          "compatible_candidates": [
+            56
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003714860000002318,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 56
+        },
+        {
+          "compatible_candidates": [
+            57
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003800314999978127,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 57
+        },
+        {
+          "compatible_candidates": [
+            58
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0033383119999825794,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 58
+        },
+        {
+          "compatible_candidates": [
+            59
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004172084000003906,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 59
+        },
+        {
+          "compatible_candidates": [
+            60
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003965726999979324,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 60
+        },
+        {
+          "compatible_candidates": [
+            61
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0040046369999799936,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 61
+        },
+        {
+          "compatible_candidates": [
+            62
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0029387589999601005,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 62
+        },
+        {
+          "compatible_candidates": [
+            63
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004502812999987782,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 48,
+          "target": 63
+        }
+      ],
+      "query_count": 64
+    },
+    "fundamentally_ambiguous": {
+      "method_metrics": {
+        "ca3_v2_adaptive_threshold": {
+          "activity_density": 0.28125,
+          "effective_rank": 12.550286975152202,
+          "feedforward_identity_recall_at_1": 0.21875,
+          "mrr": 0.12332553496591124,
+          "recall_at_1": 0.046875
+        },
+        "ca3_v2_baseline": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.21875,
+          "mrr": 0.15462220419600864,
+          "recall_at_1": 0.078125
+        },
+        "ca3_v2_combined": {
+          "activity_density": 0.0625,
+          "effective_rank": 19.966235253723088,
+          "feedforward_identity_recall_at_1": 0.15625,
+          "mrr": 0.10075686138015819,
+          "recall_at_1": 0.03125
+        },
+        "ca3_v2_context_conditioned": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.21875,
+          "mrr": 0.15462220419600864,
+          "recall_at_1": 0.078125
+        },
+        "ca3_v2_homeostasis": {
+          "activity_density": 0.506103515625,
+          "effective_rank": 9.193756519157743,
+          "feedforward_identity_recall_at_1": 0.203125,
+          "mrr": 0.13457473029482492,
+          "recall_at_1": 0.046875
+        },
+        "ca3_v2_kwta": {
+          "activity_density": 0.0625,
+          "effective_rank": 20.867518395318225,
+          "feedforward_identity_recall_at_1": 0.15625,
+          "mrr": 0.09438030081507823,
+          "recall_at_1": 0.015625
+        },
+        "ca3_v2_masked_write": {
+          "activity_density": 0.5068359375,
+          "effective_rank": 10.162708872668945,
+          "feedforward_identity_recall_at_1": 0.234375,
+          "mrr": 0.10202491237782625,
+          "recall_at_1": 0.015625
+        },
+        "ca3_v2_sparse_update": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.21875,
+          "mrr": 0.08840649696490016,
+          "recall_at_1": 0.015625
+        },
+        "classical_sparse_association": {
+          "mrr": 0.12360021652716958,
+          "payload_cosine": 7.226087966359483,
+          "recall_at_1": 0.03125
+        },
+        "competitive_sparse_projection": {
+          "mrr": 0.4608636002477914,
+          "recall_at_1": 0.21875,
+          "set_precision": 0.75,
+          "set_recall": 0.75
+        },
+        "dg_nearest_neighbor": {
+          "mrr": 0.3951098467122246,
+          "recall_at_1": 0.1875,
+          "set_precision": 0.578125,
+          "set_recall": 0.578125
+        },
+        "ec_nearest_neighbor": {
+          "mrr": 0.5031622023809523,
+          "recall_at_1": 0.25,
+          "set_precision": 0.953125,
+          "set_recall": 0.953125
+        },
+        "exact_lookup": {
+          "accepted": 0.0,
+          "correct": 0.0
+        },
+        "existing_ca3_reference": {
+          "mrr": 0.4445214354681266,
+          "recall_at_1": 0.21875,
+          "set_precision": 0.734375,
+          "set_recall": 0.734375
+        },
+        "modern_hopfield_style": {
+          "mrr": 0.38448805224202565,
+          "payload_cosine": 0.24186428698109086,
+          "recall_at_1": 0.21875
+        },
+        "ridge": {
+          "mrr": 0.13425109094188226,
+          "payload_cosine": 0.18488854181967207,
+          "recall_at_1": 0.03125
+        },
+        "rls": {
+          "mrr": 0.2041319564628122,
+          "payload_cosine": 0.17473895950880572,
+          "recall_at_1": 0.078125
+        },
+        "temporal_context_exact": {
+          "accepted": 0.0,
+          "correct": 0.0
+        }
+      },
+      "queries": [
+        {
+          "compatible_candidates": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.004086857000004329,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 0
+        },
+        {
+          "compatible_candidates": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0042405840000014905,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 1
+        },
+        {
+          "compatible_candidates": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.003908489000025384,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 2
+        },
+        {
+          "compatible_candidates": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.006055037999999513,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 3
+        },
+        {
+          "compatible_candidates": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0063928330000067035,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 4
+        },
+        {
+          "compatible_candidates": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.003253877000020111,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 5
+        },
+        {
+          "compatible_candidates": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0030018450000284247,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 6
+        },
+        {
+          "compatible_candidates": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002929651999977523,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 7
+        },
+        {
+          "compatible_candidates": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028899870000032024,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 8
+        },
+        {
+          "compatible_candidates": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0030100380000135374,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 9
+        },
+        {
+          "compatible_candidates": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0029582459999915045,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 10
+        },
+        {
+          "compatible_candidates": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028956909999919844,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 11
+        },
+        {
+          "compatible_candidates": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028588249999756954,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 12
+        },
+        {
+          "compatible_candidates": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028035949999889453,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 13
+        },
+        {
+          "compatible_candidates": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002829598999994687,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 14
+        },
+        {
+          "compatible_candidates": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0029881940000109353,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 15
+        },
+        {
+          "compatible_candidates": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002905385000019578,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 16
+        },
+        {
+          "compatible_candidates": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002848825000000943,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 17
+        },
+        {
+          "compatible_candidates": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002881149000018013,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 18
+        },
+        {
+          "compatible_candidates": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028132449999702658,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 19
+        },
+        {
+          "compatible_candidates": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0030778139999938503,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 20
+        },
+        {
+          "compatible_candidates": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0030950549999602117,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 21
+        },
+        {
+          "compatible_candidates": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002987216000008175,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 22
+        },
+        {
+          "compatible_candidates": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0029172380000090925,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 23
+        },
+        {
+          "compatible_candidates": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002834909999990032,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 24
+        },
+        {
+          "compatible_candidates": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0031633570000053624,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 25
+        },
+        {
+          "compatible_candidates": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.00324083300000666,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 26
+        },
+        {
+          "compatible_candidates": [
+            24,
+            25,
+            26,
+            27
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0030208229999857394,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 27
+        },
+        {
+          "compatible_candidates": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028621650000104637,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 28
+        },
+        {
+          "compatible_candidates": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028130489999966812,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 29
+        },
+        {
+          "compatible_candidates": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028357339999729447,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 30
+        },
+        {
+          "compatible_candidates": [
+            28,
+            29,
+            30,
+            31
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0029242489999887766,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 31
+        },
+        {
+          "compatible_candidates": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0029586150000113776,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 32
+        },
+        {
+          "compatible_candidates": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028975930000001426,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 33
+        },
+        {
+          "compatible_candidates": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002776556000014807,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 34
+        },
+        {
+          "compatible_candidates": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002733860999967419,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 35
+        },
+        {
+          "compatible_candidates": [
+            36,
+            37,
+            38,
+            39
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.005590517999962685,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 36
+        },
+        {
+          "compatible_candidates": [
+            36,
+            37,
+            38,
+            39
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.004245157000013933,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 37
+        },
+        {
+          "compatible_candidates": [
+            36,
+            37,
+            38,
+            39
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002967598999987331,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 38
+        },
+        {
+          "compatible_candidates": [
+            36,
+            37,
+            38,
+            39
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002790764999986095,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 39
+        },
+        {
+          "compatible_candidates": [
+            40,
+            41,
+            42,
+            43
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028744170000436498,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 40
+        },
+        {
+          "compatible_candidates": [
+            40,
+            41,
+            42,
+            43
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028414139999881627,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 41
+        },
+        {
+          "compatible_candidates": [
+            40,
+            41,
+            42,
+            43
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002902038000001994,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 42
+        },
+        {
+          "compatible_candidates": [
+            40,
+            41,
+            42,
+            43
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002925649000019348,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 43
+        },
+        {
+          "compatible_candidates": [
+            44,
+            45,
+            46,
+            47
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028317819999870153,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 44
+        },
+        {
+          "compatible_candidates": [
+            44,
+            45,
+            46,
+            47
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002814216999979635,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 45
+        },
+        {
+          "compatible_candidates": [
+            44,
+            45,
+            46,
+            47
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002819704999978967,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 46
+        },
+        {
+          "compatible_candidates": [
+            44,
+            45,
+            46,
+            47
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002764160999959131,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 47
+        },
+        {
+          "compatible_candidates": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028707990000498285,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 48
+        },
+        {
+          "compatible_candidates": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0027876980000201,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 49
+        },
+        {
+          "compatible_candidates": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028347429999939777,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 50
+        },
+        {
+          "compatible_candidates": [
+            48,
+            49,
+            50,
+            51
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0027602290000459107,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 51
+        },
+        {
+          "compatible_candidates": [
+            52,
+            53,
+            54,
+            55
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0027354889999742227,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 52
+        },
+        {
+          "compatible_candidates": [
+            52,
+            53,
+            54,
+            55
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0027145869999571914,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 53
+        },
+        {
+          "compatible_candidates": [
+            52,
+            53,
+            54,
+            55
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028930310000419013,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 54
+        },
+        {
+          "compatible_candidates": [
+            52,
+            53,
+            54,
+            55
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0029009419999965758,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 55
+        },
+        {
+          "compatible_candidates": [
+            56,
+            57,
+            58,
+            59
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0027885800000149175,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 56
+        },
+        {
+          "compatible_candidates": [
+            56,
+            57,
+            58,
+            59
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002738233999991735,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 57
+        },
+        {
+          "compatible_candidates": [
+            56,
+            57,
+            58,
+            59
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0026883529999963685,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 58
+        },
+        {
+          "compatible_candidates": [
+            56,
+            57,
+            58,
+            59
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0027678080000441696,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 59
+        },
+        {
+          "compatible_candidates": [
+            60,
+            61,
+            62,
+            63
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0029200960000252962,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 60
+        },
+        {
+          "compatible_candidates": [
+            60,
+            61,
+            62,
+            63
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0028676160000031814,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 61
+        },
+        {
+          "compatible_candidates": [
+            60,
+            61,
+            62,
+            63
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.0027286990000447986,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 62
+        },
+        {
+          "compatible_candidates": [
+            60,
+            61,
+            62,
+            63
+          ],
+          "compatible_count": 4,
+          "measured_query_seconds": 0.002744878999976663,
+          "oracle_ceiling_recall_at_1": 0.25,
+          "query_mask_count": 16,
+          "target": 63
+        }
+      ],
+      "query_count": 64
+    },
+    "temporal_context_resolvable": {
+      "method_metrics": {
+        "ca3_v2_adaptive_threshold": {
+          "activity_density": 0.28125,
+          "effective_rank": 12.550286975152202,
+          "feedforward_identity_recall_at_1": 0.21875,
+          "mrr": 0.12332553496591124,
+          "recall_at_1": 0.046875
+        },
+        "ca3_v2_baseline": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.21875,
+          "mrr": 0.15462220419600864,
+          "recall_at_1": 0.078125
+        },
+        "ca3_v2_combined": {
+          "activity_density": 0.0625,
+          "effective_rank": 19.966235253723088,
+          "feedforward_identity_recall_at_1": 0.15625,
+          "mrr": 1.0,
+          "recall_at_1": 1.0
+        },
+        "ca3_v2_context_conditioned": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.21875,
+          "mrr": 1.0,
+          "recall_at_1": 1.0
+        },
+        "ca3_v2_homeostasis": {
+          "activity_density": 0.506103515625,
+          "effective_rank": 9.193756519157743,
+          "feedforward_identity_recall_at_1": 0.203125,
+          "mrr": 0.13457473029482492,
+          "recall_at_1": 0.046875
+        },
+        "ca3_v2_kwta": {
+          "activity_density": 0.0625,
+          "effective_rank": 20.867518395318225,
+          "feedforward_identity_recall_at_1": 0.15625,
+          "mrr": 0.09438030081507823,
+          "recall_at_1": 0.015625
+        },
+        "ca3_v2_masked_write": {
+          "activity_density": 0.5068359375,
+          "effective_rank": 10.162708872668945,
+          "feedforward_identity_recall_at_1": 0.234375,
+          "mrr": 0.10202491237782625,
+          "recall_at_1": 0.015625
+        },
+        "ca3_v2_sparse_update": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.21875,
+          "mrr": 0.08840649696490016,
+          "recall_at_1": 0.015625
+        },
+        "classical_sparse_association": {
+          "mrr": 0.12360021652716958,
+          "payload_cosine": 7.226087966359483,
+          "recall_at_1": 0.03125
+        },
+        "competitive_sparse_projection": {
+          "mrr": 0.4608636002477914,
+          "recall_at_1": 0.21875,
+          "set_precision": 0.21875,
+          "set_recall": 0.21875
+        },
+        "dg_nearest_neighbor": {
+          "mrr": 0.3951098467122246,
+          "recall_at_1": 0.1875,
+          "set_precision": 0.1875,
+          "set_recall": 0.1875
+        },
+        "ec_nearest_neighbor": {
+          "mrr": 0.5031622023809523,
+          "recall_at_1": 0.25,
+          "set_precision": 0.25,
+          "set_recall": 0.25
+        },
+        "exact_lookup": {
+          "accepted": 1.0,
+          "correct": 1.0
+        },
+        "existing_ca3_reference": {
+          "mrr": 0.4445214354681266,
+          "recall_at_1": 0.21875,
+          "set_precision": 0.21875,
+          "set_recall": 0.21875
+        },
+        "modern_hopfield_style": {
+          "mrr": 0.38448805224202565,
+          "payload_cosine": 0.24186428698109086,
+          "recall_at_1": 0.21875
+        },
+        "ridge": {
+          "mrr": 0.13425109094188226,
+          "payload_cosine": 0.18488854181967207,
+          "recall_at_1": 0.03125
+        },
+        "rls": {
+          "mrr": 0.2041319564628122,
+          "payload_cosine": 0.17473895950880572,
+          "recall_at_1": 0.078125
+        },
+        "temporal_context_exact": {
+          "accepted": 1.0,
+          "correct": 1.0
+        }
+      },
+      "queries": [
+        {
+          "compatible_candidates": [
+            0
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003651166999986799,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 0
+        },
+        {
+          "compatible_candidates": [
+            1
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003696050000030482,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 1
+        },
+        {
+          "compatible_candidates": [
+            2
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037959740000133024,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 2
+        },
+        {
+          "compatible_candidates": [
+            3
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003685177000022577,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 3
+        },
+        {
+          "compatible_candidates": [
+            4
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036551869999925657,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 4
+        },
+        {
+          "compatible_candidates": [
+            5
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036811589999956595,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 5
+        },
+        {
+          "compatible_candidates": [
+            6
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037449129999913566,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 6
+        },
+        {
+          "compatible_candidates": [
+            7
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003667639000013878,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 7
+        },
+        {
+          "compatible_candidates": [
+            8
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037026219999916066,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 8
+        },
+        {
+          "compatible_candidates": [
+            9
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036853789999895525,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 9
+        },
+        {
+          "compatible_candidates": [
+            10
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004000218999976823,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 10
+        },
+        {
+          "compatible_candidates": [
+            11
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004333438000003298,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 11
+        },
+        {
+          "compatible_candidates": [
+            12
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036562070000059066,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 12
+        },
+        {
+          "compatible_candidates": [
+            13
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003693218000023535,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 13
+        },
+        {
+          "compatible_candidates": [
+            14
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003784555000038381,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 14
+        },
+        {
+          "compatible_candidates": [
+            15
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004015072000015607,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 15
+        },
+        {
+          "compatible_candidates": [
+            16
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0035691340000312266,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 16
+        },
+        {
+          "compatible_candidates": [
+            17
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003623103000052197,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 17
+        },
+        {
+          "compatible_candidates": [
+            18
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037693319999902997,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 18
+        },
+        {
+          "compatible_candidates": [
+            19
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004111765999994077,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 19
+        },
+        {
+          "compatible_candidates": [
+            20
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004018943999994917,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 20
+        },
+        {
+          "compatible_candidates": [
+            21
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037510809999616868,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 21
+        },
+        {
+          "compatible_candidates": [
+            22
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00376433700000689,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 22
+        },
+        {
+          "compatible_candidates": [
+            23
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0038424699999950462,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 23
+        },
+        {
+          "compatible_candidates": [
+            24
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0038281409999854077,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 24
+        },
+        {
+          "compatible_candidates": [
+            25
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037464999999770043,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 25
+        },
+        {
+          "compatible_candidates": [
+            26
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003688260000046739,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 26
+        },
+        {
+          "compatible_candidates": [
+            27
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003739909999978863,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 27
+        },
+        {
+          "compatible_candidates": [
+            28
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0038273580000236507,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 28
+        },
+        {
+          "compatible_candidates": [
+            29
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0038016340000126547,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 29
+        },
+        {
+          "compatible_candidates": [
+            30
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003747213999986343,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 30
+        },
+        {
+          "compatible_candidates": [
+            31
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036776310000163903,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 31
+        },
+        {
+          "compatible_candidates": [
+            32
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003831750000017564,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 32
+        },
+        {
+          "compatible_candidates": [
+            33
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037791990000073383,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 33
+        },
+        {
+          "compatible_candidates": [
+            34
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037387039999998706,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 34
+        },
+        {
+          "compatible_candidates": [
+            35
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036572090000390745,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 35
+        },
+        {
+          "compatible_candidates": [
+            36
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037366290000022673,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 36
+        },
+        {
+          "compatible_candidates": [
+            37
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0040226449999636316,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 37
+        },
+        {
+          "compatible_candidates": [
+            38
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0038488590000156364,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 38
+        },
+        {
+          "compatible_candidates": [
+            39
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003818613999953868,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 39
+        },
+        {
+          "compatible_candidates": [
+            40
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.004320516999996471,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 40
+        },
+        {
+          "compatible_candidates": [
+            41
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0039325749999648,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 41
+        },
+        {
+          "compatible_candidates": [
+            42
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003782085000011648,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 42
+        },
+        {
+          "compatible_candidates": [
+            43
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037550549999991745,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 43
+        },
+        {
+          "compatible_candidates": [
+            44
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003716257000007772,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 44
+        },
+        {
+          "compatible_candidates": [
+            45
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00396994100003667,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 45
+        },
+        {
+          "compatible_candidates": [
+            46
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0038404590000027383,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 46
+        },
+        {
+          "compatible_candidates": [
+            47
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037893680000138374,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 47
+        },
+        {
+          "compatible_candidates": [
+            48
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036650399999871297,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 48
+        },
+        {
+          "compatible_candidates": [
+            49
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003750012000011793,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 49
+        },
+        {
+          "compatible_candidates": [
+            50
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037509059999933925,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 50
+        },
+        {
+          "compatible_candidates": [
+            51
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00374538900001653,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 51
+        },
+        {
+          "compatible_candidates": [
+            52
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037275189999945724,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 52
+        },
+        {
+          "compatible_candidates": [
+            53
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003700535999996646,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 53
+        },
+        {
+          "compatible_candidates": [
+            54
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037725000000250475,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 54
+        },
+        {
+          "compatible_candidates": [
+            55
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003786611999998968,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 55
+        },
+        {
+          "compatible_candidates": [
+            56
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036528790000147637,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 56
+        },
+        {
+          "compatible_candidates": [
+            57
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0036936089999812793,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 57
+        },
+        {
+          "compatible_candidates": [
+            58
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037641889999804334,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 58
+        },
+        {
+          "compatible_candidates": [
+            59
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0038309870000148294,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 59
+        },
+        {
+          "compatible_candidates": [
+            60
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0037566319999768893,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 60
+        },
+        {
+          "compatible_candidates": [
+            61
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.003717201999961617,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 61
+        },
+        {
+          "compatible_candidates": [
+            62
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0035965400000463887,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 62
+        },
+        {
+          "compatible_candidates": [
+            63
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0038276840000435186,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 16,
+          "target": 63
+        }
+      ],
+      "query_count": 64
+    },
+    "unique_partial": {
+      "method_metrics": {
+        "ca3_v2_adaptive_threshold": {
+          "activity_density": 0.28125,
+          "effective_rank": 12.550286975152202,
+          "feedforward_identity_recall_at_1": 0.063232421875,
+          "mrr": 0.09876059234071148,
+          "recall_at_1": 0.031982421875
+        },
+        "ca3_v2_baseline": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.094482421875,
+          "mrr": 0.14144863504020572,
+          "recall_at_1": 0.078857421875
+        },
+        "ca3_v2_combined": {
+          "activity_density": 0.0625,
+          "effective_rank": 19.966235253723088,
+          "feedforward_identity_recall_at_1": 0.047607421875,
+          "mrr": 0.09145029838616787,
+          "recall_at_1": 0.031982421875
+        },
+        "ca3_v2_context_conditioned": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.094482421875,
+          "mrr": 0.14144863504020572,
+          "recall_at_1": 0.078857421875
+        },
+        "ca3_v2_homeostasis": {
+          "activity_density": 0.506103515625,
+          "effective_rank": 9.193756519157743,
+          "feedforward_identity_recall_at_1": 0.094482421875,
+          "mrr": 0.11212567696437072,
+          "recall_at_1": 0.047607421875
+        },
+        "ca3_v2_kwta": {
+          "activity_density": 0.0625,
+          "effective_rank": 20.867518395318225,
+          "feedforward_identity_recall_at_1": 0.016357421875,
+          "mrr": 0.10533225281844638,
+          "recall_at_1": 0.031982421875
+        },
+        "ca3_v2_masked_write": {
+          "activity_density": 0.5068359375,
+          "effective_rank": 10.162708872668945,
+          "feedforward_identity_recall_at_1": 0.125732421875,
+          "mrr": 0.16981233203466906,
+          "recall_at_1": 0.063232421875
+        },
+        "ca3_v2_sparse_update": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.094482421875,
+          "mrr": 0.0870321494085006,
+          "recall_at_1": 0.016357421875
+        },
+        "classical_sparse_association": {
+          "mrr": 0.10680898520032653,
+          "payload_cosine": 1.0856852412420246,
+          "recall_at_1": 0.026123046875
+        },
+        "competitive_sparse_projection": {
+          "mrr": 0.3485229406989851,
+          "recall_at_1": 0.188232421875,
+          "set_precision": 0.1875,
+          "set_recall": 0.1875
+        },
+        "dg_nearest_neighbor": {
+          "mrr": 0.15685286021363007,
+          "recall_at_1": 0.047607421875,
+          "set_precision": 0.046875,
+          "set_recall": 0.046875
+        },
+        "ec_nearest_neighbor": {
+          "mrr": 0.5711927380307313,
+          "recall_at_1": 0.383544921875,
+          "set_precision": 0.390625,
+          "set_recall": 0.390625
+        },
+        "exact_lookup": {
+          "accepted": 1.0,
+          "correct": 1.0
+        },
+        "existing_ca3_reference": {
+          "mrr": 0.34888535142598315,
+          "recall_at_1": 0.172607421875,
+          "set_precision": 0.171875,
+          "set_recall": 0.171875
+        },
+        "modern_hopfield_style": {
+          "mrr": 0.4081338010249196,
+          "payload_cosine": 0.13041321565508018,
+          "recall_at_1": 0.296875
+        },
+        "ridge": {
+          "mrr": 0.11837610186448308,
+          "payload_cosine": 0.09067819270716243,
+          "recall_at_1": 0.046875
+        },
+        "rls": {
+          "mrr": 0.1290783378537225,
+          "payload_cosine": 0.07940801831887502,
+          "recall_at_1": 0.046875
+        },
+        "temporal_context_exact": {
+          "accepted": 0.0,
+          "correct": 0.0
+        }
+      },
+      "queries": [
+        {
+          "compatible_candidates": [
+            0
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002349498000000949,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 0
+        },
+        {
+          "compatible_candidates": [
+            1
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022576990000402475,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 11,
+          "target": 1
+        },
+        {
+          "compatible_candidates": [
+            2
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002124343999980738,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 2
+        },
+        {
+          "compatible_candidates": [
+            3
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021365480000099524,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 9,
+          "target": 3
+        },
+        {
+          "compatible_candidates": [
+            4
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021019829999886497,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 13,
+          "target": 4
+        },
+        {
+          "compatible_candidates": [
+            5
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0020729469999878347,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 5
+        },
+        {
+          "compatible_candidates": [
+            6
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002042522000010649,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 6
+        },
+        {
+          "compatible_candidates": [
+            7
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002108760999988135,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 7
+        },
+        {
+          "compatible_candidates": [
+            8
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021695840000006683,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 8
+        },
+        {
+          "compatible_candidates": [
+            9
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023125499999991916,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 4,
+          "target": 9
+        },
+        {
+          "compatible_candidates": [
+            10
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00231147200003079,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 10
+        },
+        {
+          "compatible_candidates": [
+            11
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021472619999940434,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 9,
+          "target": 11
+        },
+        {
+          "compatible_candidates": [
+            12
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.00212572100002717,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 12
+        },
+        {
+          "compatible_candidates": [
+            13
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0020919180000191773,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 13
+        },
+        {
+          "compatible_candidates": [
+            14
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002092027000003327,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 14
+        },
+        {
+          "compatible_candidates": [
+            15
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002096469999969486,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 15
+        },
+        {
+          "compatible_candidates": [
+            16
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022328899999592977,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 16
+        },
+        {
+          "compatible_candidates": [
+            17
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022006579999924725,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 17
+        },
+        {
+          "compatible_candidates": [
+            18
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022247120000429277,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 18
+        },
+        {
+          "compatible_candidates": [
+            19
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021628380000038305,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 19
+        },
+        {
+          "compatible_candidates": [
+            20
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002133110000045235,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 10,
+          "target": 20
+        },
+        {
+          "compatible_candidates": [
+            21
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021621719999984634,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 21
+        },
+        {
+          "compatible_candidates": [
+            22
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002120074000004024,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 22
+        },
+        {
+          "compatible_candidates": [
+            23
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002161325000031411,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 23
+        },
+        {
+          "compatible_candidates": [
+            24
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002170933000002151,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 24
+        },
+        {
+          "compatible_candidates": [
+            25
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022821580000140784,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 10,
+          "target": 25
+        },
+        {
+          "compatible_candidates": [
+            26
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022312120000265168,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 26
+        },
+        {
+          "compatible_candidates": [
+            27
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021826409999903262,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 27
+        },
+        {
+          "compatible_candidates": [
+            28
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002101162000030854,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 14,
+          "target": 28
+        },
+        {
+          "compatible_candidates": [
+            29
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002136765999978252,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 29
+        },
+        {
+          "compatible_candidates": [
+            30
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021681819999912477,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 30
+        },
+        {
+          "compatible_candidates": [
+            31
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002307570000027681,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 31
+        },
+        {
+          "compatible_candidates": [
+            32
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023076680000144734,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 32
+        },
+        {
+          "compatible_candidates": [
+            33
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022750549999841496,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 10,
+          "target": 33
+        },
+        {
+          "compatible_candidates": [
+            34
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002242378000005374,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 34
+        },
+        {
+          "compatible_candidates": [
+            35
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021875539999882676,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 10,
+          "target": 35
+        },
+        {
+          "compatible_candidates": [
+            36
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021809969999821988,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 36
+        },
+        {
+          "compatible_candidates": [
+            37
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0021989940000253227,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 37
+        },
+        {
+          "compatible_candidates": [
+            38
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002242242999955124,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 12,
+          "target": 38
+        },
+        {
+          "compatible_candidates": [
+            39
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002405398000007608,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 39
+        },
+        {
+          "compatible_candidates": [
+            40
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0024258299999928568,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 40
+        },
+        {
+          "compatible_candidates": [
+            41
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023639770000158933,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 41
+        },
+        {
+          "compatible_candidates": [
+            42
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022786029999792845,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 42
+        },
+        {
+          "compatible_candidates": [
+            43
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023048189999599344,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 43
+        },
+        {
+          "compatible_candidates": [
+            44
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0022942450000300596,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 44
+        },
+        {
+          "compatible_candidates": [
+            45
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023054090000300675,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 45
+        },
+        {
+          "compatible_candidates": [
+            46
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002485274000036952,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 46
+        },
+        {
+          "compatible_candidates": [
+            47
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002378553000028205,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 47
+        },
+        {
+          "compatible_candidates": [
+            48
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023582519999649776,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 48
+        },
+        {
+          "compatible_candidates": [
+            49
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023149500000272383,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 49
+        },
+        {
+          "compatible_candidates": [
+            50
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002294877999986511,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 8,
+          "target": 50
+        },
+        {
+          "compatible_candidates": [
+            51
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0023278890000142383,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 51
+        },
+        {
+          "compatible_candidates": [
+            52
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002321451000000252,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 52
+        },
+        {
+          "compatible_candidates": [
+            53
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0024941529999864542,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 9,
+          "target": 53
+        },
+        {
+          "compatible_candidates": [
+            54
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0025636969999709436,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 54
+        },
+        {
+          "compatible_candidates": [
+            55
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0025356390000297324,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 11,
+          "target": 55
+        },
+        {
+          "compatible_candidates": [
+            56
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002454823999983091,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 9,
+          "target": 56
+        },
+        {
+          "compatible_candidates": [
+            57
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0024237889999767503,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 4,
+          "target": 57
+        },
+        {
+          "compatible_candidates": [
+            58
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002403134000019236,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 5,
+          "target": 58
+        },
+        {
+          "compatible_candidates": [
+            59
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002422537000029479,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 59
+        },
+        {
+          "compatible_candidates": [
+            60
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002535744999988765,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 60
+        },
+        {
+          "compatible_candidates": [
+            61
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.002469399999995403,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 61
+        },
+        {
+          "compatible_candidates": [
+            62
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0024311479999710173,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 7,
+          "target": 62
+        },
+        {
+          "compatible_candidates": [
+            63
+          ],
+          "compatible_count": 1,
+          "measured_query_seconds": 0.0024433040000531037,
+          "oracle_ceiling_recall_at_1": 1.0,
+          "query_mask_count": 6,
+          "target": 63
+        }
+      ],
+      "query_count": 64
+    },
+    "unstored_or_contradictory": {
+      "method_metrics": {
+        "ca3_v2_adaptive_threshold": {
+          "activity_density": 0.28125,
+          "effective_rank": 12.550286975152202,
+          "feedforward_identity_recall_at_1": 0.0,
+          "mrr": 0.0,
+          "recall_at_1": 0.0
+        },
+        "ca3_v2_baseline": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.0,
+          "mrr": 0.0,
+          "recall_at_1": 0.0
+        },
+        "ca3_v2_combined": {
+          "activity_density": 0.0625,
+          "effective_rank": 19.966235253723088,
+          "feedforward_identity_recall_at_1": 0.0,
+          "mrr": 0.0,
+          "recall_at_1": 0.0
+        },
+        "ca3_v2_context_conditioned": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.0,
+          "mrr": 0.0,
+          "recall_at_1": 0.0
+        },
+        "ca3_v2_homeostasis": {
+          "activity_density": 0.506103515625,
+          "effective_rank": 9.193756519157743,
+          "feedforward_identity_recall_at_1": 0.0,
+          "mrr": 0.0,
+          "recall_at_1": 0.0
+        },
+        "ca3_v2_kwta": {
+          "activity_density": 0.0625,
+          "effective_rank": 20.867518395318225,
+          "feedforward_identity_recall_at_1": 0.0,
+          "mrr": 0.0,
+          "recall_at_1": 0.0
+        },
+        "ca3_v2_masked_write": {
+          "activity_density": 0.5068359375,
+          "effective_rank": 10.162708872668945,
+          "feedforward_identity_recall_at_1": 0.0,
+          "mrr": 0.0,
+          "recall_at_1": 0.0
+        },
+        "ca3_v2_sparse_update": {
+          "activity_density": 0.5091552734375,
+          "effective_rank": 7.475071061312626,
+          "feedforward_identity_recall_at_1": 0.0,
+          "mrr": 0.0,
+          "recall_at_1": 0.0
+        },
+        "classical_sparse_association": {
+          "mrr": 0.0,
+          "payload_cosine": 0.0,
+          "recall_at_1": 0.0
+        },
+        "competitive_sparse_projection": {
+          "mrr": 0.0,
+          "recall_at_1": 0.0,
+          "set_precision": 0.0,
+          "set_recall": 0.0
+        },
+        "dg_nearest_neighbor": {
+          "mrr": 0.0,
+          "recall_at_1": 0.0,
+          "set_precision": 0.0,
+          "set_recall": 0.0
+        },
+        "ec_nearest_neighbor": {
+          "mrr": 0.0,
+          "recall_at_1": 0.0,
+          "set_precision": 0.0,
+          "set_recall": 0.0
+        },
+        "exact_lookup": {
+          "accepted": 0.0,
+          "correct": 0.0
+        },
+        "existing_ca3_reference": {
+          "mrr": 0.0,
+          "recall_at_1": 0.0,
+          "set_precision": 0.0,
+          "set_recall": 0.0
+        },
+        "modern_hopfield_style": {
+          "mrr": 0.0,
+          "payload_cosine": 0.0,
+          "recall_at_1": 0.0
+        },
+        "ridge": {
+          "mrr": 0.0,
+          "payload_cosine": 0.0,
+          "recall_at_1": 0.0
+        },
+        "rls": {
+          "mrr": 0.0,
+          "payload_cosine": 0.0,
+          "recall_at_1": 0.0
+        },
+        "temporal_context_exact": {
+          "accepted": 0.0,
+          "correct": 0.0
+        }
+      },
+      "queries": [
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002471766000041953,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023079800000118667,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002169767999987471,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0021681430000057844,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0021778099999778533,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023137279999900784,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023268319999942833,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002276891999997588,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022959280000236504,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002236355999968964,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002184997000028943,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002243162000013399,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002242969000008088,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023097260000213282,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023419620000026953,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002281897999978355,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002258100000005925,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.00227400200003558,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0021899209999673985,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022462549999886505,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022737909999932526,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023367690000100083,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023371179999571723,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022016460000031657,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022723069999983636,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022101720000478053,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002188255999953981,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023683080000296286,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002291060999993988,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002357441999947696,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023315500000080647,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022239019999688026,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022219969999923705,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002240105999987918,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002214303000016571,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002293909000002259,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002253827000004094,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002329998999982763,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022465020000481672,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002191509999988739,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022799179999992703,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002249779999999646,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002245848000029582,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002324479999970208,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023086090000106196,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023035620000086965,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022456290000150148,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0021918500000310814,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022302859999854263,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022387170000115475,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022952909999958138,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023133340000072167,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022099679999882937,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002262309999991885,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002222817000017585,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002175184000009267,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002275771999961762,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002284378000013021,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022649430000001303,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0023065150000434187,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022040439999955197,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022062290000235407,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.0022432239999830017,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        },
+        {
+          "compatible_candidates": [],
+          "compatible_count": 0,
+          "measured_query_seconds": 0.002182059999995545,
+          "oracle_ceiling_recall_at_1": 0.0,
+          "query_mask_count": 48,
+          "target": null
+        }
+      ],
+      "query_count": 64
+    }
+  },
+  "load": 64,
+  "resources": {
+    "auxiliary_episode_record_scalars": 7168,
+    "ca3_v2_combined": {
+      "activity_density": 0.0625,
+      "association_parameters": 2014,
+      "effective_rank": 19.96623525372309,
+      "encoder_parameters": 6144,
+      "recurrence_enabled": false,
+      "write_mode": "masked_public_cue"
+    },
+    "classical_association_weights": 416,
+    "competitive_sparse_projection": {
+      "activity_density": 0.5091552734375,
+      "association_parameters": 1979,
+      "effective_rank": 7.475071061312626,
+      "encoder_parameters": 6144,
+      "recurrence_enabled": false,
+      "write_mode": "masked_public_cue"
+    },
+    "estimated_persistent_array_bytes": 668928,
+    "hopfield_pattern_scalars": 3072,
+    "mean_query_latency_seconds": 0.0029189517687509435,
+    "persistent_context_scalars": 3072,
+    "process_peak_rss_bytes": 48480256,
+    "ridge_parameters": 784,
+    "rls_weights_and_covariance": 3185
+  },
+  "seed": 29
+}

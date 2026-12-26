@@ -1,0 +1,2141 @@
+{
+  "ca1_acquisition_comparison_by_dg_mode": {
+    "False": {
+      "nlms": {
+        "acquisition_seconds": 0.02464268999756314,
+        "backward_interference_nre": 0.06270982785642099,
+        "final_retention_nre": 0.5784952123405777,
+        "immediate_acquisition_nre": 1.160950745322372e-12,
+        "persistent_bytes": 36864,
+        "synaptic_update_count": 24
+      },
+      "rls_block": {
+        "acquisition_seconds": 0.025433944996620994,
+        "backward_interference_nre": 0.04287447618881819,
+        "final_retention_nre": 0.4287774283789585,
+        "immediate_acquisition_nre": 0.0016123741659740886,
+        "persistent_bytes": 12288,
+        "synaptic_update_count": 24
+      },
+      "rls_diagonal": {
+        "acquisition_seconds": 0.02213992299948586,
+        "backward_interference_nre": 0.05525211492484925,
+        "final_retention_nre": 0.5131979162858233,
+        "immediate_acquisition_nre": 0.0015160625138036616,
+        "persistent_bytes": 4608,
+        "synaptic_update_count": 24
+      },
+      "rls_full": {
+        "acquisition_seconds": 0.023267875003512017,
+        "backward_interference_nre": 0.00012451825950300765,
+        "final_retention_nre": 0.0032044165058391244,
+        "immediate_acquisition_nre": 0.0019303425250312793,
+        "persistent_bytes": 36864,
+        "synaptic_update_count": 24
+      },
+      "rls_sparse_eligibility": {
+        "acquisition_seconds": 0.022378095003659837,
+        "backward_interference_nre": 0.05525211492484925,
+        "final_retention_nre": 0.5131979162858233,
+        "immediate_acquisition_nre": 0.0015160625138036787,
+        "persistent_bytes": 4608,
+        "synaptic_update_count": 24
+      }
+    },
+    "True": {
+      "nlms": {
+        "acquisition_seconds": 0.015035136006190442,
+        "backward_interference_nre": 0.052685960400850294,
+        "final_retention_nre": 0.5567381053983541,
+        "immediate_acquisition_nre": 1.1249668976236832e-12,
+        "persistent_bytes": 36864,
+        "synaptic_update_count": 24
+      },
+      "rls_block": {
+        "acquisition_seconds": 0.016970245000266004,
+        "backward_interference_nre": 0.032670282660172106,
+        "final_retention_nre": 0.35201503186834193,
+        "immediate_acquisition_nre": 0.0015638628158708104,
+        "persistent_bytes": 12288,
+        "synaptic_update_count": 24
+      },
+      "rls_diagonal": {
+        "acquisition_seconds": 0.014250726002501324,
+        "backward_interference_nre": 0.039760038117603494,
+        "final_retention_nre": 0.4241584862992899,
+        "immediate_acquisition_nre": 0.0015109432965487906,
+        "persistent_bytes": 4608,
+        "synaptic_update_count": 24
+      },
+      "rls_full": {
+        "acquisition_seconds": 0.014576740999473259,
+        "backward_interference_nre": 0.00010245002413023147,
+        "final_retention_nre": 0.0028727928282143793,
+        "immediate_acquisition_nre": 0.0018400959166439835,
+        "persistent_bytes": 36864,
+        "synaptic_update_count": 24
+      },
+      "rls_sparse_eligibility": {
+        "acquisition_seconds": 0.014554920999216847,
+        "backward_interference_nre": 0.0397600381176035,
+        "final_retention_nre": 0.42415848629929,
+        "immediate_acquisition_nre": 0.001510943296548773,
+        "persistent_bytes": 4608,
+        "synaptic_update_count": 24
+      }
+    }
+  },
+  "ca3_completion_by_dg_mode": {
+    "False": {
+      "complete": {
+        "ca1_amplified_representation_error": 0.4042443949533128,
+        "canonical_state_cosine": 0.963493301646935,
+        "canonical_state_nre": 0.2721533807301912,
+        "completion_then_recurrence_payload_nre": 0.05224066045447747,
+        "direct_multiview_rls_payload_nre": 0.4062323209806484,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.0032044165058391244,
+        "oracle_canonical_payload_nre": 0.0032044165058391244,
+        "payload_nre": 0.40651728078652366,
+        "recurrence_alone_payload_nre": 0.026821237886147015,
+        "state_cosine": 0.963493301646935,
+        "state_nre": 0.2721533807301912,
+        "theoretical_payload_residual": 0.0
+      },
+      "context_resolvable": {
+        "ca1_amplified_representation_error": 0.4374602010846491,
+        "canonical_state_cosine": 0.8973772000553769,
+        "canonical_state_nre": 0.4374516674547,
+        "completion_then_recurrence_payload_nre": 0.17250631417539242,
+        "direct_multiview_rls_payload_nre": 0.4393029228785956,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.5077641309069808,
+        "oracle_canonical_payload_nre": 0.002300767087900577,
+        "payload_nre": 0.43824375365863244,
+        "recurrence_alone_payload_nre": 0.37398083055881126,
+        "state_cosine": 0.8973772000553769,
+        "state_nre": 0.4374516674547,
+        "theoretical_payload_residual": 0.0
+      },
+      "corrupted": {
+        "ca1_amplified_representation_error": 0.8024056235923357,
+        "canonical_state_cosine": 0.7451128391538883,
+        "canonical_state_nre": 0.6642143695381654,
+        "completion_then_recurrence_payload_nre": 0.38030996530418476,
+        "direct_multiview_rls_payload_nre": 0.8046140836170176,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.7907264627014433,
+        "oracle_canonical_payload_nre": 0.0032044165058391244,
+        "payload_nre": 0.8039612256898416,
+        "recurrence_alone_payload_nre": 0.5747291206282834,
+        "state_cosine": 0.7451128391538883,
+        "state_nre": 0.6642143695381654,
+        "theoretical_payload_residual": 0.0
+      },
+      "identifying_partial": {
+        "ca1_amplified_representation_error": 0.512873671325901,
+        "canonical_state_cosine": 0.9105726315418915,
+        "canonical_state_nre": 0.4031466867116957,
+        "completion_then_recurrence_payload_nre": 0.16050288844671803,
+        "direct_multiview_rls_payload_nre": 0.5145763768680013,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.6592061798728105,
+        "oracle_canonical_payload_nre": 0.0032044165058391244,
+        "payload_nre": 0.5146113970842908,
+        "recurrence_alone_payload_nre": 0.45619077893750193,
+        "state_cosine": 0.9105726315418915,
+        "state_nre": 0.4031466867116957,
+        "theoretical_payload_residual": 0.0
+      },
+      "unseen_mask": {
+        "ca1_amplified_representation_error": 0.6179629993320489,
+        "canonical_state_cosine": 0.9078777143001977,
+        "canonical_state_nre": 0.410834082304087,
+        "completion_then_recurrence_payload_nre": 0.17742521995410146,
+        "direct_multiview_rls_payload_nre": 0.6199197497642531,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.7440875085835632,
+        "oracle_canonical_payload_nre": 0.0032044165058391244,
+        "payload_nre": 0.619605025148652,
+        "recurrence_alone_payload_nre": 0.5484654789499892,
+        "state_cosine": 0.9078777143001977,
+        "state_nre": 0.410834082304087,
+        "theoretical_payload_residual": 0.0
+      }
+    },
+    "True": {
+      "complete": {
+        "ca1_amplified_representation_error": 0.35516078153151404,
+        "canonical_state_cosine": 0.9685255027972882,
+        "canonical_state_nre": 0.2575448417250558,
+        "completion_then_recurrence_payload_nre": 0.07360022825691909,
+        "direct_multiview_rls_payload_nre": 0.35660804425401954,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.0028727928282143793,
+        "oracle_canonical_payload_nre": 0.0028727928282143793,
+        "payload_nre": 0.356719566331086,
+        "recurrence_alone_payload_nre": 0.030671449739684248,
+        "state_cosine": 0.9685255027972882,
+        "state_nre": 0.2575448417250558,
+        "theoretical_payload_residual": 0.0
+      },
+      "context_resolvable": {
+        "ca1_amplified_representation_error": 0.35837534722874853,
+        "canonical_state_cosine": 0.8954593082026725,
+        "canonical_state_nre": 0.4340104245175296,
+        "completion_then_recurrence_payload_nre": 0.245922669646574,
+        "direct_multiview_rls_payload_nre": 0.3592375131023259,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.48298764296974206,
+        "oracle_canonical_payload_nre": 0.0015569017697859271,
+        "payload_nre": 0.3591717261451671,
+        "recurrence_alone_payload_nre": 0.4392350497720967,
+        "state_cosine": 0.8954593082026725,
+        "state_nre": 0.4340104245175296,
+        "theoretical_payload_residual": 0.0
+      },
+      "corrupted": {
+        "ca1_amplified_representation_error": 0.8567011378766919,
+        "canonical_state_cosine": 0.748540475307718,
+        "canonical_state_nre": 0.6524939844721516,
+        "completion_then_recurrence_payload_nre": 0.3399256235082553,
+        "direct_multiview_rls_payload_nre": 0.8589121522339882,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.7868918361971821,
+        "oracle_canonical_payload_nre": 0.0028727928282143793,
+        "payload_nre": 0.857951978768988,
+        "recurrence_alone_payload_nre": 0.4275804243692236,
+        "state_cosine": 0.748540475307718,
+        "state_nre": 0.6524939844721516,
+        "theoretical_payload_residual": 0.0
+      },
+      "identifying_partial": {
+        "ca1_amplified_representation_error": 0.4949886124338281,
+        "canonical_state_cosine": 0.9151786385181723,
+        "canonical_state_nre": 0.3886874207713473,
+        "completion_then_recurrence_payload_nre": 0.16698339542373297,
+        "direct_multiview_rls_payload_nre": 0.49637914684580825,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.6013766684104309,
+        "oracle_canonical_payload_nre": 0.0028727928282143793,
+        "payload_nre": 0.49640986046362734,
+        "recurrence_alone_payload_nre": 0.3181105234282276,
+        "state_cosine": 0.9151786385181723,
+        "state_nre": 0.3886874207713473,
+        "theoretical_payload_residual": 0.0
+      },
+      "unseen_mask": {
+        "ca1_amplified_representation_error": 0.5792363375508368,
+        "canonical_state_cosine": 0.905334373070405,
+        "canonical_state_nre": 0.41502200561601094,
+        "completion_then_recurrence_payload_nre": 0.20423299780973211,
+        "direct_multiview_rls_payload_nre": 0.5807288399710604,
+        "identifiability_candidate_count": 1.0,
+        "no_completion_payload_nre": 0.7453673367960892,
+        "oracle_canonical_payload_nre": 0.0028727928282143793,
+        "payload_nre": 0.5806789257309087,
+        "recurrence_alone_payload_nre": 0.4462714935031648,
+        "state_cosine": 0.905334373070405,
+        "state_nre": 0.41502200561601094,
+        "theoretical_payload_residual": 0.0
+      }
+    }
+  },
+  "ca3_completion_method": "linear",
+  "claim_status": "diagnostic synthetic evaluation; no advancement claim",
+  "cohort_audit_by_dg_mode": {
+    "False": {
+      "complete": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 24,
+        "unique_candidate_rate": 1.0
+      },
+      "context_resolvable": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 2,
+        "unique_candidate_rate": 1.0
+      },
+      "corrupted": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 24,
+        "unique_candidate_rate": 1.0
+      },
+      "identifying_partial": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 24,
+        "unique_candidate_rate": 1.0
+      },
+      "unseen_mask": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 24,
+        "unique_candidate_rate": 1.0
+      }
+    },
+    "True": {
+      "complete": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 24,
+        "unique_candidate_rate": 1.0
+      },
+      "context_resolvable": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 2,
+        "unique_candidate_rate": 1.0
+      },
+      "corrupted": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 24,
+        "unique_candidate_rate": 1.0
+      },
+      "identifying_partial": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 24,
+        "unique_candidate_rate": 1.0
+      },
+      "unseen_mask": {
+        "ambiguous_rate": 0.0,
+        "mean_candidate_count": 1.0,
+        "no_match_rate": 0.0,
+        "queries": 24,
+        "unique_candidate_rate": 1.0
+      }
+    }
+  },
+  "corruption_rate": 0.15,
+  "dg_development_by_dg_mode": {
+    "False": {
+      "activity_utilization": 0.96875,
+      "collision_frequency": 0.0,
+      "corrupted_cue_recall_at_1": 0.75,
+      "corruption_robustness": 0.6534166345621626,
+      "different_episode_similarity": 0.18345710075090463,
+      "effective_rank": 62,
+      "gram_condition_number": 20.475272105529815,
+      "learning_rate": 0.01,
+      "same_episode_alignment": 0.6212359748680456,
+      "selection_score": 0.6980080327576816
+    },
+    "True": {
+      "activity_utilization": 0.96875,
+      "collision_frequency": 0.0,
+      "corrupted_cue_recall_at_1": 0.75,
+      "corruption_robustness": 0.6534166345621626,
+      "different_episode_similarity": 0.18345710075090463,
+      "effective_rank": 62,
+      "gram_condition_number": 20.475272105529815,
+      "learning_rate": 0.01,
+      "same_episode_alignment": 0.6212359748680456,
+      "selection_score": 0.6980080327576816
+    }
+  },
+  "dg_evaluation_representation_by_dg_mode": {
+    "False": {
+      "activity_utilization": 0.96875,
+      "collision_frequency": 0.0,
+      "corrupted_cue_recall_at_1": 0.875,
+      "corruption_robustness": 0.618988135875853,
+      "different_episode_similarity": 0.1705251229468185,
+      "effective_rank": 62,
+      "gram_condition_number": 19.972732881194325,
+      "same_episode_alignment": 0.5983431924065206
+    },
+    "True": {
+      "activity_utilization": 0.90625,
+      "collision_frequency": 0.0,
+      "corrupted_cue_recall_at_1": 0.875,
+      "corruption_robustness": 0.6533367515429661,
+      "different_episode_similarity": 0.11176451963112145,
+      "effective_rank": 58,
+      "gram_condition_number": 32.57159288290464,
+      "same_episode_alignment": 0.5700750972180221
+    }
+  },
+  "dg_heldout_comparison_by_dg_mode": {
+    "False": {
+      "frozen_random_payload_nre": 0.001866598993051769,
+      "heldout_gates": {
+        "activity_utilization": 0.0,
+        "corrupted_cue_ranking": 1.0,
+        "corruption_robustness": 0.0,
+        "different_episode_separation": 1.0,
+        "effective_rank": 0.0,
+        "payload_reconstruction": 1.0,
+        "same_episode_alignment": 0.0
+      },
+      "retained_trained_encoder_rate": 0.0,
+      "trained_payload_nre": 0.0017051649079048291
+    },
+    "True": {
+      "frozen_random_payload_nre": 0.001866598993051769,
+      "heldout_gates": {
+        "activity_utilization": 0.0,
+        "corrupted_cue_ranking": 1.0,
+        "corruption_robustness": 0.0,
+        "different_episode_separation": 1.0,
+        "effective_rank": 0.0,
+        "payload_reconstruction": 1.0,
+        "same_episode_alignment": 0.0
+      },
+      "retained_trained_encoder_rate": 0.0,
+      "trained_payload_nre": 0.0017051649079048291
+    }
+  },
+  "direct_multiview_rls_by_dg_mode": {
+    "False": {
+      "payload_nre_by_cohort": {
+        "complete": 0.4062323209806484,
+        "context_resolvable": 0.4393029228785956,
+        "corrupted": 0.8046140836170176,
+        "identifying_partial": 0.5145763768680013,
+        "unseen_mask": 0.6199197497642531
+      },
+      "persistent_bytes_mean": 36864,
+      "synaptic_update_count_mean": 192
+    },
+    "True": {
+      "payload_nre_by_cohort": {
+        "complete": 0.35660804425401954,
+        "context_resolvable": 0.3592375131023259,
+        "corrupted": 0.8589121522339882,
+        "identifying_partial": 0.49637914684580825,
+        "unseen_mask": 0.5807288399710604
+      },
+      "persistent_bytes_mean": 36864,
+      "synaptic_update_count_mean": 192
+    }
+  },
+  "load": 24,
+  "paired_spiking_minus_rate": {
+    "ca3_exact_complete_recall_at_1": [
+      0.0
+    ],
+    "ca3_exact_context_resolvable_recall_at_1": [
+      0.0
+    ],
+    "ca3_exact_corrupted_recall_at_1": [
+      0.0
+    ],
+    "ca3_exact_partial_recall_at_1": [
+      0.0
+    ],
+    "ca3_exact_unseen_mask_recall_at_1": [
+      0.0
+    ],
+    "complete_acquisition_nre": [
+      -9.024660838729583e-05
+    ],
+    "complete_batch_ridge_payload_nre": [
+      -0.049797714455437625
+    ],
+    "complete_kernel_ridge_payload_nre": [
+      -0.026562297039024962
+    ],
+    "complete_nlms_payload_nre": [
+      -0.00211949519920962
+    ],
+    "complete_rls_block_payload_nre": [
+      -0.0738199872852694
+    ],
+    "complete_rls_diagonal_payload_nre": [
+      -0.0642005846816378
+    ],
+    "complete_rls_full_payload_nre": [
+      -0.04979771445543768
+    ],
+    "complete_rls_sparse_eligibility_payload_nre": [
+      -0.0642005846816378
+    ],
+    "complete_sequential_rls_payload_nre": [
+      -0.049797714455437625
+    ],
+    "context_resolvable_batch_ridge_payload_nre": [
+      -0.07907202751346515
+    ],
+    "context_resolvable_kernel_ridge_payload_nre": [
+      -0.02616574683228884
+    ],
+    "context_resolvable_nlms_payload_nre": [
+      0.03194618792064463
+    ],
+    "context_resolvable_rls_block_payload_nre": [
+      -0.04101483771392411
+    ],
+    "context_resolvable_rls_diagonal_payload_nre": [
+      -0.04729781000662614
+    ],
+    "context_resolvable_rls_full_payload_nre": [
+      -0.07907202751346531
+    ],
+    "context_resolvable_rls_sparse_eligibility_payload_nre": [
+      -0.04729781000662581
+    ],
+    "context_resolvable_sequential_rls_payload_nre": [
+      -0.07907202751346531
+    ],
+    "corrupted_batch_ridge_payload_nre": [
+      0.053990753079146137
+    ],
+    "corrupted_kernel_ridge_payload_nre": [
+      0.025349036240440603
+    ],
+    "corrupted_nlms_payload_nre": [
+      0.008647808916347977
+    ],
+    "corrupted_rls_block_payload_nre": [
+      -0.015333356940714693
+    ],
+    "corrupted_rls_diagonal_payload_nre": [
+      -0.015102325494742108
+    ],
+    "corrupted_rls_full_payload_nre": [
+      0.05399075307914636
+    ],
+    "corrupted_rls_sparse_eligibility_payload_nre": [
+      -0.015102325494742108
+    ],
+    "corrupted_sequential_rls_payload_nre": [
+      0.05399075307914636
+    ],
+    "corruption_oracle_recall_at_1": [
+      0.0
+    ],
+    "hamming_complete_recall_at_1": [
+      0.0
+    ],
+    "hamming_context_resolvable_recall_at_1": [
+      0.0
+    ],
+    "hamming_corrupted_recall_at_1": [
+      0.0
+    ],
+    "hamming_partial_recall_at_1": [
+      0.0
+    ],
+    "hamming_unseen_mask_recall_at_1": [
+      0.0
+    ],
+    "identifying_partial_batch_ridge_payload_nre": [
+      -0.018201536620663372
+    ],
+    "identifying_partial_kernel_ridge_payload_nre": [
+      -0.02516234936724443
+    ],
+    "identifying_partial_nlms_payload_nre": [
+      -0.017335660778225792
+    ],
+    "identifying_partial_rls_block_payload_nre": [
+      -0.043246501212078625
+    ],
+    "identifying_partial_rls_diagonal_payload_nre": [
+      -0.05025045488150892
+    ],
+    "identifying_partial_rls_full_payload_nre": [
+      -0.018201536620663483
+    ],
+    "identifying_partial_rls_sparse_eligibility_payload_nre": [
+      -0.0502504548815087
+    ],
+    "identifying_partial_sequential_rls_payload_nre": [
+      -0.018201536620663483
+    ],
+    "modern_hopfield_complete_recall_at_1": [
+      0.0
+    ],
+    "modern_hopfield_context_resolvable_recall_at_1": [
+      0.0
+    ],
+    "modern_hopfield_corrupted_recall_at_1": [
+      0.04166666666666663
+    ],
+    "modern_hopfield_partial_recall_at_1": [
+      0.0
+    ],
+    "modern_hopfield_unseen_mask_recall_at_1": [
+      0.0
+    ],
+    "representation_nn_complete_recall_at_1": [
+      0.0
+    ],
+    "representation_nn_context_resolvable_recall_at_1": [
+      0.0
+    ],
+    "representation_nn_corrupted_recall_at_1": [
+      0.04166666666666663
+    ],
+    "representation_nn_partial_recall_at_1": [
+      0.0
+    ],
+    "representation_nn_unseen_mask_recall_at_1": [
+      0.0
+    ],
+    "unseen_mask_batch_ridge_payload_nre": [
+      -0.03892609941774339
+    ],
+    "unseen_mask_kernel_ridge_payload_nre": [
+      -0.01194005455269842
+    ],
+    "unseen_mask_nlms_payload_nre": [
+      0.0023297113673699243
+    ],
+    "unseen_mask_rls_block_payload_nre": [
+      -0.04076412206416358
+    ],
+    "unseen_mask_rls_diagonal_payload_nre": [
+      -0.033959768111060495
+    ],
+    "unseen_mask_rls_full_payload_nre": [
+      -0.038926099417743276
+    ],
+    "unseen_mask_rls_sparse_eligibility_payload_nre": [
+      -0.033959768111060495
+    ],
+    "unseen_mask_sequential_rls_payload_nre": [
+      -0.03892609941774339
+    ]
+  },
+  "protocol_version": "v3-synthetic-11",
+  "recurrent_intervention_by_dg_mode": {
+    "False": {
+      "complete_rls_full_payload_nre": 0.05224066045447747,
+      "context_resolvable_rls_full_payload_nre": 0.17250631417539242,
+      "corrupted_rls_full_payload_nre": 0.38030996530418476,
+      "partial_rls_full_payload_nre": 0.16050288844671803,
+      "representation_nn_complete_recall_at_1": 1.0,
+      "representation_nn_context_resolvable_recall_at_1": 1.0,
+      "representation_nn_corrupted_recall_at_1": 1.0,
+      "representation_nn_partial_recall_at_1": 1.0,
+      "representation_nn_unseen_mask_recall_at_1": 1.0
+    },
+    "True": {
+      "complete_rls_full_payload_nre": 0.07360022825691909,
+      "context_resolvable_rls_full_payload_nre": 0.245922669646574,
+      "corrupted_rls_full_payload_nre": 0.3399256235082553,
+      "partial_rls_full_payload_nre": 0.16698339542373297,
+      "representation_nn_complete_recall_at_1": 1.0,
+      "representation_nn_context_resolvable_recall_at_1": 1.0,
+      "representation_nn_corrupted_recall_at_1": 0.9583333333333334,
+      "representation_nn_partial_recall_at_1": 1.0,
+      "representation_nn_unseen_mask_recall_at_1": 1.0
+    }
+  },
+  "resource_summary": {
+    "False": {
+      "ca3_state_completion_bytes_mean": 131072,
+      "direct_multiview_rls_bytes_mean": 36864,
+      "persistent_bytes_mean": 503848,
+      "updates_mean": 24,
+      "write_seconds_mean": 0.19660979897889774
+    },
+    "True": {
+      "ca3_state_completion_bytes_mean": 131072,
+      "direct_multiview_rls_bytes_mean": 36864,
+      "persistent_bytes_mean": 503851,
+      "updates_mean": 24,
+      "write_seconds_mean": 2.8384377710244735
+    }
+  },
+  "results_by_dg_mode": {
+    "False": {
+      "ca3_exact_complete_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "ca3_exact_context_resolvable_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "ca3_exact_corrupted_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "ca3_exact_partial_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "ca3_exact_unseen_mask_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "complete_acquisition_nre": {
+        "mean": 0.0019303425250312793,
+        "seed_values": [
+          0.0019303425250312793
+        ]
+      },
+      "complete_batch_ridge_payload_nre": {
+        "mean": 0.4065172807865236,
+        "seed_values": [
+          0.4065172807865236
+        ]
+      },
+      "complete_kernel_ridge_payload_nre": {
+        "mean": 0.2276093125845837,
+        "seed_values": [
+          0.2276093125845837
+        ]
+      },
+      "complete_nlms_payload_nre": {
+        "mean": 0.6548745470356012,
+        "seed_values": [
+          0.6548745470356012
+        ]
+      },
+      "complete_rls_block_payload_nre": {
+        "mean": 0.5776804646291749,
+        "seed_values": [
+          0.5776804646291749
+        ]
+      },
+      "complete_rls_diagonal_payload_nre": {
+        "mean": 0.6100330007865059,
+        "seed_values": [
+          0.6100330007865059
+        ]
+      },
+      "complete_rls_full_payload_nre": {
+        "mean": 0.40651728078652366,
+        "seed_values": [
+          0.40651728078652366
+        ]
+      },
+      "complete_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.6100330007865059,
+        "seed_values": [
+          0.6100330007865059
+        ]
+      },
+      "complete_sequential_rls_payload_nre": {
+        "mean": 0.40651728078652366,
+        "seed_values": [
+          0.40651728078652366
+        ]
+      },
+      "context_resolvable_batch_ridge_payload_nre": {
+        "mean": 0.43824375365863233,
+        "seed_values": [
+          0.43824375365863233
+        ]
+      },
+      "context_resolvable_kernel_ridge_payload_nre": {
+        "mean": 0.34740731409437814,
+        "seed_values": [
+          0.34740731409437814
+        ]
+      },
+      "context_resolvable_nlms_payload_nre": {
+        "mean": 0.645192393551014,
+        "seed_values": [
+          0.645192393551014
+        ]
+      },
+      "context_resolvable_rls_block_payload_nre": {
+        "mean": 0.5452263967165021,
+        "seed_values": [
+          0.5452263967165021
+        ]
+      },
+      "context_resolvable_rls_diagonal_payload_nre": {
+        "mean": 0.6146916852952193,
+        "seed_values": [
+          0.6146916852952193
+        ]
+      },
+      "context_resolvable_rls_full_payload_nre": {
+        "mean": 0.43824375365863244,
+        "seed_values": [
+          0.43824375365863244
+        ]
+      },
+      "context_resolvable_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.6146916852952191,
+        "seed_values": [
+          0.6146916852952191
+        ]
+      },
+      "context_resolvable_sequential_rls_payload_nre": {
+        "mean": 0.43824375365863244,
+        "seed_values": [
+          0.43824375365863244
+        ]
+      },
+      "corrupted_batch_ridge_payload_nre": {
+        "mean": 0.8039612256898417,
+        "seed_values": [
+          0.8039612256898417
+        ]
+      },
+      "corrupted_kernel_ridge_payload_nre": {
+        "mean": 0.6253460177299975,
+        "seed_values": [
+          0.6253460177299975
+        ]
+      },
+      "corrupted_nlms_payload_nre": {
+        "mean": 0.8299932841138307,
+        "seed_values": [
+          0.8299932841138307
+        ]
+      },
+      "corrupted_rls_block_payload_nre": {
+        "mean": 0.7998219105825966,
+        "seed_values": [
+          0.7998219105825966
+        ]
+      },
+      "corrupted_rls_diagonal_payload_nre": {
+        "mean": 0.8036738050313753,
+        "seed_values": [
+          0.8036738050313753
+        ]
+      },
+      "corrupted_rls_full_payload_nre": {
+        "mean": 0.8039612256898416,
+        "seed_values": [
+          0.8039612256898416
+        ]
+      },
+      "corrupted_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.8036738050313753,
+        "seed_values": [
+          0.8036738050313753
+        ]
+      },
+      "corrupted_sequential_rls_payload_nre": {
+        "mean": 0.8039612256898416,
+        "seed_values": [
+          0.8039612256898416
+        ]
+      },
+      "corruption_oracle_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_complete_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_context_resolvable_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_corrupted_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_partial_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_unseen_mask_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "identifying_partial_batch_ridge_payload_nre": {
+        "mean": 0.5146113970842907,
+        "seed_values": [
+          0.5146113970842907
+        ]
+      },
+      "identifying_partial_kernel_ridge_payload_nre": {
+        "mean": 0.3966381230652736,
+        "seed_values": [
+          0.3966381230652736
+        ]
+      },
+      "identifying_partial_nlms_payload_nre": {
+        "mean": 0.7258304273989727,
+        "seed_values": [
+          0.7258304273989727
+        ]
+      },
+      "identifying_partial_rls_block_payload_nre": {
+        "mean": 0.640311732787182,
+        "seed_values": [
+          0.640311732787182
+        ]
+      },
+      "identifying_partial_rls_diagonal_payload_nre": {
+        "mean": 0.6829279699190799,
+        "seed_values": [
+          0.6829279699190799
+        ]
+      },
+      "identifying_partial_rls_full_payload_nre": {
+        "mean": 0.5146113970842908,
+        "seed_values": [
+          0.5146113970842908
+        ]
+      },
+      "identifying_partial_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.6829279699190797,
+        "seed_values": [
+          0.6829279699190797
+        ]
+      },
+      "identifying_partial_sequential_rls_payload_nre": {
+        "mean": 0.5146113970842908,
+        "seed_values": [
+          0.5146113970842908
+        ]
+      },
+      "modern_hopfield_complete_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "modern_hopfield_context_resolvable_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "modern_hopfield_corrupted_recall_at_1": {
+        "mean": 0.8333333333333334,
+        "seed_values": [
+          0.8333333333333334
+        ]
+      },
+      "modern_hopfield_partial_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "modern_hopfield_unseen_mask_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "representation_nn_complete_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "representation_nn_context_resolvable_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "representation_nn_corrupted_recall_at_1": {
+        "mean": 0.8333333333333334,
+        "seed_values": [
+          0.8333333333333334
+        ]
+      },
+      "representation_nn_partial_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "representation_nn_unseen_mask_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "unseen_mask_batch_ridge_payload_nre": {
+        "mean": 0.619605025148652,
+        "seed_values": [
+          0.619605025148652
+        ]
+      },
+      "unseen_mask_kernel_ridge_payload_nre": {
+        "mean": 0.4561783013755047,
+        "seed_values": [
+          0.4561783013755047
+        ]
+      },
+      "unseen_mask_nlms_payload_nre": {
+        "mean": 0.737989119955976,
+        "seed_values": [
+          0.737989119955976
+        ]
+      },
+      "unseen_mask_rls_block_payload_nre": {
+        "mean": 0.6929497091854637,
+        "seed_values": [
+          0.6929497091854637
+        ]
+      },
+      "unseen_mask_rls_diagonal_payload_nre": {
+        "mean": 0.7061439583244501,
+        "seed_values": [
+          0.7061439583244501
+        ]
+      },
+      "unseen_mask_rls_full_payload_nre": {
+        "mean": 0.619605025148652,
+        "seed_values": [
+          0.619605025148652
+        ]
+      },
+      "unseen_mask_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.7061439583244501,
+        "seed_values": [
+          0.7061439583244501
+        ]
+      },
+      "unseen_mask_sequential_rls_payload_nre": {
+        "mean": 0.619605025148652,
+        "seed_values": [
+          0.619605025148652
+        ]
+      }
+    },
+    "True": {
+      "ca3_exact_complete_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "ca3_exact_context_resolvable_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "ca3_exact_corrupted_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "ca3_exact_partial_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "ca3_exact_unseen_mask_recall_at_1": {
+        "mean": 0.0,
+        "seed_values": [
+          0.0
+        ]
+      },
+      "complete_acquisition_nre": {
+        "mean": 0.0018400959166439835,
+        "seed_values": [
+          0.0018400959166439835
+        ]
+      },
+      "complete_batch_ridge_payload_nre": {
+        "mean": 0.356719566331086,
+        "seed_values": [
+          0.356719566331086
+        ]
+      },
+      "complete_kernel_ridge_payload_nre": {
+        "mean": 0.20104701554555873,
+        "seed_values": [
+          0.20104701554555873
+        ]
+      },
+      "complete_nlms_payload_nre": {
+        "mean": 0.6527550518363916,
+        "seed_values": [
+          0.6527550518363916
+        ]
+      },
+      "complete_rls_block_payload_nre": {
+        "mean": 0.5038604773439055,
+        "seed_values": [
+          0.5038604773439055
+        ]
+      },
+      "complete_rls_diagonal_payload_nre": {
+        "mean": 0.5458324161048681,
+        "seed_values": [
+          0.5458324161048681
+        ]
+      },
+      "complete_rls_full_payload_nre": {
+        "mean": 0.356719566331086,
+        "seed_values": [
+          0.356719566331086
+        ]
+      },
+      "complete_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.5458324161048681,
+        "seed_values": [
+          0.5458324161048681
+        ]
+      },
+      "complete_sequential_rls_payload_nre": {
+        "mean": 0.35671956633108604,
+        "seed_values": [
+          0.35671956633108604
+        ]
+      },
+      "context_resolvable_batch_ridge_payload_nre": {
+        "mean": 0.3591717261451672,
+        "seed_values": [
+          0.3591717261451672
+        ]
+      },
+      "context_resolvable_kernel_ridge_payload_nre": {
+        "mean": 0.3212415672620893,
+        "seed_values": [
+          0.3212415672620893
+        ]
+      },
+      "context_resolvable_nlms_payload_nre": {
+        "mean": 0.6771385814716586,
+        "seed_values": [
+          0.6771385814716586
+        ]
+      },
+      "context_resolvable_rls_block_payload_nre": {
+        "mean": 0.504211559002578,
+        "seed_values": [
+          0.504211559002578
+        ]
+      },
+      "context_resolvable_rls_diagonal_payload_nre": {
+        "mean": 0.5673938752885932,
+        "seed_values": [
+          0.5673938752885932
+        ]
+      },
+      "context_resolvable_rls_full_payload_nre": {
+        "mean": 0.3591717261451671,
+        "seed_values": [
+          0.3591717261451671
+        ]
+      },
+      "context_resolvable_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.5673938752885933,
+        "seed_values": [
+          0.5673938752885933
+        ]
+      },
+      "context_resolvable_sequential_rls_payload_nre": {
+        "mean": 0.3591717261451671,
+        "seed_values": [
+          0.3591717261451671
+        ]
+      },
+      "corrupted_batch_ridge_payload_nre": {
+        "mean": 0.8579519787689879,
+        "seed_values": [
+          0.8579519787689879
+        ]
+      },
+      "corrupted_kernel_ridge_payload_nre": {
+        "mean": 0.6506950539704381,
+        "seed_values": [
+          0.6506950539704381
+        ]
+      },
+      "corrupted_nlms_payload_nre": {
+        "mean": 0.8386410930301786,
+        "seed_values": [
+          0.8386410930301786
+        ]
+      },
+      "corrupted_rls_block_payload_nre": {
+        "mean": 0.7844885536418819,
+        "seed_values": [
+          0.7844885536418819
+        ]
+      },
+      "corrupted_rls_diagonal_payload_nre": {
+        "mean": 0.7885714795366332,
+        "seed_values": [
+          0.7885714795366332
+        ]
+      },
+      "corrupted_rls_full_payload_nre": {
+        "mean": 0.857951978768988,
+        "seed_values": [
+          0.857951978768988
+        ]
+      },
+      "corrupted_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.7885714795366332,
+        "seed_values": [
+          0.7885714795366332
+        ]
+      },
+      "corrupted_sequential_rls_payload_nre": {
+        "mean": 0.857951978768988,
+        "seed_values": [
+          0.857951978768988
+        ]
+      },
+      "corruption_oracle_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_complete_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_context_resolvable_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_corrupted_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_partial_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "hamming_unseen_mask_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "identifying_partial_batch_ridge_payload_nre": {
+        "mean": 0.49640986046362734,
+        "seed_values": [
+          0.49640986046362734
+        ]
+      },
+      "identifying_partial_kernel_ridge_payload_nre": {
+        "mean": 0.37147577369802914,
+        "seed_values": [
+          0.37147577369802914
+        ]
+      },
+      "identifying_partial_nlms_payload_nre": {
+        "mean": 0.708494766620747,
+        "seed_values": [
+          0.708494766620747
+        ]
+      },
+      "identifying_partial_rls_block_payload_nre": {
+        "mean": 0.5970652315751034,
+        "seed_values": [
+          0.5970652315751034
+        ]
+      },
+      "identifying_partial_rls_diagonal_payload_nre": {
+        "mean": 0.632677515037571,
+        "seed_values": [
+          0.632677515037571
+        ]
+      },
+      "identifying_partial_rls_full_payload_nre": {
+        "mean": 0.49640986046362734,
+        "seed_values": [
+          0.49640986046362734
+        ]
+      },
+      "identifying_partial_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.632677515037571,
+        "seed_values": [
+          0.632677515037571
+        ]
+      },
+      "identifying_partial_sequential_rls_payload_nre": {
+        "mean": 0.49640986046362734,
+        "seed_values": [
+          0.49640986046362734
+        ]
+      },
+      "modern_hopfield_complete_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "modern_hopfield_context_resolvable_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "modern_hopfield_corrupted_recall_at_1": {
+        "mean": 0.875,
+        "seed_values": [
+          0.875
+        ]
+      },
+      "modern_hopfield_partial_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "modern_hopfield_unseen_mask_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "representation_nn_complete_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "representation_nn_context_resolvable_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "representation_nn_corrupted_recall_at_1": {
+        "mean": 0.875,
+        "seed_values": [
+          0.875
+        ]
+      },
+      "representation_nn_partial_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "representation_nn_unseen_mask_recall_at_1": {
+        "mean": 1.0,
+        "seed_values": [
+          1.0
+        ]
+      },
+      "unseen_mask_batch_ridge_payload_nre": {
+        "mean": 0.5806789257309086,
+        "seed_values": [
+          0.5806789257309086
+        ]
+      },
+      "unseen_mask_kernel_ridge_payload_nre": {
+        "mean": 0.44423824682280627,
+        "seed_values": [
+          0.44423824682280627
+        ]
+      },
+      "unseen_mask_nlms_payload_nre": {
+        "mean": 0.740318831323346,
+        "seed_values": [
+          0.740318831323346
+        ]
+      },
+      "unseen_mask_rls_block_payload_nre": {
+        "mean": 0.6521855871213001,
+        "seed_values": [
+          0.6521855871213001
+        ]
+      },
+      "unseen_mask_rls_diagonal_payload_nre": {
+        "mean": 0.6721841902133896,
+        "seed_values": [
+          0.6721841902133896
+        ]
+      },
+      "unseen_mask_rls_full_payload_nre": {
+        "mean": 0.5806789257309087,
+        "seed_values": [
+          0.5806789257309087
+        ]
+      },
+      "unseen_mask_rls_sparse_eligibility_payload_nre": {
+        "mean": 0.6721841902133896,
+        "seed_values": [
+          0.6721841902133896
+        ]
+      },
+      "unseen_mask_sequential_rls_payload_nre": {
+        "mean": 0.5806789257309086,
+        "seed_values": [
+          0.5806789257309086
+        ]
+      }
+    }
+  },
+  "risk_and_resources_by_dg_mode": {
+    "False": {
+      "false_acceptance_by_negative_cohort": {
+        "ambiguous": 0.0,
+        "conflicting": 0.0,
+        "corrupted_unstored": 0.0,
+        "near_duplicate_unstored": 0.3333333333333333,
+        "partial_unstored": 0.0,
+        "unseen_mask_unstored": 0.0,
+        "valid_unstored": 0.0
+      },
+      "feedforward_gate_all_passed": true,
+      "identifying_decision_coverage_mean": 0.125,
+      "persistent_model_bytes_mean": 503848,
+      "write_seconds_mean": 0.19660979897889774
+    },
+    "True": {
+      "false_acceptance_by_negative_cohort": {
+        "ambiguous": 0.0,
+        "conflicting": 0.0,
+        "corrupted_unstored": 0.0,
+        "near_duplicate_unstored": 0.20833333333333334,
+        "partial_unstored": 0.0,
+        "unseen_mask_unstored": 0.0,
+        "valid_unstored": 0.0
+      },
+      "feedforward_gate_all_passed": true,
+      "identifying_decision_coverage_mean": 0.041666666666666664,
+      "persistent_model_bytes_mean": 503851,
+      "write_seconds_mean": 2.8384377710244735
+    }
+  },
+  "seeds": [
+    0
+  ],
+  "serialization_file_bytes": 46418,
+  "verification_calibration_by_dg_mode": {
+    "False": {
+      "accepted_positive_mean_nre": 0.4722751478966498,
+      "calibration_non_reject_all": 1,
+      "coverage_target_met": 0,
+      "false_acceptance_target_met": 1,
+      "identifying_coverage": 0.25510204081632654,
+      "negative_false_acceptance": 0.04827586206896552
+    },
+    "True": {
+      "accepted_positive_mean_nre": 0.4338399426378563,
+      "calibration_non_reject_all": 1,
+      "coverage_target_met": 0,
+      "false_acceptance_target_met": 1,
+      "identifying_coverage": 0.15306122448979592,
+      "negative_false_acceptance": 0.04827586206896552
+    }
+  },
+  "verification_evaluation_by_dg_mode": {
+    "False": {
+      "accepted_payload_nre": 0.4611949494945526,
+      "auprc_by_negative_cohort": {
+        "ambiguous": 1.0,
+        "conflicting": 0.9983333333333333,
+        "corrupted_unstored": 1.0,
+        "near_duplicate_unstored": 0.38746134848756913,
+        "partial_unstored": 1.0,
+        "unseen_mask_unstored": 1.0,
+        "valid_unstored": 1.0
+      },
+      "auroc_by_negative_cohort": {
+        "ambiguous": 1.0,
+        "conflicting": 0.9982638888888888,
+        "corrupted_unstored": 1.0,
+        "near_duplicate_unstored": 0.2951388888888889,
+        "partial_unstored": 1.0,
+        "unseen_mask_unstored": 1.0,
+        "valid_unstored": 1.0
+      },
+      "calibration_generalizes": 1,
+      "coverage_target_met": 0,
+      "false_acceptance_by_negative_cohort": {
+        "ambiguous": 0.0,
+        "conflicting": 0.0,
+        "corrupted_unstored": 0.0,
+        "near_duplicate_unstored": 0.3333333333333333,
+        "partial_unstored": 0.0,
+        "unseen_mask_unstored": 0.0,
+        "valid_unstored": 0.0
+      },
+      "false_acceptance_target_met": 0,
+      "identifying_coverage": 0.125,
+      "maximum_negative_false_acceptance": 0.3333333333333333,
+      "passes_non_reject_all": 1,
+      "risk_coverage_curves_by_seed": {
+        "0": [
+          {
+            "accepted_payload_nre": null,
+            "coverage": 0.0,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.0,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": null
+          },
+          {
+            "accepted_payload_nre": 0.2698348316805352,
+            "coverage": 0.041666666666666664,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.25,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": 0.04758229721909302
+          },
+          {
+            "accepted_payload_nre": 0.38111197069339553,
+            "coverage": 0.08333333333333333,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.3333333333333333,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": 0.01002959346736576
+          },
+          {
+            "accepted_payload_nre": 0.4611949494945526,
+            "coverage": 0.125,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.3333333333333333,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": 0.008716183301811564
+          },
+          {
+            "accepted_payload_nre": 0.37756745838742983,
+            "coverage": 0.16666666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.4583333333333333,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.015713095969819565
+          },
+          {
+            "accepted_payload_nre": 0.37382374028719995,
+            "coverage": 0.20833333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.5416666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.02671967876583148
+          },
+          {
+            "accepted_payload_nre": 0.4399230111714043,
+            "coverage": 0.25,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.5416666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.03298269335480919
+          },
+          {
+            "accepted_payload_nre": 0.4691277513560043,
+            "coverage": 0.2916666666666667,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.5416666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.03621945222438683
+          },
+          {
+            "accepted_payload_nre": 0.4623317514431306,
+            "coverage": 0.3333333333333333,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.5416666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.03817057498291809
+          },
+          {
+            "accepted_payload_nre": 0.47882200227612237,
+            "coverage": 0.375,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.625,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.04346054952220357
+          },
+          {
+            "accepted_payload_nre": 0.544088864407181,
+            "coverage": 0.4166666666666667,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.625,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.0472556551999459
+          },
+          {
+            "accepted_payload_nre": 0.5143782651989834,
+            "coverage": 0.4583333333333333,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.7083333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.05627429686093488
+          },
+          {
+            "accepted_payload_nre": 0.5121295316200832,
+            "coverage": 0.5,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.8333333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.07743646731929699
+          },
+          {
+            "accepted_payload_nre": 0.49694993710822843,
+            "coverage": 0.5416666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.8333333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.08371951977504966
+          },
+          {
+            "accepted_payload_nre": 0.4791761053664536,
+            "coverage": 0.5833333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.8333333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.08386785535924735
+          },
+          {
+            "accepted_payload_nre": 0.4857224257143866,
+            "coverage": 0.625,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.8333333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.0848998596631868
+          },
+          {
+            "accepted_payload_nre": 0.46710354368342644,
+            "coverage": 0.6666666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.8333333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.0967648543797156
+          },
+          {
+            "accepted_payload_nre": 0.4731145549055712,
+            "coverage": 0.7083333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.8333333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.1017872250875444
+          },
+          {
+            "accepted_payload_nre": 0.496549368048795,
+            "coverage": 0.75,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.875,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.11630042913467664
+          },
+          {
+            "accepted_payload_nre": 0.506455645039902,
+            "coverage": 0.7916666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.9166666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.12849510322576174
+          },
+          {
+            "accepted_payload_nre": 0.5028345025914812,
+            "coverage": 0.8333333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.9166666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.12857719313242938
+          },
+          {
+            "accepted_payload_nre": 0.4962961469032571,
+            "coverage": 0.875,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.9166666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.12990958565602023
+          },
+          {
+            "accepted_payload_nre": 0.5011870112766874,
+            "coverage": 0.9166666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.9166666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.13249087778486313
+          },
+          {
+            "accepted_payload_nre": 0.49910627606232516,
+            "coverage": 0.9583333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.9166666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.13722881697449407
+          },
+          {
+            "accepted_payload_nre": 0.5146113970842908,
+            "coverage": 1.0,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.041666666666666664,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.9583333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.14132450978324174
+          }
+        ]
+      }
+    },
+    "True": {
+      "accepted_payload_nre": 0.4809138738750883,
+      "auprc_by_negative_cohort": {
+        "ambiguous": 0.9947856280193236,
+        "conflicting": 0.961068996338471,
+        "corrupted_unstored": 1.0,
+        "near_duplicate_unstored": 0.4426991615921978,
+        "partial_unstored": 1.0,
+        "unseen_mask_unstored": 0.9983333333333333,
+        "valid_unstored": 1.0
+      },
+      "auroc_by_negative_cohort": {
+        "ambiguous": 0.875,
+        "conflicting": 0.9496527777777778,
+        "corrupted_unstored": 1.0,
+        "near_duplicate_unstored": 0.4236111111111111,
+        "partial_unstored": 1.0,
+        "unseen_mask_unstored": 0.9982638888888888,
+        "valid_unstored": 1.0
+      },
+      "calibration_generalizes": 1,
+      "coverage_target_met": 0,
+      "false_acceptance_by_negative_cohort": {
+        "ambiguous": 0.0,
+        "conflicting": 0.0,
+        "corrupted_unstored": 0.0,
+        "near_duplicate_unstored": 0.20833333333333334,
+        "partial_unstored": 0.0,
+        "unseen_mask_unstored": 0.0,
+        "valid_unstored": 0.0
+      },
+      "false_acceptance_target_met": 0,
+      "identifying_coverage": 0.041666666666666664,
+      "maximum_negative_false_acceptance": 0.20833333333333334,
+      "passes_non_reject_all": 1,
+      "risk_coverage_curves_by_seed": {
+        "0": [
+          {
+            "accepted_payload_nre": null,
+            "coverage": 0.0,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.0,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": null
+          },
+          {
+            "accepted_payload_nre": 0.4809138738750883,
+            "coverage": 0.041666666666666664,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.125,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": 0.06072214988546332
+          },
+          {
+            "accepted_payload_nre": 0.38779839792117793,
+            "coverage": 0.08333333333333333,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.25,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.0176811321255812
+          },
+          {
+            "accepted_payload_nre": 0.419296989129797,
+            "coverage": 0.125,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.2916666666666667,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.023556386024382592
+          },
+          {
+            "accepted_payload_nre": 0.4487744691807226,
+            "coverage": 0.16666666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.3333333333333333,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.031251029363430605
+          },
+          {
+            "accepted_payload_nre": 0.5481752500658547,
+            "coverage": 0.20833333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.3333333333333333,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.038872311218434485
+          },
+          {
+            "accepted_payload_nre": 0.5257383791442037,
+            "coverage": 0.25,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.3333333333333333,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.041618403969506
+          },
+          {
+            "accepted_payload_nre": 0.48804074395588737,
+            "coverage": 0.2916666666666667,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.375,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.04289966882872409
+          },
+          {
+            "accepted_payload_nre": 0.45486938765004803,
+            "coverage": 0.3333333333333333,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.4166666666666667,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.051834401711573
+          },
+          {
+            "accepted_payload_nre": 0.4701908681310504,
+            "coverage": 0.375,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.4166666666666667,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.062336760879089737
+          },
+          {
+            "accepted_payload_nre": 0.49903498371070576,
+            "coverage": 0.4166666666666667,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.4583333333333333,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.06977491911174288
+          },
+          {
+            "accepted_payload_nre": 0.4893457115714982,
+            "coverage": 0.4583333333333333,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.5833333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.09001243412498999
+          },
+          {
+            "accepted_payload_nre": 0.5072280928799333,
+            "coverage": 0.5,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.5833333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.09230153168819744
+          },
+          {
+            "accepted_payload_nre": 0.49335408739096365,
+            "coverage": 0.5416666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.625,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.09487583317682902
+          },
+          {
+            "accepted_payload_nre": 0.49810707595137266,
+            "coverage": 0.5833333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.625,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.09758235327112241
+          },
+          {
+            "accepted_payload_nre": 0.49921510268717406,
+            "coverage": 0.625,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.6666666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.10677415384958844
+          },
+          {
+            "accepted_payload_nre": 0.4810118334132835,
+            "coverage": 0.6666666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.75,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.11486575173815
+          },
+          {
+            "accepted_payload_nre": 0.47501335355998886,
+            "coverage": 0.7083333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.75,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.12297578056740549
+          },
+          {
+            "accepted_payload_nre": 0.4857928813163285,
+            "coverage": 0.75,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.7916666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.12475964265871786
+          },
+          {
+            "accepted_payload_nre": 0.4834947219869857,
+            "coverage": 0.7916666666666666,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.0,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.7916666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.1250180607180449
+          },
+          {
+            "accepted_payload_nre": 0.4785350233921011,
+            "coverage": 0.8333333333333334,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.041666666666666664,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.7916666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.13332323965020854
+          },
+          {
+            "accepted_payload_nre": 0.5094707703356604,
+            "coverage": 0.875,
+            "false_acceptance_ambiguous": 0.0,
+            "false_acceptance_conflicting": 0.08333333333333333,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.7916666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.15179488004687947
+          },
+          {
+            "accepted_payload_nre": 0.5090255973910991,
+            "coverage": 0.9166666666666666,
+            "false_acceptance_ambiguous": 1.0,
+            "false_acceptance_conflicting": 0.20833333333333334,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.875,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.190625266168502
+          },
+          {
+            "accepted_payload_nre": 0.5011293436626795,
+            "coverage": 0.9583333333333334,
+            "false_acceptance_ambiguous": 1.0,
+            "false_acceptance_conflicting": 0.375,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.9166666666666666,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.0,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.21919888964878043
+          },
+          {
+            "accepted_payload_nre": 0.49640986046362734,
+            "coverage": 1.0,
+            "false_acceptance_ambiguous": 1.0,
+            "false_acceptance_conflicting": 0.5,
+            "false_acceptance_corrupted_unstored": 0.0,
+            "false_acceptance_near_duplicate_unstored": 0.9583333333333334,
+            "false_acceptance_partial_unstored": 0.0,
+            "false_acceptance_unseen_mask_unstored": 0.041666666666666664,
+            "false_acceptance_valid_unstored": 0.0,
+            "threshold": -0.23921452282827038
+          }
+        ]
+      }
+    }
+  }
+}

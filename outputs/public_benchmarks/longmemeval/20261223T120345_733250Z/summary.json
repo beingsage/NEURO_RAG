@@ -1,0 +1,4881 @@
+{
+  "absolute_confidence_intervals": {
+    "bm25": {
+      "mrr": [
+        0.68,
+        1.0
+      ],
+      "precision_at_1": [
+        0.5,
+        1.0
+      ],
+      "precision_at_10": [
+        0.12000000000000002,
+        0.18
+      ],
+      "precision_at_5": [
+        0.24000000000000005,
+        0.36
+      ],
+      "recall_at_1": [
+        0.33333333333333337,
+        0.8
+      ],
+      "recall_at_10": [
+        0.8999999999999998,
+        1.0
+      ],
+      "recall_at_5": [
+        0.8999999999999998,
+        1.0
+      ],
+      "retrieval_accuracy": [
+        0.5,
+        1.0
+      ]
+    },
+    "dense_vector_rag": {
+      "mrr": [
+        0.18530089690003482,
+        0.6116856060606057
+      ],
+      "precision_at_1": [
+        0.0,
+        0.5
+      ],
+      "precision_at_10": [
+        0.05,
+        0.13000000000000003
+      ],
+      "precision_at_5": [
+        0.08,
+        0.26
+      ],
+      "recall_at_1": [
+        0.0,
+        0.25
+      ],
+      "recall_at_10": [
+        0.35,
+        0.9
+      ],
+      "recall_at_5": [
+        0.25,
+        0.85
+      ],
+      "retrieval_accuracy": [
+        0.0,
+        0.5
+      ]
+    }
+  },
+  "evidence_status": {
+    "full_split_required": true,
+    "minimum_candidate_count": 0,
+    "minimum_independent_cluster_count": 10,
+    "minimum_query_count": 100,
+    "minimum_seed_count": 3,
+    "requires_public_dataset": true,
+    "status": "insufficient_for_strong_claims",
+    "task": "LongMemEval-S-cleaned",
+    "warnings": [
+      "Seed coverage below review threshold: 2 < 3.",
+      "Evaluated query count below review threshold: 10 < 100.",
+      "The full official evaluation split was not confirmed for this run.",
+      "Method reproductions are still weak or approximate controls: dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval."
+    ],
+    "weak_method_names": [
+      "dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval"
+    ]
+  },
+  "metadata": {
+    "abstention_question_count": 30,
+    "answerable_query_count": 10,
+    "available_answerable_query_count": 470,
+    "ca3_neuron_backend": "python",
+    "candidate_unit": "all user and assistant turns concatenated per official history session, with session date",
+    "code_revision": "2739c98",
+    "corruption_scope": "spiking and spiking-hybrid adapters only; lexical controls receive unchanged cues",
+    "dataset": "LongMemEval-S-cleaned",
+    "dataset_repository": "https://github.com/xiaowu0162/LongMemEval",
+    "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "dataset_source": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json",
+    "dataset_version": "official cleaned LongMemEval-S artifact; checksum recorded per run",
+    "evaluated_fraction": 0.02127659574468085,
+    "evaluation_source_sha256": "42afb22901c2df9edebf8f74743ce830785bcdf1c73a377f38ecb936503164e9",
+    "evidence_status": {
+      "full_split_required": true,
+      "minimum_candidate_count": 0,
+      "minimum_independent_cluster_count": 10,
+      "minimum_query_count": 100,
+      "minimum_seed_count": 3,
+      "requires_public_dataset": true,
+      "status": "insufficient_for_strong_claims",
+      "task": "LongMemEval-S-cleaned",
+      "warnings": [
+        "Seed coverage below review threshold: 2 < 3.",
+        "Evaluated query count below review threshold: 10 < 100.",
+        "The full official evaluation split was not confirmed for this run.",
+        "Method reproductions are still weak or approximate controls: dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval."
+      ],
+      "weak_method_names": [
+        "dense_vector_rag:lexical_control|unigram_cosine_not_neural_dense_retrieval"
+      ]
+    },
+    "full_split_evaluated": false,
+    "independent_cluster_count": 10,
+    "method_representations": {
+      "bm25": "BM25 over the same timestamped session text",
+      "dense_vector_rag": "exact cosine over unigram-count candidate vectors",
+      "semantic_vector_rag": "exact cosine over frozen sentence-transformers/all-MiniLM-L6-v2 embeddings at revision c21050a7ef692090620a6d037dd736908f9c7cf6"
+    },
+    "method_reproductions": {
+      "bm25": {
+        "approximation_status": "paper_standard",
+        "evidence_grade": "strong_standard_baseline",
+        "protocol": "Okapi BM25 over the shared candidate text; k1=1.5, b=0.75, Robertson-Sparck Jones IDF",
+        "reference": "https://doi.org/10.1561/1500000019",
+        "reproduction_status": "standard_baseline"
+      },
+      "dense_vector_rag": {
+        "approximation_status": "unigram_cosine_not_neural_dense_retrieval",
+        "evidence_grade": "weak_control",
+        "protocol": "exact cosine over unigram-count vectors; no learned dense encoder, ANN index, or RAG generation",
+        "reference": null,
+        "reproduction_status": "lexical_control"
+      }
+    },
+    "methods": [
+      "bm25",
+      "dense_vector_rag"
+    ],
+    "neural_retrieval_corruption": {
+      "input_spike_dropout": 0.0,
+      "input_spike_jitter_ms": 0.0,
+      "input_value_noise_std": 0.0,
+      "noise_seed": 0
+    },
+    "paper": "Wu et al., ICLR 2025, LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+    "query_count": 10,
+    "query_limit": 10,
+    "reader_context_includes_abstention_questions": false,
+    "reader_context_query_count": 0,
+    "reader_context_seed_policy": null,
+    "reader_context_top_k": 0,
+    "reader_contexts_exported": false,
+    "relevance_protocol": "answer_session_ids map to candidate session IDs; abstention questions are excluded from retrieval metrics per official protocol; gold answer text is withheld",
+    "repeated_session_id_entries": 13,
+    "seeds": [
+      0,
+      1
+    ],
+    "source_question_count": 500
+  },
+  "results": {
+    "bm25": [
+      {
+        "aggregate": {
+          "answerable_query_count": 10,
+          "candidate_readout_count": null,
+          "candidate_readout_fraction": null,
+          "false_retrieval_rate": 0.2,
+          "fit_seconds": 0.43473659898882033,
+          "latency_ms": 0.5936569006735226,
+          "mrr": 0.8699999999999999,
+          "precision_at_1": 0.8,
+          "precision_at_10": 0.15,
+          "precision_at_5": 0.3,
+          "query_count": 10,
+          "query_preparation_seconds": 1.492099545430392e-05,
+          "recall_at_1": 0.5833333333333333,
+          "recall_at_10": 0.9666666666666666,
+          "recall_at_5": 0.9666666666666666,
+          "retrieval_accuracy": 0.8,
+          "top1_accuracy": 0.8,
+          "unanswerable_query_count": 0
+        },
+        "method": "bm25",
+        "query_results": [
+          {
+            "answerable": true,
+            "candidate_count": 53,
+            "category": "single-session-user",
+            "evidence_episode_ids": [
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 5,
+            "latency_ms": 0.5507659989234526,
+            "mrr": 0.2,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "e47becba",
+            "query_text": "What degree did I graduate with?",
+            "query_type": "single-session-user",
+            "rank": 5.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "e47becba:session_22:2ae4f277_2",
+                "relevant": false,
+                "score": 9.365067458180343
+              },
+              {
+                "episode_id": "e47becba:session_48:02bd2b90_3",
+                "relevant": false,
+                "score": 8.51551170084143
+              },
+              {
+                "episode_id": "e47becba:session_20:sharegpt_UnjngE7_65",
+                "relevant": false,
+                "score": 6.785456588580191
+              },
+              {
+                "episode_id": "e47becba:session_19:3418b277_3",
+                "relevant": false,
+                "score": 6.3009183926620675
+              },
+              {
+                "episode_id": "e47becba:session_51:answer_280352e9",
+                "relevant": true,
+                "score": 5.9617945073559575
+              },
+              {
+                "episode_id": "e47becba:session_23:sharegpt_jVow2vn_0",
+                "relevant": false,
+                "score": 5.862290767098756
+              },
+              {
+                "episode_id": "e47becba:session_5:f6859b48_2",
+                "relevant": false,
+                "score": 5.315760985662504
+              },
+              {
+                "episode_id": "e47becba:session_49:e27891d3_2",
+                "relevant": false,
+                "score": 4.993380358627326
+              },
+              {
+                "episode_id": "e47becba:session_52:84503ce4_1",
+                "relevant": false,
+                "score": 4.795577999287552
+              },
+              {
+                "episode_id": "e47becba:session_6:52c34859_1",
+                "relevant": false,
+                "score": 4.689235442342222
+              }
+            ],
+            "ranked_top_5": [
+              22,
+              48,
+              20,
+              19,
+              51
+            ],
+            "ranked_top_5_episode_ids": [
+              "e47becba:session_22:2ae4f277_2",
+              "e47becba:session_48:02bd2b90_3",
+              "e47becba:session_20:sharegpt_UnjngE7_65",
+              "e47becba:session_19:3418b277_3",
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "e47becba",
+            "target_episode_ids": [
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "target_indices": [
+              51
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "e47becba:session_51:answer_280352e9",
+                "rank": 5
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 48,
+            "category": "single-session-user",
+            "evidence_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.5984790004731622,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "8e9d538c",
+            "query_text": "How many skeins of worsted weight yarn did I find in my stash?",
+            "query_type": "single-session-user",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "8e9d538c:session_34:answer_7bdcbd23",
+                "relevant": true,
+                "score": 37.437032818719146
+              },
+              {
+                "episode_id": "8e9d538c:session_24:sharegpt_KtWBRv1_4",
+                "relevant": false,
+                "score": 17.113279308130135
+              },
+              {
+                "episode_id": "8e9d538c:session_38:ultrachat_26072",
+                "relevant": false,
+                "score": 9.458877658872774
+              },
+              {
+                "episode_id": "8e9d538c:session_16:sharegpt_YeoNsEt_17",
+                "relevant": false,
+                "score": 8.40265532050872
+              },
+              {
+                "episode_id": "8e9d538c:session_21:85b18ab2",
+                "relevant": false,
+                "score": 7.716736189593227
+              },
+              {
+                "episode_id": "8e9d538c:session_13:a200b713_4",
+                "relevant": false,
+                "score": 7.405334344921999
+              },
+              {
+                "episode_id": "8e9d538c:session_36:3cdad629_1",
+                "relevant": false,
+                "score": 6.927958868883396
+              },
+              {
+                "episode_id": "8e9d538c:session_33:2deed26f",
+                "relevant": false,
+                "score": 6.905813540525033
+              },
+              {
+                "episode_id": "8e9d538c:session_45:ultrachat_549592",
+                "relevant": false,
+                "score": 6.771983411113543
+              },
+              {
+                "episode_id": "8e9d538c:session_29:ultrachat_232141",
+                "relevant": false,
+                "score": 6.432542714596758
+              }
+            ],
+            "ranked_top_5": [
+              34,
+              24,
+              38,
+              16,
+              21
+            ],
+            "ranked_top_5_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23",
+              "8e9d538c:session_24:sharegpt_KtWBRv1_4",
+              "8e9d538c:session_38:ultrachat_26072",
+              "8e9d538c:session_16:sharegpt_YeoNsEt_17",
+              "8e9d538c:session_21:85b18ab2"
+            ],
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 1.0,
+            "source_id": "8e9d538c",
+            "target_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23"
+            ],
+            "target_indices": [
+              34
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "8e9d538c:session_34:answer_7bdcbd23",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "a9f6b44c:session_13:answer_cc021f81_2",
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_35:answer_cc021f81_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.5119640009070281,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "a9f6b44c",
+            "query_text": "How many bikes did I service or plan to service in March?",
+            "query_type": "multi-session",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "a9f6b44c:session_17:answer_cc021f81_3",
+                "relevant": true,
+                "score": 11.303889123648394
+              },
+              {
+                "episode_id": "a9f6b44c:session_0:837f258b",
+                "relevant": false,
+                "score": 10.938919856493412
+              },
+              {
+                "episode_id": "a9f6b44c:session_35:answer_cc021f81_1",
+                "relevant": true,
+                "score": 8.683817951093143
+              },
+              {
+                "episode_id": "a9f6b44c:session_26:4e1059f9",
+                "relevant": false,
+                "score": 7.5202314003691875
+              },
+              {
+                "episode_id": "a9f6b44c:session_14:ec830058_1",
+                "relevant": false,
+                "score": 7.06980588336004
+              },
+              {
+                "episode_id": "a9f6b44c:session_32:b7e36cc5_2",
+                "relevant": false,
+                "score": 6.230307509919048
+              },
+              {
+                "episode_id": "a9f6b44c:session_43:aa3406a3_1",
+                "relevant": false,
+                "score": 5.9479214301423475
+              },
+              {
+                "episode_id": "a9f6b44c:session_23:ultrachat_279504",
+                "relevant": false,
+                "score": 5.588119574600093
+              },
+              {
+                "episode_id": "a9f6b44c:session_31:sharegpt_AqgYTct_0",
+                "relevant": false,
+                "score": 5.374743934045964
+              },
+              {
+                "episode_id": "a9f6b44c:session_44:d4ee4710",
+                "relevant": false,
+                "score": 5.065022465501671
+              }
+            ],
+            "ranked_top_5": [
+              17,
+              0,
+              35,
+              26,
+              14
+            ],
+            "ranked_top_5_episode_ids": [
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_0:837f258b",
+              "a9f6b44c:session_35:answer_cc021f81_1",
+              "a9f6b44c:session_26:4e1059f9",
+              "a9f6b44c:session_14:ec830058_1"
+            ],
+            "recall_at_1": 0.3333333333333333,
+            "recall_at_10": 0.6666666666666666,
+            "recall_at_5": 0.6666666666666666,
+            "relevant_count": 3,
+            "retrieval_accuracy": 1.0,
+            "source_id": "a9f6b44c",
+            "target_episode_ids": [
+              "a9f6b44c:session_13:answer_cc021f81_2",
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_35:answer_cc021f81_1"
+            ],
+            "target_indices": [
+              13,
+              17,
+              35
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "a9f6b44c:session_13:answer_cc021f81_2",
+                "rank": 26
+              },
+              {
+                "episode_id": "a9f6b44c:session_17:answer_cc021f81_3",
+                "rank": 1
+              },
+              {
+                "episode_id": "a9f6b44c:session_35:answer_cc021f81_1",
+                "rank": 3
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 51,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.5078489994048141,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "9aaed6a3",
+            "query_text": "How much cashback did I earn at SaveMart last Thursday?",
+            "query_type": "multi-session",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "9aaed6a3:session_10:answer_353d3c6d_2",
+                "relevant": true,
+                "score": 25.266946626933272
+              },
+              {
+                "episode_id": "9aaed6a3:session_15:answer_353d3c6d_1",
+                "relevant": true,
+                "score": 20.66906432105099
+              },
+              {
+                "episode_id": "9aaed6a3:session_28:c846422a_1",
+                "relevant": false,
+                "score": 19.184701574437202
+              },
+              {
+                "episode_id": "9aaed6a3:session_17:c95f2a09_2",
+                "relevant": false,
+                "score": 10.217322027941877
+              },
+              {
+                "episode_id": "9aaed6a3:session_50:ultrachat_552995",
+                "relevant": false,
+                "score": 7.617266910115374
+              },
+              {
+                "episode_id": "9aaed6a3:session_47:sharegpt_3vbo1lF_0",
+                "relevant": false,
+                "score": 7.355360875457319
+              },
+              {
+                "episode_id": "9aaed6a3:session_49:2e89bd03_1",
+                "relevant": false,
+                "score": 7.1940405985533395
+              },
+              {
+                "episode_id": "9aaed6a3:session_45:1bf761b8_2",
+                "relevant": false,
+                "score": 7.120625835061315
+              },
+              {
+                "episode_id": "9aaed6a3:session_42:3f9f66f1_1",
+                "relevant": false,
+                "score": 7.008293070071422
+              },
+              {
+                "episode_id": "9aaed6a3:session_1:sharegpt_HdWyKUy_0",
+                "relevant": false,
+                "score": 6.690388909512148
+              }
+            ],
+            "ranked_top_5": [
+              10,
+              15,
+              28,
+              17,
+              50
+            ],
+            "ranked_top_5_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1",
+              "9aaed6a3:session_28:c846422a_1",
+              "9aaed6a3:session_17:c95f2a09_2",
+              "9aaed6a3:session_50:ultrachat_552995"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "9aaed6a3",
+            "target_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1"
+            ],
+            "target_indices": [
+              10,
+              15
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "9aaed6a3:session_10:answer_353d3c6d_2",
+                "rank": 1
+              },
+              {
+                "episode_id": "9aaed6a3:session_15:answer_353d3c6d_1",
+                "rank": 2
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 49,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 2,
+            "latency_ms": 0.6335050020425115,
+            "mrr": 0.5,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "a346bb18",
+            "query_text": "How many minutes did I exceed my target time by in the marathon?",
+            "query_type": "multi-session",
+            "rank": 2.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "a346bb18:session_48:771ba1d5",
+                "relevant": false,
+                "score": 15.07582202236334
+              },
+              {
+                "episode_id": "a346bb18:session_1:answer_4934b2d7_2",
+                "relevant": true,
+                "score": 14.849929439506326
+              },
+              {
+                "episode_id": "a346bb18:session_23:answer_4934b2d7_1",
+                "relevant": true,
+                "score": 11.183368489728258
+              },
+              {
+                "episode_id": "a346bb18:session_9:5726dc37_2",
+                "relevant": false,
+                "score": 10.421625295506592
+              },
+              {
+                "episode_id": "a346bb18:session_13:89c7a48a_1",
+                "relevant": false,
+                "score": 9.690166724325113
+              },
+              {
+                "episode_id": "a346bb18:session_14:84fb50bb_1",
+                "relevant": false,
+                "score": 9.425434309622558
+              },
+              {
+                "episode_id": "a346bb18:session_4:2655efcc_1",
+                "relevant": false,
+                "score": 8.832278979396543
+              },
+              {
+                "episode_id": "a346bb18:session_36:sharegpt_cYNuFCK_50",
+                "relevant": false,
+                "score": 8.712389502405703
+              },
+              {
+                "episode_id": "a346bb18:session_38:fd5448f0",
+                "relevant": false,
+                "score": 8.68521057766421
+              },
+              {
+                "episode_id": "a346bb18:session_34:f2caee6b",
+                "relevant": false,
+                "score": 8.489877650919134
+              }
+            ],
+            "ranked_top_5": [
+              48,
+              1,
+              23,
+              9,
+              13
+            ],
+            "ranked_top_5_episode_ids": [
+              "a346bb18:session_48:771ba1d5",
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1",
+              "a346bb18:session_9:5726dc37_2",
+              "a346bb18:session_13:89c7a48a_1"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 0.0,
+            "source_id": "a346bb18",
+            "target_episode_ids": [
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1"
+            ],
+            "target_indices": [
+              1,
+              23
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "a346bb18:session_1:answer_4934b2d7_2",
+                "rank": 2
+              },
+              {
+                "episode_id": "a346bb18:session_23:answer_4934b2d7_1",
+                "rank": 3
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 47,
+            "category": "temporal-reasoning",
+            "evidence_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.46496900176862255,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "gpt4_7ddcf75f",
+            "query_text": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+            "query_type": "temporal-reasoning",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+                "relevant": true,
+                "score": 31.6147791859667
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_22:07e6a3bd_1",
+                "relevant": false,
+                "score": 12.994780149336231
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_42:sharegpt_ZUxBndS_26",
+                "relevant": false,
+                "score": 12.223908509055146
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_5:8c652eb0_2",
+                "relevant": false,
+                "score": 11.565331843299315
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_0:33b0b0ed_1",
+                "relevant": false,
+                "score": 10.02175110164988
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_25:sharegpt_8t7Ps1S_5",
+                "relevant": false,
+                "score": 9.921268566145208
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_32:01d4b26b_1",
+                "relevant": false,
+                "score": 9.814701511783676
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_17:4fb01417_2",
+                "relevant": false,
+                "score": 8.365599836116472
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_29:e2f70c45_1",
+                "relevant": false,
+                "score": 8.270730992238898
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_36:8428cf37",
+                "relevant": false,
+                "score": 8.199402800646304
+              }
+            ],
+            "ranked_top_5": [
+              13,
+              22,
+              42,
+              5,
+              0
+            ],
+            "ranked_top_5_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+              "gpt4_7ddcf75f:session_22:07e6a3bd_1",
+              "gpt4_7ddcf75f:session_42:sharegpt_ZUxBndS_26",
+              "gpt4_7ddcf75f:session_5:8c652eb0_2",
+              "gpt4_7ddcf75f:session_0:33b0b0ed_1"
+            ],
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 1.0,
+            "source_id": "gpt4_7ddcf75f",
+            "target_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1"
+            ],
+            "target_indices": [
+              13
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "temporal-reasoning",
+            "evidence_episode_ids": [
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_40:answer_cf425855_2"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.587464001000626,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "e4e14d04",
+            "query_text": "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?",
+            "query_type": "temporal-reasoning",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "e4e14d04:session_40:answer_cf425855_2",
+                "relevant": true,
+                "score": 23.30118428942019
+              },
+              {
+                "episode_id": "e4e14d04:session_11:answer_cf425855_1",
+                "relevant": true,
+                "score": 16.838365788566453
+              },
+              {
+                "episode_id": "e4e14d04:session_6:5944b36a_1",
+                "relevant": false,
+                "score": 9.743731788299078
+              },
+              {
+                "episode_id": "e4e14d04:session_33:f8de4e92_2",
+                "relevant": false,
+                "score": 9.594054461122996
+              },
+              {
+                "episode_id": "e4e14d04:session_37:6a1a317d",
+                "relevant": false,
+                "score": 8.574514779786025
+              },
+              {
+                "episode_id": "e4e14d04:session_14:ffc627f2",
+                "relevant": false,
+                "score": 8.441384183527285
+              },
+              {
+                "episode_id": "e4e14d04:session_10:ultrachat_325291",
+                "relevant": false,
+                "score": 7.684440259492931
+              },
+              {
+                "episode_id": "e4e14d04:session_25:ultrachat_19504",
+                "relevant": false,
+                "score": 7.574405665270882
+              },
+              {
+                "episode_id": "e4e14d04:session_7:a92165a5",
+                "relevant": false,
+                "score": 7.01692056947044
+              },
+              {
+                "episode_id": "e4e14d04:session_4:sharegpt_kjcbRB1_0",
+                "relevant": false,
+                "score": 6.85918761432501
+              }
+            ],
+            "ranked_top_5": [
+              40,
+              11,
+              6,
+              33,
+              37
+            ],
+            "ranked_top_5_episode_ids": [
+              "e4e14d04:session_40:answer_cf425855_2",
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_6:5944b36a_1",
+              "e4e14d04:session_33:f8de4e92_2",
+              "e4e14d04:session_37:6a1a317d"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "e4e14d04",
+            "target_episode_ids": [
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_40:answer_cf425855_2"
+            ],
+            "target_indices": [
+              11,
+              40
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "e4e14d04:session_11:answer_cf425855_1",
+                "rank": 2
+              },
+              {
+                "episode_id": "e4e14d04:session_40:answer_cf425855_2",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 49,
+            "category": "knowledge-update",
+            "evidence_episode_ids": [
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_7:answer_b0f3dfff_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.5492050004249904,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "5a4f22c0",
+            "query_text": "What company is Rachel, an old colleague from my previous company, currently working at?",
+            "query_type": "knowledge-update",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "5a4f22c0:session_7:answer_b0f3dfff_1",
+                "relevant": true,
+                "score": 30.120119661434646
+              },
+              {
+                "episode_id": "5a4f22c0:session_40:answer_b0f3dfff_2",
+                "relevant": true,
+                "score": 21.708245123715972
+              },
+              {
+                "episode_id": "5a4f22c0:session_37:dba97bb1_3",
+                "relevant": false,
+                "score": 10.472408364464227
+              },
+              {
+                "episode_id": "5a4f22c0:session_22:007e7d81_2",
+                "relevant": false,
+                "score": 10.267038332878384
+              },
+              {
+                "episode_id": "5a4f22c0:session_16:a946dbf5_2",
+                "relevant": false,
+                "score": 9.622920862243687
+              },
+              {
+                "episode_id": "5a4f22c0:session_14:9ac77ac9_1",
+                "relevant": false,
+                "score": 9.182289790075735
+              },
+              {
+                "episode_id": "5a4f22c0:session_26:af778ece_1",
+                "relevant": false,
+                "score": 8.95402688525472
+              },
+              {
+                "episode_id": "5a4f22c0:session_5:ultrachat_208478",
+                "relevant": false,
+                "score": 8.852511985875665
+              },
+              {
+                "episode_id": "5a4f22c0:session_15:sharegpt_IMtsj65_0",
+                "relevant": false,
+                "score": 8.756110252029735
+              },
+              {
+                "episode_id": "5a4f22c0:session_45:1813a791",
+                "relevant": false,
+                "score": 8.64100948147091
+              }
+            ],
+            "ranked_top_5": [
+              7,
+              40,
+              37,
+              22,
+              16
+            ],
+            "ranked_top_5_episode_ids": [
+              "5a4f22c0:session_7:answer_b0f3dfff_1",
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_37:dba97bb1_3",
+              "5a4f22c0:session_22:007e7d81_2",
+              "5a4f22c0:session_16:a946dbf5_2"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "5a4f22c0",
+            "target_episode_ids": [
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_7:answer_b0f3dfff_1"
+            ],
+            "target_indices": [
+              40,
+              7
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "5a4f22c0:session_40:answer_b0f3dfff_2",
+                "rank": 2
+              },
+              {
+                "episode_id": "5a4f22c0:session_7:answer_b0f3dfff_1",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "single-session-assistant",
+            "evidence_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.7219319995783735,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "89527b6b",
+            "query_text": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+            "query_type": "single-session-assistant",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+                "relevant": true,
+                "score": 48.50752222450994
+              },
+              {
+                "episode_id": "89527b6b:session_41:51c262b6_2",
+                "relevant": false,
+                "score": 16.533240207849712
+              },
+              {
+                "episode_id": "89527b6b:session_14:ultrachat_117600",
+                "relevant": false,
+                "score": 16.36972775728573
+              },
+              {
+                "episode_id": "89527b6b:session_7:9fa1d135_1",
+                "relevant": false,
+                "score": 13.93850102338599
+              },
+              {
+                "episode_id": "89527b6b:session_39:sharegpt_M9T66Xd_5",
+                "relevant": false,
+                "score": 12.753894230743644
+              },
+              {
+                "episode_id": "89527b6b:session_5:4b637e89_1",
+                "relevant": false,
+                "score": 12.707021911977293
+              },
+              {
+                "episode_id": "89527b6b:session_2:765ce8a7_3",
+                "relevant": false,
+                "score": 12.42675262599562
+              },
+              {
+                "episode_id": "89527b6b:session_18:bcdb3847",
+                "relevant": false,
+                "score": 11.228600855697914
+              },
+              {
+                "episode_id": "89527b6b:session_34:9c722816",
+                "relevant": false,
+                "score": 10.651433475654436
+              },
+              {
+                "episode_id": "89527b6b:session_15:00cbfcfd",
+                "relevant": false,
+                "score": 10.435740829877703
+              }
+            ],
+            "ranked_top_5": [
+              16,
+              41,
+              14,
+              7,
+              39
+            ],
+            "ranked_top_5_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+              "89527b6b:session_41:51c262b6_2",
+              "89527b6b:session_14:ultrachat_117600",
+              "89527b6b:session_7:9fa1d135_1",
+              "89527b6b:session_39:sharegpt_M9T66Xd_5"
+            ],
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 1.0,
+            "source_id": "89527b6b",
+            "target_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "target_indices": [
+              16
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 50,
+            "category": "single-session-assistant",
+            "evidence_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.8104360022116452,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "778164c6",
+            "query_text": "I was looking back at our previous conversation about Caribbean dishes and I was wondering, what was the name of that Jamaican dish you recommended I try with snapper that has fruit in it?",
+            "query_type": "single-session-assistant",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "778164c6:session_47:answer_ultrachat_399000",
+                "relevant": true,
+                "score": 47.821995931935504
+              },
+              {
+                "episode_id": "778164c6:session_22:sharegpt_ki9IVDq_6",
+                "relevant": false,
+                "score": 19.76722748147128
+              },
+              {
+                "episode_id": "778164c6:session_24:sharegpt_CyJ3dal_43",
+                "relevant": false,
+                "score": 19.1519051669672
+              },
+              {
+                "episode_id": "778164c6:session_39:e42d0467_1",
+                "relevant": false,
+                "score": 19.107966403883356
+              },
+              {
+                "episode_id": "778164c6:session_15:ultrachat_144598",
+                "relevant": false,
+                "score": 18.023066459474002
+              },
+              {
+                "episode_id": "778164c6:session_2:490bb46d_1",
+                "relevant": false,
+                "score": 16.590176942727325
+              },
+              {
+                "episode_id": "778164c6:session_21:ultrachat_346016",
+                "relevant": false,
+                "score": 15.925665528008498
+              },
+              {
+                "episode_id": "778164c6:session_33:483ddd90",
+                "relevant": false,
+                "score": 15.711646016610858
+              },
+              {
+                "episode_id": "778164c6:session_46:35201d43",
+                "relevant": false,
+                "score": 13.84463068021942
+              },
+              {
+                "episode_id": "778164c6:session_9:05b551b6",
+                "relevant": false,
+                "score": 11.256668558739547
+              }
+            ],
+            "ranked_top_5": [
+              47,
+              22,
+              24,
+              39,
+              15
+            ],
+            "ranked_top_5_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000",
+              "778164c6:session_22:sharegpt_ki9IVDq_6",
+              "778164c6:session_24:sharegpt_CyJ3dal_43",
+              "778164c6:session_39:e42d0467_1",
+              "778164c6:session_15:ultrachat_144598"
+            ],
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 1.0,
+            "source_id": "778164c6",
+            "target_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000"
+            ],
+            "target_indices": [
+              47
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "778164c6:session_47:answer_ultrachat_399000",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          }
+        ],
+        "reader_context_query_results": [],
+        "seed": 0
+      },
+      {
+        "aggregate": {
+          "answerable_query_count": 10,
+          "candidate_readout_count": null,
+          "candidate_readout_fraction": null,
+          "false_retrieval_rate": 0.2,
+          "fit_seconds": 0.4217014969945012,
+          "latency_ms": 0.6517993995657889,
+          "mrr": 0.8699999999999999,
+          "precision_at_1": 0.8,
+          "precision_at_10": 0.15,
+          "precision_at_5": 0.3,
+          "query_count": 10,
+          "query_preparation_seconds": 1.176199657493271e-05,
+          "recall_at_1": 0.5833333333333333,
+          "recall_at_10": 0.9666666666666666,
+          "recall_at_5": 0.9666666666666666,
+          "retrieval_accuracy": 0.8,
+          "top1_accuracy": 0.8,
+          "unanswerable_query_count": 0
+        },
+        "method": "bm25",
+        "query_results": [
+          {
+            "answerable": true,
+            "candidate_count": 53,
+            "category": "single-session-user",
+            "evidence_episode_ids": [
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 5,
+            "latency_ms": 0.44395800068741664,
+            "mrr": 0.2,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "e47becba",
+            "query_text": "What degree did I graduate with?",
+            "query_type": "single-session-user",
+            "rank": 5.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "e47becba:session_22:2ae4f277_2",
+                "relevant": false,
+                "score": 9.365067458180343
+              },
+              {
+                "episode_id": "e47becba:session_48:02bd2b90_3",
+                "relevant": false,
+                "score": 8.51551170084143
+              },
+              {
+                "episode_id": "e47becba:session_20:sharegpt_UnjngE7_65",
+                "relevant": false,
+                "score": 6.785456588580191
+              },
+              {
+                "episode_id": "e47becba:session_19:3418b277_3",
+                "relevant": false,
+                "score": 6.3009183926620675
+              },
+              {
+                "episode_id": "e47becba:session_51:answer_280352e9",
+                "relevant": true,
+                "score": 5.9617945073559575
+              },
+              {
+                "episode_id": "e47becba:session_23:sharegpt_jVow2vn_0",
+                "relevant": false,
+                "score": 5.862290767098756
+              },
+              {
+                "episode_id": "e47becba:session_5:f6859b48_2",
+                "relevant": false,
+                "score": 5.315760985662504
+              },
+              {
+                "episode_id": "e47becba:session_49:e27891d3_2",
+                "relevant": false,
+                "score": 4.993380358627326
+              },
+              {
+                "episode_id": "e47becba:session_52:84503ce4_1",
+                "relevant": false,
+                "score": 4.795577999287552
+              },
+              {
+                "episode_id": "e47becba:session_6:52c34859_1",
+                "relevant": false,
+                "score": 4.689235442342222
+              }
+            ],
+            "ranked_top_5": [
+              22,
+              48,
+              20,
+              19,
+              51
+            ],
+            "ranked_top_5_episode_ids": [
+              "e47becba:session_22:2ae4f277_2",
+              "e47becba:session_48:02bd2b90_3",
+              "e47becba:session_20:sharegpt_UnjngE7_65",
+              "e47becba:session_19:3418b277_3",
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "e47becba",
+            "target_episode_ids": [
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "target_indices": [
+              51
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "e47becba:session_51:answer_280352e9",
+                "rank": 5
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 48,
+            "category": "single-session-user",
+            "evidence_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.5246139990049414,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "8e9d538c",
+            "query_text": "How many skeins of worsted weight yarn did I find in my stash?",
+            "query_type": "single-session-user",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "8e9d538c:session_34:answer_7bdcbd23",
+                "relevant": true,
+                "score": 37.437032818719146
+              },
+              {
+                "episode_id": "8e9d538c:session_24:sharegpt_KtWBRv1_4",
+                "relevant": false,
+                "score": 17.113279308130135
+              },
+              {
+                "episode_id": "8e9d538c:session_38:ultrachat_26072",
+                "relevant": false,
+                "score": 9.458877658872774
+              },
+              {
+                "episode_id": "8e9d538c:session_16:sharegpt_YeoNsEt_17",
+                "relevant": false,
+                "score": 8.40265532050872
+              },
+              {
+                "episode_id": "8e9d538c:session_21:85b18ab2",
+                "relevant": false,
+                "score": 7.716736189593227
+              },
+              {
+                "episode_id": "8e9d538c:session_13:a200b713_4",
+                "relevant": false,
+                "score": 7.405334344921999
+              },
+              {
+                "episode_id": "8e9d538c:session_36:3cdad629_1",
+                "relevant": false,
+                "score": 6.927958868883396
+              },
+              {
+                "episode_id": "8e9d538c:session_33:2deed26f",
+                "relevant": false,
+                "score": 6.905813540525033
+              },
+              {
+                "episode_id": "8e9d538c:session_45:ultrachat_549592",
+                "relevant": false,
+                "score": 6.771983411113543
+              },
+              {
+                "episode_id": "8e9d538c:session_29:ultrachat_232141",
+                "relevant": false,
+                "score": 6.432542714596758
+              }
+            ],
+            "ranked_top_5": [
+              34,
+              24,
+              38,
+              16,
+              21
+            ],
+            "ranked_top_5_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23",
+              "8e9d538c:session_24:sharegpt_KtWBRv1_4",
+              "8e9d538c:session_38:ultrachat_26072",
+              "8e9d538c:session_16:sharegpt_YeoNsEt_17",
+              "8e9d538c:session_21:85b18ab2"
+            ],
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 1.0,
+            "source_id": "8e9d538c",
+            "target_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23"
+            ],
+            "target_indices": [
+              34
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "8e9d538c:session_34:answer_7bdcbd23",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "a9f6b44c:session_13:answer_cc021f81_2",
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_35:answer_cc021f81_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 1.0022860005847178,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "a9f6b44c",
+            "query_text": "How many bikes did I service or plan to service in March?",
+            "query_type": "multi-session",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "a9f6b44c:session_17:answer_cc021f81_3",
+                "relevant": true,
+                "score": 11.303889123648394
+              },
+              {
+                "episode_id": "a9f6b44c:session_0:837f258b",
+                "relevant": false,
+                "score": 10.938919856493412
+              },
+              {
+                "episode_id": "a9f6b44c:session_35:answer_cc021f81_1",
+                "relevant": true,
+                "score": 8.683817951093143
+              },
+              {
+                "episode_id": "a9f6b44c:session_26:4e1059f9",
+                "relevant": false,
+                "score": 7.5202314003691875
+              },
+              {
+                "episode_id": "a9f6b44c:session_14:ec830058_1",
+                "relevant": false,
+                "score": 7.06980588336004
+              },
+              {
+                "episode_id": "a9f6b44c:session_32:b7e36cc5_2",
+                "relevant": false,
+                "score": 6.230307509919048
+              },
+              {
+                "episode_id": "a9f6b44c:session_43:aa3406a3_1",
+                "relevant": false,
+                "score": 5.9479214301423475
+              },
+              {
+                "episode_id": "a9f6b44c:session_23:ultrachat_279504",
+                "relevant": false,
+                "score": 5.588119574600093
+              },
+              {
+                "episode_id": "a9f6b44c:session_31:sharegpt_AqgYTct_0",
+                "relevant": false,
+                "score": 5.374743934045964
+              },
+              {
+                "episode_id": "a9f6b44c:session_44:d4ee4710",
+                "relevant": false,
+                "score": 5.065022465501671
+              }
+            ],
+            "ranked_top_5": [
+              17,
+              0,
+              35,
+              26,
+              14
+            ],
+            "ranked_top_5_episode_ids": [
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_0:837f258b",
+              "a9f6b44c:session_35:answer_cc021f81_1",
+              "a9f6b44c:session_26:4e1059f9",
+              "a9f6b44c:session_14:ec830058_1"
+            ],
+            "recall_at_1": 0.3333333333333333,
+            "recall_at_10": 0.6666666666666666,
+            "recall_at_5": 0.6666666666666666,
+            "relevant_count": 3,
+            "retrieval_accuracy": 1.0,
+            "source_id": "a9f6b44c",
+            "target_episode_ids": [
+              "a9f6b44c:session_13:answer_cc021f81_2",
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_35:answer_cc021f81_1"
+            ],
+            "target_indices": [
+              13,
+              17,
+              35
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "a9f6b44c:session_13:answer_cc021f81_2",
+                "rank": 26
+              },
+              {
+                "episode_id": "a9f6b44c:session_17:answer_cc021f81_3",
+                "rank": 1
+              },
+              {
+                "episode_id": "a9f6b44c:session_35:answer_cc021f81_1",
+                "rank": 3
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 51,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.4952989984303713,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "9aaed6a3",
+            "query_text": "How much cashback did I earn at SaveMart last Thursday?",
+            "query_type": "multi-session",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "9aaed6a3:session_10:answer_353d3c6d_2",
+                "relevant": true,
+                "score": 25.266946626933272
+              },
+              {
+                "episode_id": "9aaed6a3:session_15:answer_353d3c6d_1",
+                "relevant": true,
+                "score": 20.66906432105099
+              },
+              {
+                "episode_id": "9aaed6a3:session_28:c846422a_1",
+                "relevant": false,
+                "score": 19.184701574437202
+              },
+              {
+                "episode_id": "9aaed6a3:session_17:c95f2a09_2",
+                "relevant": false,
+                "score": 10.217322027941877
+              },
+              {
+                "episode_id": "9aaed6a3:session_50:ultrachat_552995",
+                "relevant": false,
+                "score": 7.617266910115374
+              },
+              {
+                "episode_id": "9aaed6a3:session_47:sharegpt_3vbo1lF_0",
+                "relevant": false,
+                "score": 7.355360875457319
+              },
+              {
+                "episode_id": "9aaed6a3:session_49:2e89bd03_1",
+                "relevant": false,
+                "score": 7.1940405985533395
+              },
+              {
+                "episode_id": "9aaed6a3:session_45:1bf761b8_2",
+                "relevant": false,
+                "score": 7.120625835061315
+              },
+              {
+                "episode_id": "9aaed6a3:session_42:3f9f66f1_1",
+                "relevant": false,
+                "score": 7.008293070071422
+              },
+              {
+                "episode_id": "9aaed6a3:session_1:sharegpt_HdWyKUy_0",
+                "relevant": false,
+                "score": 6.690388909512148
+              }
+            ],
+            "ranked_top_5": [
+              10,
+              15,
+              28,
+              17,
+              50
+            ],
+            "ranked_top_5_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1",
+              "9aaed6a3:session_28:c846422a_1",
+              "9aaed6a3:session_17:c95f2a09_2",
+              "9aaed6a3:session_50:ultrachat_552995"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "9aaed6a3",
+            "target_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1"
+            ],
+            "target_indices": [
+              10,
+              15
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "9aaed6a3:session_10:answer_353d3c6d_2",
+                "rank": 1
+              },
+              {
+                "episode_id": "9aaed6a3:session_15:answer_353d3c6d_1",
+                "rank": 2
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 49,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 2,
+            "latency_ms": 0.5907059967285022,
+            "mrr": 0.5,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "a346bb18",
+            "query_text": "How many minutes did I exceed my target time by in the marathon?",
+            "query_type": "multi-session",
+            "rank": 2.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "a346bb18:session_48:771ba1d5",
+                "relevant": false,
+                "score": 15.07582202236334
+              },
+              {
+                "episode_id": "a346bb18:session_1:answer_4934b2d7_2",
+                "relevant": true,
+                "score": 14.849929439506326
+              },
+              {
+                "episode_id": "a346bb18:session_23:answer_4934b2d7_1",
+                "relevant": true,
+                "score": 11.183368489728258
+              },
+              {
+                "episode_id": "a346bb18:session_9:5726dc37_2",
+                "relevant": false,
+                "score": 10.421625295506592
+              },
+              {
+                "episode_id": "a346bb18:session_13:89c7a48a_1",
+                "relevant": false,
+                "score": 9.690166724325113
+              },
+              {
+                "episode_id": "a346bb18:session_14:84fb50bb_1",
+                "relevant": false,
+                "score": 9.425434309622558
+              },
+              {
+                "episode_id": "a346bb18:session_4:2655efcc_1",
+                "relevant": false,
+                "score": 8.832278979396543
+              },
+              {
+                "episode_id": "a346bb18:session_36:sharegpt_cYNuFCK_50",
+                "relevant": false,
+                "score": 8.712389502405703
+              },
+              {
+                "episode_id": "a346bb18:session_38:fd5448f0",
+                "relevant": false,
+                "score": 8.68521057766421
+              },
+              {
+                "episode_id": "a346bb18:session_34:f2caee6b",
+                "relevant": false,
+                "score": 8.489877650919134
+              }
+            ],
+            "ranked_top_5": [
+              48,
+              1,
+              23,
+              9,
+              13
+            ],
+            "ranked_top_5_episode_ids": [
+              "a346bb18:session_48:771ba1d5",
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1",
+              "a346bb18:session_9:5726dc37_2",
+              "a346bb18:session_13:89c7a48a_1"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 0.0,
+            "source_id": "a346bb18",
+            "target_episode_ids": [
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1"
+            ],
+            "target_indices": [
+              1,
+              23
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "a346bb18:session_1:answer_4934b2d7_2",
+                "rank": 2
+              },
+              {
+                "episode_id": "a346bb18:session_23:answer_4934b2d7_1",
+                "rank": 3
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 47,
+            "category": "temporal-reasoning",
+            "evidence_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.5430709970823955,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "gpt4_7ddcf75f",
+            "query_text": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+            "query_type": "temporal-reasoning",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+                "relevant": true,
+                "score": 31.6147791859667
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_22:07e6a3bd_1",
+                "relevant": false,
+                "score": 12.994780149336231
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_42:sharegpt_ZUxBndS_26",
+                "relevant": false,
+                "score": 12.223908509055146
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_5:8c652eb0_2",
+                "relevant": false,
+                "score": 11.565331843299315
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_0:33b0b0ed_1",
+                "relevant": false,
+                "score": 10.02175110164988
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_25:sharegpt_8t7Ps1S_5",
+                "relevant": false,
+                "score": 9.921268566145208
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_32:01d4b26b_1",
+                "relevant": false,
+                "score": 9.814701511783676
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_17:4fb01417_2",
+                "relevant": false,
+                "score": 8.365599836116472
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_29:e2f70c45_1",
+                "relevant": false,
+                "score": 8.270730992238898
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_36:8428cf37",
+                "relevant": false,
+                "score": 8.199402800646304
+              }
+            ],
+            "ranked_top_5": [
+              13,
+              22,
+              42,
+              5,
+              0
+            ],
+            "ranked_top_5_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+              "gpt4_7ddcf75f:session_22:07e6a3bd_1",
+              "gpt4_7ddcf75f:session_42:sharegpt_ZUxBndS_26",
+              "gpt4_7ddcf75f:session_5:8c652eb0_2",
+              "gpt4_7ddcf75f:session_0:33b0b0ed_1"
+            ],
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 1.0,
+            "source_id": "gpt4_7ddcf75f",
+            "target_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1"
+            ],
+            "target_indices": [
+              13
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "temporal-reasoning",
+            "evidence_episode_ids": [
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_40:answer_cf425855_2"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.7320840013562702,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "e4e14d04",
+            "query_text": "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?",
+            "query_type": "temporal-reasoning",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "e4e14d04:session_40:answer_cf425855_2",
+                "relevant": true,
+                "score": 23.30118428942019
+              },
+              {
+                "episode_id": "e4e14d04:session_11:answer_cf425855_1",
+                "relevant": true,
+                "score": 16.838365788566453
+              },
+              {
+                "episode_id": "e4e14d04:session_6:5944b36a_1",
+                "relevant": false,
+                "score": 9.743731788299078
+              },
+              {
+                "episode_id": "e4e14d04:session_33:f8de4e92_2",
+                "relevant": false,
+                "score": 9.594054461122996
+              },
+              {
+                "episode_id": "e4e14d04:session_37:6a1a317d",
+                "relevant": false,
+                "score": 8.574514779786025
+              },
+              {
+                "episode_id": "e4e14d04:session_14:ffc627f2",
+                "relevant": false,
+                "score": 8.441384183527285
+              },
+              {
+                "episode_id": "e4e14d04:session_10:ultrachat_325291",
+                "relevant": false,
+                "score": 7.684440259492931
+              },
+              {
+                "episode_id": "e4e14d04:session_25:ultrachat_19504",
+                "relevant": false,
+                "score": 7.574405665270882
+              },
+              {
+                "episode_id": "e4e14d04:session_7:a92165a5",
+                "relevant": false,
+                "score": 7.01692056947044
+              },
+              {
+                "episode_id": "e4e14d04:session_4:sharegpt_kjcbRB1_0",
+                "relevant": false,
+                "score": 6.85918761432501
+              }
+            ],
+            "ranked_top_5": [
+              40,
+              11,
+              6,
+              33,
+              37
+            ],
+            "ranked_top_5_episode_ids": [
+              "e4e14d04:session_40:answer_cf425855_2",
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_6:5944b36a_1",
+              "e4e14d04:session_33:f8de4e92_2",
+              "e4e14d04:session_37:6a1a317d"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "e4e14d04",
+            "target_episode_ids": [
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_40:answer_cf425855_2"
+            ],
+            "target_indices": [
+              11,
+              40
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "e4e14d04:session_11:answer_cf425855_1",
+                "rank": 2
+              },
+              {
+                "episode_id": "e4e14d04:session_40:answer_cf425855_2",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 49,
+            "category": "knowledge-update",
+            "evidence_episode_ids": [
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_7:answer_b0f3dfff_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.5495400000654627,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "5a4f22c0",
+            "query_text": "What company is Rachel, an old colleague from my previous company, currently working at?",
+            "query_type": "knowledge-update",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "5a4f22c0:session_7:answer_b0f3dfff_1",
+                "relevant": true,
+                "score": 30.120119661434646
+              },
+              {
+                "episode_id": "5a4f22c0:session_40:answer_b0f3dfff_2",
+                "relevant": true,
+                "score": 21.708245123715972
+              },
+              {
+                "episode_id": "5a4f22c0:session_37:dba97bb1_3",
+                "relevant": false,
+                "score": 10.472408364464227
+              },
+              {
+                "episode_id": "5a4f22c0:session_22:007e7d81_2",
+                "relevant": false,
+                "score": 10.267038332878384
+              },
+              {
+                "episode_id": "5a4f22c0:session_16:a946dbf5_2",
+                "relevant": false,
+                "score": 9.622920862243687
+              },
+              {
+                "episode_id": "5a4f22c0:session_14:9ac77ac9_1",
+                "relevant": false,
+                "score": 9.182289790075735
+              },
+              {
+                "episode_id": "5a4f22c0:session_26:af778ece_1",
+                "relevant": false,
+                "score": 8.95402688525472
+              },
+              {
+                "episode_id": "5a4f22c0:session_5:ultrachat_208478",
+                "relevant": false,
+                "score": 8.852511985875665
+              },
+              {
+                "episode_id": "5a4f22c0:session_15:sharegpt_IMtsj65_0",
+                "relevant": false,
+                "score": 8.756110252029735
+              },
+              {
+                "episode_id": "5a4f22c0:session_45:1813a791",
+                "relevant": false,
+                "score": 8.64100948147091
+              }
+            ],
+            "ranked_top_5": [
+              7,
+              40,
+              37,
+              22,
+              16
+            ],
+            "ranked_top_5_episode_ids": [
+              "5a4f22c0:session_7:answer_b0f3dfff_1",
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_37:dba97bb1_3",
+              "5a4f22c0:session_22:007e7d81_2",
+              "5a4f22c0:session_16:a946dbf5_2"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "5a4f22c0",
+            "target_episode_ids": [
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_7:answer_b0f3dfff_1"
+            ],
+            "target_indices": [
+              40,
+              7
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "5a4f22c0:session_40:answer_b0f3dfff_2",
+                "rank": 2
+              },
+              {
+                "episode_id": "5a4f22c0:session_7:answer_b0f3dfff_1",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "single-session-assistant",
+            "evidence_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.759431000915356,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "89527b6b",
+            "query_text": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+            "query_type": "single-session-assistant",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+                "relevant": true,
+                "score": 48.50752222450994
+              },
+              {
+                "episode_id": "89527b6b:session_41:51c262b6_2",
+                "relevant": false,
+                "score": 16.533240207849712
+              },
+              {
+                "episode_id": "89527b6b:session_14:ultrachat_117600",
+                "relevant": false,
+                "score": 16.36972775728573
+              },
+              {
+                "episode_id": "89527b6b:session_7:9fa1d135_1",
+                "relevant": false,
+                "score": 13.93850102338599
+              },
+              {
+                "episode_id": "89527b6b:session_39:sharegpt_M9T66Xd_5",
+                "relevant": false,
+                "score": 12.753894230743644
+              },
+              {
+                "episode_id": "89527b6b:session_5:4b637e89_1",
+                "relevant": false,
+                "score": 12.707021911977293
+              },
+              {
+                "episode_id": "89527b6b:session_2:765ce8a7_3",
+                "relevant": false,
+                "score": 12.42675262599562
+              },
+              {
+                "episode_id": "89527b6b:session_18:bcdb3847",
+                "relevant": false,
+                "score": 11.228600855697914
+              },
+              {
+                "episode_id": "89527b6b:session_34:9c722816",
+                "relevant": false,
+                "score": 10.651433475654436
+              },
+              {
+                "episode_id": "89527b6b:session_15:00cbfcfd",
+                "relevant": false,
+                "score": 10.435740829877703
+              }
+            ],
+            "ranked_top_5": [
+              16,
+              41,
+              14,
+              7,
+              39
+            ],
+            "ranked_top_5_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+              "89527b6b:session_41:51c262b6_2",
+              "89527b6b:session_14:ultrachat_117600",
+              "89527b6b:session_7:9fa1d135_1",
+              "89527b6b:session_39:sharegpt_M9T66Xd_5"
+            ],
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 1.0,
+            "source_id": "89527b6b",
+            "target_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "target_indices": [
+              16
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 50,
+            "category": "single-session-assistant",
+            "evidence_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.8770050008024555,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "778164c6",
+            "query_text": "I was looking back at our previous conversation about Caribbean dishes and I was wondering, what was the name of that Jamaican dish you recommended I try with snapper that has fruit in it?",
+            "query_type": "single-session-assistant",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "778164c6:session_47:answer_ultrachat_399000",
+                "relevant": true,
+                "score": 47.821995931935504
+              },
+              {
+                "episode_id": "778164c6:session_22:sharegpt_ki9IVDq_6",
+                "relevant": false,
+                "score": 19.76722748147128
+              },
+              {
+                "episode_id": "778164c6:session_24:sharegpt_CyJ3dal_43",
+                "relevant": false,
+                "score": 19.1519051669672
+              },
+              {
+                "episode_id": "778164c6:session_39:e42d0467_1",
+                "relevant": false,
+                "score": 19.107966403883356
+              },
+              {
+                "episode_id": "778164c6:session_15:ultrachat_144598",
+                "relevant": false,
+                "score": 18.023066459474002
+              },
+              {
+                "episode_id": "778164c6:session_2:490bb46d_1",
+                "relevant": false,
+                "score": 16.590176942727325
+              },
+              {
+                "episode_id": "778164c6:session_21:ultrachat_346016",
+                "relevant": false,
+                "score": 15.925665528008498
+              },
+              {
+                "episode_id": "778164c6:session_33:483ddd90",
+                "relevant": false,
+                "score": 15.711646016610858
+              },
+              {
+                "episode_id": "778164c6:session_46:35201d43",
+                "relevant": false,
+                "score": 13.84463068021942
+              },
+              {
+                "episode_id": "778164c6:session_9:05b551b6",
+                "relevant": false,
+                "score": 11.256668558739547
+              }
+            ],
+            "ranked_top_5": [
+              47,
+              22,
+              24,
+              39,
+              15
+            ],
+            "ranked_top_5_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000",
+              "778164c6:session_22:sharegpt_ki9IVDq_6",
+              "778164c6:session_24:sharegpt_CyJ3dal_43",
+              "778164c6:session_39:e42d0467_1",
+              "778164c6:session_15:ultrachat_144598"
+            ],
+            "recall_at_1": 1.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 1.0,
+            "source_id": "778164c6",
+            "target_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000"
+            ],
+            "target_indices": [
+              47
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "778164c6:session_47:answer_ultrachat_399000",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          }
+        ],
+        "reader_context_query_results": [],
+        "seed": 1
+      }
+    ],
+    "dense_vector_rag": [
+      {
+        "aggregate": {
+          "answerable_query_count": 10,
+          "candidate_readout_count": null,
+          "candidate_readout_fraction": null,
+          "false_retrieval_rate": 0.8,
+          "fit_seconds": 0.7332817229980719,
+          "latency_ms": 0.5345253997802502,
+          "mrr": 0.38531696273075583,
+          "precision_at_1": 0.2,
+          "precision_at_10": 0.09,
+          "precision_at_5": 0.16,
+          "query_count": 10,
+          "query_preparation_seconds": 2.1701998775824904e-05,
+          "recall_at_1": 0.1,
+          "recall_at_10": 0.65,
+          "recall_at_5": 0.55,
+          "retrieval_accuracy": 0.2,
+          "top1_accuracy": 0.2,
+          "unanswerable_query_count": 0
+        },
+        "method": "dense_vector_rag",
+        "query_results": [
+          {
+            "answerable": true,
+            "candidate_count": 53,
+            "category": "single-session-user",
+            "evidence_episode_ids": [
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 29,
+            "latency_ms": 0.6450219989346806,
+            "mrr": 0.034482758620689655,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.0,
+            "precision_at_5": 0.0,
+            "query_id": "e47becba",
+            "query_text": "What degree did I graduate with?",
+            "query_type": "single-session-user",
+            "rank": 29.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "e47becba:session_44:sharegpt_BvwQVCO_0",
+                "relevant": false,
+                "score": 0.17118419700436519
+              },
+              {
+                "episode_id": "e47becba:session_43:sharegpt_QZMeA7V_17",
+                "relevant": false,
+                "score": 0.14906359418450166
+              },
+              {
+                "episode_id": "e47becba:session_18:sharegpt_rnG0ZuV_0",
+                "relevant": false,
+                "score": 0.1359820733051053
+              },
+              {
+                "episode_id": "e47becba:session_13:7045db85_1",
+                "relevant": false,
+                "score": 0.12737453363514892
+              },
+              {
+                "episode_id": "e47becba:session_41:ec6ca9ef",
+                "relevant": false,
+                "score": 0.12075631000798237
+              },
+              {
+                "episode_id": "e47becba:session_46:0586f435_3",
+                "relevant": false,
+                "score": 0.11710039104209569
+              },
+              {
+                "episode_id": "e47becba:session_22:2ae4f277_2",
+                "relevant": false,
+                "score": 0.11209171301570015
+              },
+              {
+                "episode_id": "e47becba:session_6:52c34859_1",
+                "relevant": false,
+                "score": 0.10687334289668038
+              },
+              {
+                "episode_id": "e47becba:session_47:ultrachat_458322",
+                "relevant": false,
+                "score": 0.10392310041569584
+              },
+              {
+                "episode_id": "e47becba:session_24:ultrachat_45576",
+                "relevant": false,
+                "score": 0.101328222825054
+              }
+            ],
+            "ranked_top_5": [
+              44,
+              43,
+              18,
+              13,
+              41
+            ],
+            "ranked_top_5_episode_ids": [
+              "e47becba:session_44:sharegpt_BvwQVCO_0",
+              "e47becba:session_43:sharegpt_QZMeA7V_17",
+              "e47becba:session_18:sharegpt_rnG0ZuV_0",
+              "e47becba:session_13:7045db85_1",
+              "e47becba:session_41:ec6ca9ef"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_5": 0.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "e47becba",
+            "target_episode_ids": [
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "target_indices": [
+              51
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "e47becba:session_51:answer_280352e9",
+                "rank": 29
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 48,
+            "category": "single-session-user",
+            "evidence_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 3,
+            "latency_ms": 0.6045679983799346,
+            "mrr": 0.3333333333333333,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "8e9d538c",
+            "query_text": "How many skeins of worsted weight yarn did I find in my stash?",
+            "query_type": "single-session-user",
+            "rank": 3.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "8e9d538c:session_18:ultrachat_385827",
+                "relevant": false,
+                "score": 0.16661379094730774
+              },
+              {
+                "episode_id": "8e9d538c:session_40:ultrachat_402093",
+                "relevant": false,
+                "score": 0.15325923603682082
+              },
+              {
+                "episode_id": "8e9d538c:session_34:answer_7bdcbd23",
+                "relevant": true,
+                "score": 0.14940340788342743
+              },
+              {
+                "episode_id": "8e9d538c:session_32:sharegpt_iJhf8Lw_0",
+                "relevant": false,
+                "score": 0.1483605506756041
+              },
+              {
+                "episode_id": "8e9d538c:session_43:ultrachat_223521",
+                "relevant": false,
+                "score": 0.14819565367199947
+              },
+              {
+                "episode_id": "8e9d538c:session_8:sharegpt_eOkbbde_0",
+                "relevant": false,
+                "score": 0.14536685876335487
+              },
+              {
+                "episode_id": "8e9d538c:session_27:ultrachat_570726",
+                "relevant": false,
+                "score": 0.14310129575885036
+              },
+              {
+                "episode_id": "8e9d538c:session_45:ultrachat_549592",
+                "relevant": false,
+                "score": 0.13726024524042268
+              },
+              {
+                "episode_id": "8e9d538c:session_47:sharegpt_h3BUDsI_0",
+                "relevant": false,
+                "score": 0.13547044386108356
+              },
+              {
+                "episode_id": "8e9d538c:session_31:ultrachat_185241",
+                "relevant": false,
+                "score": 0.13432120496326183
+              }
+            ],
+            "ranked_top_5": [
+              18,
+              40,
+              34,
+              32,
+              43
+            ],
+            "ranked_top_5_episode_ids": [
+              "8e9d538c:session_18:ultrachat_385827",
+              "8e9d538c:session_40:ultrachat_402093",
+              "8e9d538c:session_34:answer_7bdcbd23",
+              "8e9d538c:session_32:sharegpt_iJhf8Lw_0",
+              "8e9d538c:session_43:ultrachat_223521"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "8e9d538c",
+            "target_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23"
+            ],
+            "target_indices": [
+              34
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "8e9d538c:session_34:answer_7bdcbd23",
+                "rank": 3
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "a9f6b44c:session_13:answer_cc021f81_2",
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_35:answer_cc021f81_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 12,
+            "latency_ms": 0.4562579997582361,
+            "mrr": 0.08333333333333333,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.0,
+            "precision_at_5": 0.0,
+            "query_id": "a9f6b44c",
+            "query_text": "How many bikes did I service or plan to service in March?",
+            "query_type": "multi-session",
+            "rank": 12.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "a9f6b44c:session_31:sharegpt_AqgYTct_0",
+                "relevant": false,
+                "score": 0.24830727891314888
+              },
+              {
+                "episode_id": "a9f6b44c:session_1:sharegpt_mOi5glx_0",
+                "relevant": false,
+                "score": 0.23335690592856784
+              },
+              {
+                "episode_id": "a9f6b44c:session_5:ec8d10c7_2",
+                "relevant": false,
+                "score": 0.23247833228584536
+              },
+              {
+                "episode_id": "a9f6b44c:session_9:35bc3132_2",
+                "relevant": false,
+                "score": 0.2250452739898428
+              },
+              {
+                "episode_id": "a9f6b44c:session_6:ca896bdc_1",
+                "relevant": false,
+                "score": 0.19349356463826659
+              },
+              {
+                "episode_id": "a9f6b44c:session_16:e10dfffb_1",
+                "relevant": false,
+                "score": 0.18904120560886875
+              },
+              {
+                "episode_id": "a9f6b44c:session_28:3489fa38_2",
+                "relevant": false,
+                "score": 0.184197846898045
+              },
+              {
+                "episode_id": "a9f6b44c:session_14:ec830058_1",
+                "relevant": false,
+                "score": 0.17795558746395582
+              },
+              {
+                "episode_id": "a9f6b44c:session_12:ultrachat_161276",
+                "relevant": false,
+                "score": 0.17601748607043918
+              },
+              {
+                "episode_id": "a9f6b44c:session_33:ultrachat_38281",
+                "relevant": false,
+                "score": 0.175443257379933
+              }
+            ],
+            "ranked_top_5": [
+              31,
+              1,
+              5,
+              9,
+              6
+            ],
+            "ranked_top_5_episode_ids": [
+              "a9f6b44c:session_31:sharegpt_AqgYTct_0",
+              "a9f6b44c:session_1:sharegpt_mOi5glx_0",
+              "a9f6b44c:session_5:ec8d10c7_2",
+              "a9f6b44c:session_9:35bc3132_2",
+              "a9f6b44c:session_6:ca896bdc_1"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_5": 0.0,
+            "relevant_count": 3,
+            "retrieval_accuracy": 0.0,
+            "source_id": "a9f6b44c",
+            "target_episode_ids": [
+              "a9f6b44c:session_13:answer_cc021f81_2",
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_35:answer_cc021f81_1"
+            ],
+            "target_indices": [
+              13,
+              17,
+              35
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "a9f6b44c:session_13:answer_cc021f81_2",
+                "rank": 35
+              },
+              {
+                "episode_id": "a9f6b44c:session_17:answer_cc021f81_3",
+                "rank": 14
+              },
+              {
+                "episode_id": "a9f6b44c:session_35:answer_cc021f81_1",
+                "rank": 12
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 51,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 2,
+            "latency_ms": 0.5258659984974656,
+            "mrr": 0.5,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "9aaed6a3",
+            "query_text": "How much cashback did I earn at SaveMart last Thursday?",
+            "query_type": "multi-session",
+            "rank": 2.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "9aaed6a3:session_12:sharegpt_znCQ12A_0",
+                "relevant": false,
+                "score": 0.18067659912154474
+              },
+              {
+                "episode_id": "9aaed6a3:session_15:answer_353d3c6d_1",
+                "relevant": true,
+                "score": 0.14795756611626038
+              },
+              {
+                "episode_id": "9aaed6a3:session_10:answer_353d3c6d_2",
+                "relevant": true,
+                "score": 0.13109613233302986
+              },
+              {
+                "episode_id": "9aaed6a3:session_28:c846422a_1",
+                "relevant": false,
+                "score": 0.12896096611898106
+              },
+              {
+                "episode_id": "9aaed6a3:session_50:ultrachat_552995",
+                "relevant": false,
+                "score": 0.0924747354521953
+              },
+              {
+                "episode_id": "9aaed6a3:session_47:sharegpt_3vbo1lF_0",
+                "relevant": false,
+                "score": 0.06779076806833007
+              },
+              {
+                "episode_id": "9aaed6a3:session_4:11e942da_2",
+                "relevant": false,
+                "score": 0.06746394736570609
+              },
+              {
+                "episode_id": "9aaed6a3:session_39:73726c40_1",
+                "relevant": false,
+                "score": 0.0558963872233684
+              },
+              {
+                "episode_id": "9aaed6a3:session_45:1bf761b8_2",
+                "relevant": false,
+                "score": 0.054592659822559876
+              },
+              {
+                "episode_id": "9aaed6a3:session_8:ultrachat_149983",
+                "relevant": false,
+                "score": 0.05433178055323403
+              }
+            ],
+            "ranked_top_5": [
+              12,
+              15,
+              10,
+              28,
+              50
+            ],
+            "ranked_top_5_episode_ids": [
+              "9aaed6a3:session_12:sharegpt_znCQ12A_0",
+              "9aaed6a3:session_15:answer_353d3c6d_1",
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_28:c846422a_1",
+              "9aaed6a3:session_50:ultrachat_552995"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 0.0,
+            "source_id": "9aaed6a3",
+            "target_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1"
+            ],
+            "target_indices": [
+              10,
+              15
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "9aaed6a3:session_10:answer_353d3c6d_2",
+                "rank": 3
+              },
+              {
+                "episode_id": "9aaed6a3:session_15:answer_353d3c6d_1",
+                "rank": 2
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 49,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 11,
+            "latency_ms": 0.5240030004642904,
+            "mrr": 0.09090909090909091,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.0,
+            "precision_at_5": 0.0,
+            "query_id": "a346bb18",
+            "query_text": "How many minutes did I exceed my target time by in the marathon?",
+            "query_type": "multi-session",
+            "rank": 11.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "a346bb18:session_3:f7835917_1",
+                "relevant": false,
+                "score": 0.24511627658413726
+              },
+              {
+                "episode_id": "a346bb18:session_41:sharegpt_sPp3NiE_0",
+                "relevant": false,
+                "score": 0.22111531849176122
+              },
+              {
+                "episode_id": "a346bb18:session_34:f2caee6b",
+                "relevant": false,
+                "score": 0.212174054115845
+              },
+              {
+                "episode_id": "a346bb18:session_35:sharegpt_ZgPsARC_0",
+                "relevant": false,
+                "score": 0.20322425483123477
+              },
+              {
+                "episode_id": "a346bb18:session_32:ultrachat_476566",
+                "relevant": false,
+                "score": 0.1992142714732409
+              },
+              {
+                "episode_id": "a346bb18:session_36:sharegpt_cYNuFCK_50",
+                "relevant": false,
+                "score": 0.1938892369498733
+              },
+              {
+                "episode_id": "a346bb18:session_39:ultrachat_157532",
+                "relevant": false,
+                "score": 0.1924947279295403
+              },
+              {
+                "episode_id": "a346bb18:session_14:84fb50bb_1",
+                "relevant": false,
+                "score": 0.18369977591554626
+              },
+              {
+                "episode_id": "a346bb18:session_22:sharegpt_1ISfZDn_0",
+                "relevant": false,
+                "score": 0.18017410117552154
+              },
+              {
+                "episode_id": "a346bb18:session_12:ultrachat_456210",
+                "relevant": false,
+                "score": 0.1792130074876986
+              }
+            ],
+            "ranked_top_5": [
+              3,
+              41,
+              34,
+              35,
+              32
+            ],
+            "ranked_top_5_episode_ids": [
+              "a346bb18:session_3:f7835917_1",
+              "a346bb18:session_41:sharegpt_sPp3NiE_0",
+              "a346bb18:session_34:f2caee6b",
+              "a346bb18:session_35:sharegpt_ZgPsARC_0",
+              "a346bb18:session_32:ultrachat_476566"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_5": 0.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 0.0,
+            "source_id": "a346bb18",
+            "target_episode_ids": [
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1"
+            ],
+            "target_indices": [
+              1,
+              23
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "a346bb18:session_1:answer_4934b2d7_2",
+                "rank": 11
+              },
+              {
+                "episode_id": "a346bb18:session_23:answer_4934b2d7_1",
+                "rank": 27
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 47,
+            "category": "temporal-reasoning",
+            "evidence_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 9,
+            "latency_ms": 0.5231360009929631,
+            "mrr": 0.1111111111111111,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.0,
+            "query_id": "gpt4_7ddcf75f",
+            "query_text": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+            "query_type": "temporal-reasoning",
+            "rank": 9.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "gpt4_7ddcf75f:session_25:sharegpt_8t7Ps1S_5",
+                "relevant": false,
+                "score": 0.2764716424001066
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_37:7ba84ed3_2",
+                "relevant": false,
+                "score": 0.2549890734340058
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_3:sharegpt_u1AM5RT_273",
+                "relevant": false,
+                "score": 0.2539271288357735
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_22:07e6a3bd_1",
+                "relevant": false,
+                "score": 0.2513253441088093
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_5:8c652eb0_2",
+                "relevant": false,
+                "score": 0.24690612105544796
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_44:sharegpt_cYthigl_0",
+                "relevant": false,
+                "score": 0.24239017637255533
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_42:sharegpt_ZUxBndS_26",
+                "relevant": false,
+                "score": 0.23927464415248204
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_1:445e6a7a_1",
+                "relevant": false,
+                "score": 0.2388008837273546
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+                "relevant": true,
+                "score": 0.22773925188773633
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_38:10541a2c_1",
+                "relevant": false,
+                "score": 0.22573476155607763
+              }
+            ],
+            "ranked_top_5": [
+              25,
+              37,
+              3,
+              22,
+              5
+            ],
+            "ranked_top_5_episode_ids": [
+              "gpt4_7ddcf75f:session_25:sharegpt_8t7Ps1S_5",
+              "gpt4_7ddcf75f:session_37:7ba84ed3_2",
+              "gpt4_7ddcf75f:session_3:sharegpt_u1AM5RT_273",
+              "gpt4_7ddcf75f:session_22:07e6a3bd_1",
+              "gpt4_7ddcf75f:session_5:8c652eb0_2"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 0.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "gpt4_7ddcf75f",
+            "target_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1"
+            ],
+            "target_indices": [
+              13
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+                "rank": 9
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "temporal-reasoning",
+            "evidence_episode_ids": [
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_40:answer_cf425855_2"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.45337600022321567,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "e4e14d04",
+            "query_text": "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?",
+            "query_type": "temporal-reasoning",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "e4e14d04:session_40:answer_cf425855_2",
+                "relevant": true,
+                "score": 0.3165346517623704
+              },
+              {
+                "episode_id": "e4e14d04:session_14:ffc627f2",
+                "relevant": false,
+                "score": 0.3131734961712197
+              },
+              {
+                "episode_id": "e4e14d04:session_33:f8de4e92_2",
+                "relevant": false,
+                "score": 0.2972653596279093
+              },
+              {
+                "episode_id": "e4e14d04:session_11:answer_cf425855_1",
+                "relevant": true,
+                "score": 0.29087086486945524
+              },
+              {
+                "episode_id": "e4e14d04:session_17:sharegpt_o54i4Oe_0",
+                "relevant": false,
+                "score": 0.2801969255022186
+              },
+              {
+                "episode_id": "e4e14d04:session_27:3db86aab_1",
+                "relevant": false,
+                "score": 0.2514574773318974
+              },
+              {
+                "episode_id": "e4e14d04:session_31:28e0ea23_1",
+                "relevant": false,
+                "score": 0.24547577453236769
+              },
+              {
+                "episode_id": "e4e14d04:session_18:7f5e5351_2",
+                "relevant": false,
+                "score": 0.24517556447188565
+              },
+              {
+                "episode_id": "e4e14d04:session_9:sharegpt_HRpe8C8_0",
+                "relevant": false,
+                "score": 0.24415448287275304
+              },
+              {
+                "episode_id": "e4e14d04:session_19:d64a0896",
+                "relevant": false,
+                "score": 0.24222075904883766
+              }
+            ],
+            "ranked_top_5": [
+              40,
+              14,
+              33,
+              11,
+              17
+            ],
+            "ranked_top_5_episode_ids": [
+              "e4e14d04:session_40:answer_cf425855_2",
+              "e4e14d04:session_14:ffc627f2",
+              "e4e14d04:session_33:f8de4e92_2",
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_17:sharegpt_o54i4Oe_0"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "e4e14d04",
+            "target_episode_ids": [
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_40:answer_cf425855_2"
+            ],
+            "target_indices": [
+              11,
+              40
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "e4e14d04:session_11:answer_cf425855_1",
+                "rank": 4
+              },
+              {
+                "episode_id": "e4e14d04:session_40:answer_cf425855_2",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 49,
+            "category": "knowledge-update",
+            "evidence_episode_ids": [
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_7:answer_b0f3dfff_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.4786450008396059,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "5a4f22c0",
+            "query_text": "What company is Rachel, an old colleague from my previous company, currently working at?",
+            "query_type": "knowledge-update",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "5a4f22c0:session_7:answer_b0f3dfff_1",
+                "relevant": true,
+                "score": 0.1944208074130631
+              },
+              {
+                "episode_id": "5a4f22c0:session_27:sharegpt_hUAh1Tu_0",
+                "relevant": false,
+                "score": 0.1589968514760493
+              },
+              {
+                "episode_id": "5a4f22c0:session_5:ultrachat_208478",
+                "relevant": false,
+                "score": 0.10673409346835329
+              },
+              {
+                "episode_id": "5a4f22c0:session_24:sharegpt_w6jtPKO_0",
+                "relevant": false,
+                "score": 0.09539758935030958
+              },
+              {
+                "episode_id": "5a4f22c0:session_12:sharegpt_yJMgmG3_0",
+                "relevant": false,
+                "score": 0.09517337345336013
+              },
+              {
+                "episode_id": "5a4f22c0:session_44:sharegpt_RgCcVah_0",
+                "relevant": false,
+                "score": 0.08383323783726189
+              },
+              {
+                "episode_id": "5a4f22c0:session_15:sharegpt_IMtsj65_0",
+                "relevant": false,
+                "score": 0.07360710728994402
+              },
+              {
+                "episode_id": "5a4f22c0:session_8:ultrachat_295200",
+                "relevant": false,
+                "score": 0.06865629724095228
+              },
+              {
+                "episode_id": "5a4f22c0:session_9:sharegpt_YBkX9I1_0",
+                "relevant": false,
+                "score": 0.06600496319475004
+              },
+              {
+                "episode_id": "5a4f22c0:session_42:sharegpt_AndeHJY_0",
+                "relevant": false,
+                "score": 0.06306165512404276
+              }
+            ],
+            "ranked_top_5": [
+              7,
+              27,
+              5,
+              24,
+              12
+            ],
+            "ranked_top_5_episode_ids": [
+              "5a4f22c0:session_7:answer_b0f3dfff_1",
+              "5a4f22c0:session_27:sharegpt_hUAh1Tu_0",
+              "5a4f22c0:session_5:ultrachat_208478",
+              "5a4f22c0:session_24:sharegpt_w6jtPKO_0",
+              "5a4f22c0:session_12:sharegpt_yJMgmG3_0"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 0.5,
+            "recall_at_5": 0.5,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "5a4f22c0",
+            "target_episode_ids": [
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_7:answer_b0f3dfff_1"
+            ],
+            "target_indices": [
+              40,
+              7
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "5a4f22c0:session_40:answer_b0f3dfff_2",
+                "rank": 11
+              },
+              {
+                "episode_id": "5a4f22c0:session_7:answer_b0f3dfff_1",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "single-session-assistant",
+            "evidence_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 5,
+            "latency_ms": 0.5421870009740815,
+            "mrr": 0.2,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "89527b6b",
+            "query_text": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+            "query_type": "single-session-assistant",
+            "rank": 5.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "89527b6b:session_38:ultrachat_11001",
+                "relevant": false,
+                "score": 0.544271394915751
+              },
+              {
+                "episode_id": "89527b6b:session_19:sharegpt_lFWJf2J_23",
+                "relevant": false,
+                "score": 0.5317061528234976
+              },
+              {
+                "episode_id": "89527b6b:session_3:4e147c90",
+                "relevant": false,
+                "score": 0.5270700257669279
+              },
+              {
+                "episode_id": "89527b6b:session_44:ultrachat_468629",
+                "relevant": false,
+                "score": 0.5190986062958569
+              },
+              {
+                "episode_id": "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+                "relevant": true,
+                "score": 0.5121520027959939
+              },
+              {
+                "episode_id": "89527b6b:session_9:ultrachat_442154",
+                "relevant": false,
+                "score": 0.46015648041811186
+              },
+              {
+                "episode_id": "89527b6b:session_25:ultrachat_212115",
+                "relevant": false,
+                "score": 0.45632214756809936
+              },
+              {
+                "episode_id": "89527b6b:session_6:sharegpt_6IlbjUn_0",
+                "relevant": false,
+                "score": 0.44801753052630205
+              },
+              {
+                "episode_id": "89527b6b:session_28:sharegpt_kshUqZh_6",
+                "relevant": false,
+                "score": 0.4234482924149153
+              },
+              {
+                "episode_id": "89527b6b:session_33:ultrachat_350265",
+                "relevant": false,
+                "score": 0.4182545062922819
+              }
+            ],
+            "ranked_top_5": [
+              38,
+              19,
+              3,
+              44,
+              16
+            ],
+            "ranked_top_5_episode_ids": [
+              "89527b6b:session_38:ultrachat_11001",
+              "89527b6b:session_19:sharegpt_lFWJf2J_23",
+              "89527b6b:session_3:4e147c90",
+              "89527b6b:session_44:ultrachat_468629",
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "89527b6b",
+            "target_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "target_indices": [
+              16
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+                "rank": 5
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 50,
+            "category": "single-session-assistant",
+            "evidence_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 2,
+            "latency_ms": 0.5921929987380281,
+            "mrr": 0.5,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "778164c6",
+            "query_text": "I was looking back at our previous conversation about Caribbean dishes and I was wondering, what was the name of that Jamaican dish you recommended I try with snapper that has fruit in it?",
+            "query_type": "single-session-assistant",
+            "rank": 2.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "778164c6:session_22:sharegpt_ki9IVDq_6",
+                "relevant": false,
+                "score": 0.50126632921131
+              },
+              {
+                "episode_id": "778164c6:session_47:answer_ultrachat_399000",
+                "relevant": true,
+                "score": 0.3862825399957553
+              },
+              {
+                "episode_id": "778164c6:session_24:sharegpt_CyJ3dal_43",
+                "relevant": false,
+                "score": 0.36712139522218157
+              },
+              {
+                "episode_id": "778164c6:session_4:ultrachat_578090",
+                "relevant": false,
+                "score": 0.3255559869593225
+              },
+              {
+                "episode_id": "778164c6:session_1:ultrachat_336538",
+                "relevant": false,
+                "score": 0.3165776942925211
+              },
+              {
+                "episode_id": "778164c6:session_10:sharegpt_CMe0Odo_0",
+                "relevant": false,
+                "score": 0.3159625882684505
+              },
+              {
+                "episode_id": "778164c6:session_31:1340826c",
+                "relevant": false,
+                "score": 0.31433394923908614
+              },
+              {
+                "episode_id": "778164c6:session_15:ultrachat_144598",
+                "relevant": false,
+                "score": 0.31322027423011867
+              },
+              {
+                "episode_id": "778164c6:session_21:ultrachat_346016",
+                "relevant": false,
+                "score": 0.3023778396734023
+              },
+              {
+                "episode_id": "778164c6:session_3:2d74df23_3",
+                "relevant": false,
+                "score": 0.301047820067577
+              }
+            ],
+            "ranked_top_5": [
+              22,
+              47,
+              24,
+              4,
+              1
+            ],
+            "ranked_top_5_episode_ids": [
+              "778164c6:session_22:sharegpt_ki9IVDq_6",
+              "778164c6:session_47:answer_ultrachat_399000",
+              "778164c6:session_24:sharegpt_CyJ3dal_43",
+              "778164c6:session_4:ultrachat_578090",
+              "778164c6:session_1:ultrachat_336538"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "778164c6",
+            "target_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000"
+            ],
+            "target_indices": [
+              47
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "778164c6:session_47:answer_ultrachat_399000",
+                "rank": 2
+              }
+            ],
+            "top1_accuracy": 0.0
+          }
+        ],
+        "reader_context_query_results": [],
+        "seed": 0
+      },
+      {
+        "aggregate": {
+          "answerable_query_count": 10,
+          "candidate_readout_count": null,
+          "candidate_readout_fraction": null,
+          "false_retrieval_rate": 0.8,
+          "fit_seconds": 0.7281181459984509,
+          "latency_ms": 0.5379628004448023,
+          "mrr": 0.38531696273075583,
+          "precision_at_1": 0.2,
+          "precision_at_10": 0.09,
+          "precision_at_5": 0.16,
+          "query_count": 10,
+          "query_preparation_seconds": 2.142499215551652e-05,
+          "recall_at_1": 0.1,
+          "recall_at_10": 0.65,
+          "recall_at_5": 0.55,
+          "retrieval_accuracy": 0.2,
+          "top1_accuracy": 0.2,
+          "unanswerable_query_count": 0
+        },
+        "method": "dense_vector_rag",
+        "query_results": [
+          {
+            "answerable": true,
+            "candidate_count": 53,
+            "category": "single-session-user",
+            "evidence_episode_ids": [
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 29,
+            "latency_ms": 0.508651999552967,
+            "mrr": 0.034482758620689655,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.0,
+            "precision_at_5": 0.0,
+            "query_id": "e47becba",
+            "query_text": "What degree did I graduate with?",
+            "query_type": "single-session-user",
+            "rank": 29.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "e47becba:session_44:sharegpt_BvwQVCO_0",
+                "relevant": false,
+                "score": 0.17118419700436519
+              },
+              {
+                "episode_id": "e47becba:session_43:sharegpt_QZMeA7V_17",
+                "relevant": false,
+                "score": 0.14906359418450166
+              },
+              {
+                "episode_id": "e47becba:session_18:sharegpt_rnG0ZuV_0",
+                "relevant": false,
+                "score": 0.1359820733051053
+              },
+              {
+                "episode_id": "e47becba:session_13:7045db85_1",
+                "relevant": false,
+                "score": 0.12737453363514892
+              },
+              {
+                "episode_id": "e47becba:session_41:ec6ca9ef",
+                "relevant": false,
+                "score": 0.12075631000798237
+              },
+              {
+                "episode_id": "e47becba:session_46:0586f435_3",
+                "relevant": false,
+                "score": 0.11710039104209569
+              },
+              {
+                "episode_id": "e47becba:session_22:2ae4f277_2",
+                "relevant": false,
+                "score": 0.11209171301570015
+              },
+              {
+                "episode_id": "e47becba:session_6:52c34859_1",
+                "relevant": false,
+                "score": 0.10687334289668038
+              },
+              {
+                "episode_id": "e47becba:session_47:ultrachat_458322",
+                "relevant": false,
+                "score": 0.10392310041569584
+              },
+              {
+                "episode_id": "e47becba:session_24:ultrachat_45576",
+                "relevant": false,
+                "score": 0.101328222825054
+              }
+            ],
+            "ranked_top_5": [
+              44,
+              43,
+              18,
+              13,
+              41
+            ],
+            "ranked_top_5_episode_ids": [
+              "e47becba:session_44:sharegpt_BvwQVCO_0",
+              "e47becba:session_43:sharegpt_QZMeA7V_17",
+              "e47becba:session_18:sharegpt_rnG0ZuV_0",
+              "e47becba:session_13:7045db85_1",
+              "e47becba:session_41:ec6ca9ef"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_5": 0.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "e47becba",
+            "target_episode_ids": [
+              "e47becba:session_51:answer_280352e9"
+            ],
+            "target_indices": [
+              51
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "e47becba:session_51:answer_280352e9",
+                "rank": 29
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 48,
+            "category": "single-session-user",
+            "evidence_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 3,
+            "latency_ms": 0.54701000044588,
+            "mrr": 0.3333333333333333,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "8e9d538c",
+            "query_text": "How many skeins of worsted weight yarn did I find in my stash?",
+            "query_type": "single-session-user",
+            "rank": 3.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "8e9d538c:session_18:ultrachat_385827",
+                "relevant": false,
+                "score": 0.16661379094730774
+              },
+              {
+                "episode_id": "8e9d538c:session_40:ultrachat_402093",
+                "relevant": false,
+                "score": 0.15325923603682082
+              },
+              {
+                "episode_id": "8e9d538c:session_34:answer_7bdcbd23",
+                "relevant": true,
+                "score": 0.14940340788342743
+              },
+              {
+                "episode_id": "8e9d538c:session_32:sharegpt_iJhf8Lw_0",
+                "relevant": false,
+                "score": 0.1483605506756041
+              },
+              {
+                "episode_id": "8e9d538c:session_43:ultrachat_223521",
+                "relevant": false,
+                "score": 0.14819565367199947
+              },
+              {
+                "episode_id": "8e9d538c:session_8:sharegpt_eOkbbde_0",
+                "relevant": false,
+                "score": 0.14536685876335487
+              },
+              {
+                "episode_id": "8e9d538c:session_27:ultrachat_570726",
+                "relevant": false,
+                "score": 0.14310129575885036
+              },
+              {
+                "episode_id": "8e9d538c:session_45:ultrachat_549592",
+                "relevant": false,
+                "score": 0.13726024524042268
+              },
+              {
+                "episode_id": "8e9d538c:session_47:sharegpt_h3BUDsI_0",
+                "relevant": false,
+                "score": 0.13547044386108356
+              },
+              {
+                "episode_id": "8e9d538c:session_31:ultrachat_185241",
+                "relevant": false,
+                "score": 0.13432120496326183
+              }
+            ],
+            "ranked_top_5": [
+              18,
+              40,
+              34,
+              32,
+              43
+            ],
+            "ranked_top_5_episode_ids": [
+              "8e9d538c:session_18:ultrachat_385827",
+              "8e9d538c:session_40:ultrachat_402093",
+              "8e9d538c:session_34:answer_7bdcbd23",
+              "8e9d538c:session_32:sharegpt_iJhf8Lw_0",
+              "8e9d538c:session_43:ultrachat_223521"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "8e9d538c",
+            "target_episode_ids": [
+              "8e9d538c:session_34:answer_7bdcbd23"
+            ],
+            "target_indices": [
+              34
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "8e9d538c:session_34:answer_7bdcbd23",
+                "rank": 3
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "a9f6b44c:session_13:answer_cc021f81_2",
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_35:answer_cc021f81_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 12,
+            "latency_ms": 0.4524970026977826,
+            "mrr": 0.08333333333333333,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.0,
+            "precision_at_5": 0.0,
+            "query_id": "a9f6b44c",
+            "query_text": "How many bikes did I service or plan to service in March?",
+            "query_type": "multi-session",
+            "rank": 12.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "a9f6b44c:session_31:sharegpt_AqgYTct_0",
+                "relevant": false,
+                "score": 0.24830727891314888
+              },
+              {
+                "episode_id": "a9f6b44c:session_1:sharegpt_mOi5glx_0",
+                "relevant": false,
+                "score": 0.23335690592856784
+              },
+              {
+                "episode_id": "a9f6b44c:session_5:ec8d10c7_2",
+                "relevant": false,
+                "score": 0.23247833228584536
+              },
+              {
+                "episode_id": "a9f6b44c:session_9:35bc3132_2",
+                "relevant": false,
+                "score": 0.2250452739898428
+              },
+              {
+                "episode_id": "a9f6b44c:session_6:ca896bdc_1",
+                "relevant": false,
+                "score": 0.19349356463826659
+              },
+              {
+                "episode_id": "a9f6b44c:session_16:e10dfffb_1",
+                "relevant": false,
+                "score": 0.18904120560886875
+              },
+              {
+                "episode_id": "a9f6b44c:session_28:3489fa38_2",
+                "relevant": false,
+                "score": 0.184197846898045
+              },
+              {
+                "episode_id": "a9f6b44c:session_14:ec830058_1",
+                "relevant": false,
+                "score": 0.17795558746395582
+              },
+              {
+                "episode_id": "a9f6b44c:session_12:ultrachat_161276",
+                "relevant": false,
+                "score": 0.17601748607043918
+              },
+              {
+                "episode_id": "a9f6b44c:session_33:ultrachat_38281",
+                "relevant": false,
+                "score": 0.175443257379933
+              }
+            ],
+            "ranked_top_5": [
+              31,
+              1,
+              5,
+              9,
+              6
+            ],
+            "ranked_top_5_episode_ids": [
+              "a9f6b44c:session_31:sharegpt_AqgYTct_0",
+              "a9f6b44c:session_1:sharegpt_mOi5glx_0",
+              "a9f6b44c:session_5:ec8d10c7_2",
+              "a9f6b44c:session_9:35bc3132_2",
+              "a9f6b44c:session_6:ca896bdc_1"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_5": 0.0,
+            "relevant_count": 3,
+            "retrieval_accuracy": 0.0,
+            "source_id": "a9f6b44c",
+            "target_episode_ids": [
+              "a9f6b44c:session_13:answer_cc021f81_2",
+              "a9f6b44c:session_17:answer_cc021f81_3",
+              "a9f6b44c:session_35:answer_cc021f81_1"
+            ],
+            "target_indices": [
+              13,
+              17,
+              35
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "a9f6b44c:session_13:answer_cc021f81_2",
+                "rank": 35
+              },
+              {
+                "episode_id": "a9f6b44c:session_17:answer_cc021f81_3",
+                "rank": 14
+              },
+              {
+                "episode_id": "a9f6b44c:session_35:answer_cc021f81_1",
+                "rank": 12
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 51,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 2,
+            "latency_ms": 0.42679300167947076,
+            "mrr": 0.5,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "9aaed6a3",
+            "query_text": "How much cashback did I earn at SaveMart last Thursday?",
+            "query_type": "multi-session",
+            "rank": 2.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "9aaed6a3:session_12:sharegpt_znCQ12A_0",
+                "relevant": false,
+                "score": 0.18067659912154474
+              },
+              {
+                "episode_id": "9aaed6a3:session_15:answer_353d3c6d_1",
+                "relevant": true,
+                "score": 0.14795756611626038
+              },
+              {
+                "episode_id": "9aaed6a3:session_10:answer_353d3c6d_2",
+                "relevant": true,
+                "score": 0.13109613233302986
+              },
+              {
+                "episode_id": "9aaed6a3:session_28:c846422a_1",
+                "relevant": false,
+                "score": 0.12896096611898106
+              },
+              {
+                "episode_id": "9aaed6a3:session_50:ultrachat_552995",
+                "relevant": false,
+                "score": 0.0924747354521953
+              },
+              {
+                "episode_id": "9aaed6a3:session_47:sharegpt_3vbo1lF_0",
+                "relevant": false,
+                "score": 0.06779076806833007
+              },
+              {
+                "episode_id": "9aaed6a3:session_4:11e942da_2",
+                "relevant": false,
+                "score": 0.06746394736570609
+              },
+              {
+                "episode_id": "9aaed6a3:session_39:73726c40_1",
+                "relevant": false,
+                "score": 0.0558963872233684
+              },
+              {
+                "episode_id": "9aaed6a3:session_45:1bf761b8_2",
+                "relevant": false,
+                "score": 0.054592659822559876
+              },
+              {
+                "episode_id": "9aaed6a3:session_8:ultrachat_149983",
+                "relevant": false,
+                "score": 0.05433178055323403
+              }
+            ],
+            "ranked_top_5": [
+              12,
+              15,
+              10,
+              28,
+              50
+            ],
+            "ranked_top_5_episode_ids": [
+              "9aaed6a3:session_12:sharegpt_znCQ12A_0",
+              "9aaed6a3:session_15:answer_353d3c6d_1",
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_28:c846422a_1",
+              "9aaed6a3:session_50:ultrachat_552995"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 0.0,
+            "source_id": "9aaed6a3",
+            "target_episode_ids": [
+              "9aaed6a3:session_10:answer_353d3c6d_2",
+              "9aaed6a3:session_15:answer_353d3c6d_1"
+            ],
+            "target_indices": [
+              10,
+              15
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "9aaed6a3:session_10:answer_353d3c6d_2",
+                "rank": 3
+              },
+              {
+                "episode_id": "9aaed6a3:session_15:answer_353d3c6d_1",
+                "rank": 2
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 49,
+            "category": "multi-session",
+            "evidence_episode_ids": [
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 11,
+            "latency_ms": 0.5526960012502968,
+            "mrr": 0.09090909090909091,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.0,
+            "precision_at_5": 0.0,
+            "query_id": "a346bb18",
+            "query_text": "How many minutes did I exceed my target time by in the marathon?",
+            "query_type": "multi-session",
+            "rank": 11.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "a346bb18:session_3:f7835917_1",
+                "relevant": false,
+                "score": 0.24511627658413726
+              },
+              {
+                "episode_id": "a346bb18:session_41:sharegpt_sPp3NiE_0",
+                "relevant": false,
+                "score": 0.22111531849176122
+              },
+              {
+                "episode_id": "a346bb18:session_34:f2caee6b",
+                "relevant": false,
+                "score": 0.212174054115845
+              },
+              {
+                "episode_id": "a346bb18:session_35:sharegpt_ZgPsARC_0",
+                "relevant": false,
+                "score": 0.20322425483123477
+              },
+              {
+                "episode_id": "a346bb18:session_32:ultrachat_476566",
+                "relevant": false,
+                "score": 0.1992142714732409
+              },
+              {
+                "episode_id": "a346bb18:session_36:sharegpt_cYNuFCK_50",
+                "relevant": false,
+                "score": 0.1938892369498733
+              },
+              {
+                "episode_id": "a346bb18:session_39:ultrachat_157532",
+                "relevant": false,
+                "score": 0.1924947279295403
+              },
+              {
+                "episode_id": "a346bb18:session_14:84fb50bb_1",
+                "relevant": false,
+                "score": 0.18369977591554626
+              },
+              {
+                "episode_id": "a346bb18:session_22:sharegpt_1ISfZDn_0",
+                "relevant": false,
+                "score": 0.18017410117552154
+              },
+              {
+                "episode_id": "a346bb18:session_12:ultrachat_456210",
+                "relevant": false,
+                "score": 0.1792130074876986
+              }
+            ],
+            "ranked_top_5": [
+              3,
+              41,
+              34,
+              35,
+              32
+            ],
+            "ranked_top_5_episode_ids": [
+              "a346bb18:session_3:f7835917_1",
+              "a346bb18:session_41:sharegpt_sPp3NiE_0",
+              "a346bb18:session_34:f2caee6b",
+              "a346bb18:session_35:sharegpt_ZgPsARC_0",
+              "a346bb18:session_32:ultrachat_476566"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 0.0,
+            "recall_at_5": 0.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 0.0,
+            "source_id": "a346bb18",
+            "target_episode_ids": [
+              "a346bb18:session_1:answer_4934b2d7_2",
+              "a346bb18:session_23:answer_4934b2d7_1"
+            ],
+            "target_indices": [
+              1,
+              23
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "a346bb18:session_1:answer_4934b2d7_2",
+                "rank": 11
+              },
+              {
+                "episode_id": "a346bb18:session_23:answer_4934b2d7_1",
+                "rank": 27
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 47,
+            "category": "temporal-reasoning",
+            "evidence_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 9,
+            "latency_ms": 0.7976470005814917,
+            "mrr": 0.1111111111111111,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.0,
+            "query_id": "gpt4_7ddcf75f",
+            "query_text": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+            "query_type": "temporal-reasoning",
+            "rank": 9.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "gpt4_7ddcf75f:session_25:sharegpt_8t7Ps1S_5",
+                "relevant": false,
+                "score": 0.2764716424001066
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_37:7ba84ed3_2",
+                "relevant": false,
+                "score": 0.2549890734340058
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_3:sharegpt_u1AM5RT_273",
+                "relevant": false,
+                "score": 0.2539271288357735
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_22:07e6a3bd_1",
+                "relevant": false,
+                "score": 0.2513253441088093
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_5:8c652eb0_2",
+                "relevant": false,
+                "score": 0.24690612105544796
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_44:sharegpt_cYthigl_0",
+                "relevant": false,
+                "score": 0.24239017637255533
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_42:sharegpt_ZUxBndS_26",
+                "relevant": false,
+                "score": 0.23927464415248204
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_1:445e6a7a_1",
+                "relevant": false,
+                "score": 0.2388008837273546
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+                "relevant": true,
+                "score": 0.22773925188773633
+              },
+              {
+                "episode_id": "gpt4_7ddcf75f:session_38:10541a2c_1",
+                "relevant": false,
+                "score": 0.22573476155607763
+              }
+            ],
+            "ranked_top_5": [
+              25,
+              37,
+              3,
+              22,
+              5
+            ],
+            "ranked_top_5_episode_ids": [
+              "gpt4_7ddcf75f:session_25:sharegpt_8t7Ps1S_5",
+              "gpt4_7ddcf75f:session_37:7ba84ed3_2",
+              "gpt4_7ddcf75f:session_3:sharegpt_u1AM5RT_273",
+              "gpt4_7ddcf75f:session_22:07e6a3bd_1",
+              "gpt4_7ddcf75f:session_5:8c652eb0_2"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 0.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "gpt4_7ddcf75f",
+            "target_episode_ids": [
+              "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1"
+            ],
+            "target_indices": [
+              13
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "gpt4_7ddcf75f:session_13:answer_ad8a76cb_1",
+                "rank": 9
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "temporal-reasoning",
+            "evidence_episode_ids": [
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_40:answer_cf425855_2"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.6669419999525417,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.2,
+            "precision_at_5": 0.4,
+            "query_id": "e4e14d04",
+            "query_text": "How long had I been a member of 'Book Lovers Unite' when I attended the meetup?",
+            "query_type": "temporal-reasoning",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "e4e14d04:session_40:answer_cf425855_2",
+                "relevant": true,
+                "score": 0.3165346517623704
+              },
+              {
+                "episode_id": "e4e14d04:session_14:ffc627f2",
+                "relevant": false,
+                "score": 0.3131734961712197
+              },
+              {
+                "episode_id": "e4e14d04:session_33:f8de4e92_2",
+                "relevant": false,
+                "score": 0.2972653596279093
+              },
+              {
+                "episode_id": "e4e14d04:session_11:answer_cf425855_1",
+                "relevant": true,
+                "score": 0.29087086486945524
+              },
+              {
+                "episode_id": "e4e14d04:session_17:sharegpt_o54i4Oe_0",
+                "relevant": false,
+                "score": 0.2801969255022186
+              },
+              {
+                "episode_id": "e4e14d04:session_27:3db86aab_1",
+                "relevant": false,
+                "score": 0.2514574773318974
+              },
+              {
+                "episode_id": "e4e14d04:session_31:28e0ea23_1",
+                "relevant": false,
+                "score": 0.24547577453236769
+              },
+              {
+                "episode_id": "e4e14d04:session_18:7f5e5351_2",
+                "relevant": false,
+                "score": 0.24517556447188565
+              },
+              {
+                "episode_id": "e4e14d04:session_9:sharegpt_HRpe8C8_0",
+                "relevant": false,
+                "score": 0.24415448287275304
+              },
+              {
+                "episode_id": "e4e14d04:session_19:d64a0896",
+                "relevant": false,
+                "score": 0.24222075904883766
+              }
+            ],
+            "ranked_top_5": [
+              40,
+              14,
+              33,
+              11,
+              17
+            ],
+            "ranked_top_5_episode_ids": [
+              "e4e14d04:session_40:answer_cf425855_2",
+              "e4e14d04:session_14:ffc627f2",
+              "e4e14d04:session_33:f8de4e92_2",
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_17:sharegpt_o54i4Oe_0"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "e4e14d04",
+            "target_episode_ids": [
+              "e4e14d04:session_11:answer_cf425855_1",
+              "e4e14d04:session_40:answer_cf425855_2"
+            ],
+            "target_indices": [
+              11,
+              40
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "e4e14d04:session_11:answer_cf425855_1",
+                "rank": 4
+              },
+              {
+                "episode_id": "e4e14d04:session_40:answer_cf425855_2",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 49,
+            "category": "knowledge-update",
+            "evidence_episode_ids": [
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_7:answer_b0f3dfff_1"
+            ],
+            "false_retrieval_rate": 0.0,
+            "first_relevant_rank": 1,
+            "latency_ms": 0.430334999691695,
+            "mrr": 1.0,
+            "precision_at_1": 1.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "5a4f22c0",
+            "query_text": "What company is Rachel, an old colleague from my previous company, currently working at?",
+            "query_type": "knowledge-update",
+            "rank": 1.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "5a4f22c0:session_7:answer_b0f3dfff_1",
+                "relevant": true,
+                "score": 0.1944208074130631
+              },
+              {
+                "episode_id": "5a4f22c0:session_27:sharegpt_hUAh1Tu_0",
+                "relevant": false,
+                "score": 0.1589968514760493
+              },
+              {
+                "episode_id": "5a4f22c0:session_5:ultrachat_208478",
+                "relevant": false,
+                "score": 0.10673409346835329
+              },
+              {
+                "episode_id": "5a4f22c0:session_24:sharegpt_w6jtPKO_0",
+                "relevant": false,
+                "score": 0.09539758935030958
+              },
+              {
+                "episode_id": "5a4f22c0:session_12:sharegpt_yJMgmG3_0",
+                "relevant": false,
+                "score": 0.09517337345336013
+              },
+              {
+                "episode_id": "5a4f22c0:session_44:sharegpt_RgCcVah_0",
+                "relevant": false,
+                "score": 0.08383323783726189
+              },
+              {
+                "episode_id": "5a4f22c0:session_15:sharegpt_IMtsj65_0",
+                "relevant": false,
+                "score": 0.07360710728994402
+              },
+              {
+                "episode_id": "5a4f22c0:session_8:ultrachat_295200",
+                "relevant": false,
+                "score": 0.06865629724095228
+              },
+              {
+                "episode_id": "5a4f22c0:session_9:sharegpt_YBkX9I1_0",
+                "relevant": false,
+                "score": 0.06600496319475004
+              },
+              {
+                "episode_id": "5a4f22c0:session_42:sharegpt_AndeHJY_0",
+                "relevant": false,
+                "score": 0.06306165512404276
+              }
+            ],
+            "ranked_top_5": [
+              7,
+              27,
+              5,
+              24,
+              12
+            ],
+            "ranked_top_5_episode_ids": [
+              "5a4f22c0:session_7:answer_b0f3dfff_1",
+              "5a4f22c0:session_27:sharegpt_hUAh1Tu_0",
+              "5a4f22c0:session_5:ultrachat_208478",
+              "5a4f22c0:session_24:sharegpt_w6jtPKO_0",
+              "5a4f22c0:session_12:sharegpt_yJMgmG3_0"
+            ],
+            "recall_at_1": 0.5,
+            "recall_at_10": 0.5,
+            "recall_at_5": 0.5,
+            "relevant_count": 2,
+            "retrieval_accuracy": 1.0,
+            "source_id": "5a4f22c0",
+            "target_episode_ids": [
+              "5a4f22c0:session_40:answer_b0f3dfff_2",
+              "5a4f22c0:session_7:answer_b0f3dfff_1"
+            ],
+            "target_indices": [
+              40,
+              7
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "5a4f22c0:session_40:answer_b0f3dfff_2",
+                "rank": 11
+              },
+              {
+                "episode_id": "5a4f22c0:session_7:answer_b0f3dfff_1",
+                "rank": 1
+              }
+            ],
+            "top1_accuracy": 1.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 45,
+            "category": "single-session-assistant",
+            "evidence_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 5,
+            "latency_ms": 0.5540059974009637,
+            "mrr": 0.2,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "89527b6b",
+            "query_text": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+            "query_type": "single-session-assistant",
+            "rank": 5.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "89527b6b:session_38:ultrachat_11001",
+                "relevant": false,
+                "score": 0.544271394915751
+              },
+              {
+                "episode_id": "89527b6b:session_19:sharegpt_lFWJf2J_23",
+                "relevant": false,
+                "score": 0.5317061528234976
+              },
+              {
+                "episode_id": "89527b6b:session_3:4e147c90",
+                "relevant": false,
+                "score": 0.5270700257669279
+              },
+              {
+                "episode_id": "89527b6b:session_44:ultrachat_468629",
+                "relevant": false,
+                "score": 0.5190986062958569
+              },
+              {
+                "episode_id": "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+                "relevant": true,
+                "score": 0.5121520027959939
+              },
+              {
+                "episode_id": "89527b6b:session_9:ultrachat_442154",
+                "relevant": false,
+                "score": 0.46015648041811186
+              },
+              {
+                "episode_id": "89527b6b:session_25:ultrachat_212115",
+                "relevant": false,
+                "score": 0.45632214756809936
+              },
+              {
+                "episode_id": "89527b6b:session_6:sharegpt_6IlbjUn_0",
+                "relevant": false,
+                "score": 0.44801753052630205
+              },
+              {
+                "episode_id": "89527b6b:session_28:sharegpt_kshUqZh_6",
+                "relevant": false,
+                "score": 0.4234482924149153
+              },
+              {
+                "episode_id": "89527b6b:session_33:ultrachat_350265",
+                "relevant": false,
+                "score": 0.4182545062922819
+              }
+            ],
+            "ranked_top_5": [
+              38,
+              19,
+              3,
+              44,
+              16
+            ],
+            "ranked_top_5_episode_ids": [
+              "89527b6b:session_38:ultrachat_11001",
+              "89527b6b:session_19:sharegpt_lFWJf2J_23",
+              "89527b6b:session_3:4e147c90",
+              "89527b6b:session_44:ultrachat_468629",
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "89527b6b",
+            "target_episode_ids": [
+              "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0"
+            ],
+            "target_indices": [
+              16
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "89527b6b:session_16:answer_sharegpt_YkWn1Ne_0",
+                "rank": 5
+              }
+            ],
+            "top1_accuracy": 0.0
+          },
+          {
+            "answerable": true,
+            "candidate_count": 50,
+            "category": "single-session-assistant",
+            "evidence_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000"
+            ],
+            "false_retrieval_rate": 1.0,
+            "first_relevant_rank": 2,
+            "latency_ms": 0.44305000119493343,
+            "mrr": 0.5,
+            "precision_at_1": 0.0,
+            "precision_at_10": 0.1,
+            "precision_at_5": 0.2,
+            "query_id": "778164c6",
+            "query_text": "I was looking back at our previous conversation about Caribbean dishes and I was wondering, what was the name of that Jamaican dish you recommended I try with snapper that has fruit in it?",
+            "query_type": "single-session-assistant",
+            "rank": 2.0,
+            "ranked_top_10": [
+              {
+                "episode_id": "778164c6:session_22:sharegpt_ki9IVDq_6",
+                "relevant": false,
+                "score": 0.50126632921131
+              },
+              {
+                "episode_id": "778164c6:session_47:answer_ultrachat_399000",
+                "relevant": true,
+                "score": 0.3862825399957553
+              },
+              {
+                "episode_id": "778164c6:session_24:sharegpt_CyJ3dal_43",
+                "relevant": false,
+                "score": 0.36712139522218157
+              },
+              {
+                "episode_id": "778164c6:session_4:ultrachat_578090",
+                "relevant": false,
+                "score": 0.3255559869593225
+              },
+              {
+                "episode_id": "778164c6:session_1:ultrachat_336538",
+                "relevant": false,
+                "score": 0.3165776942925211
+              },
+              {
+                "episode_id": "778164c6:session_10:sharegpt_CMe0Odo_0",
+                "relevant": false,
+                "score": 0.3159625882684505
+              },
+              {
+                "episode_id": "778164c6:session_31:1340826c",
+                "relevant": false,
+                "score": 0.31433394923908614
+              },
+              {
+                "episode_id": "778164c6:session_15:ultrachat_144598",
+                "relevant": false,
+                "score": 0.31322027423011867
+              },
+              {
+                "episode_id": "778164c6:session_21:ultrachat_346016",
+                "relevant": false,
+                "score": 0.3023778396734023
+              },
+              {
+                "episode_id": "778164c6:session_3:2d74df23_3",
+                "relevant": false,
+                "score": 0.301047820067577
+              }
+            ],
+            "ranked_top_5": [
+              22,
+              47,
+              24,
+              4,
+              1
+            ],
+            "ranked_top_5_episode_ids": [
+              "778164c6:session_22:sharegpt_ki9IVDq_6",
+              "778164c6:session_47:answer_ultrachat_399000",
+              "778164c6:session_24:sharegpt_CyJ3dal_43",
+              "778164c6:session_4:ultrachat_578090",
+              "778164c6:session_1:ultrachat_336538"
+            ],
+            "recall_at_1": 0.0,
+            "recall_at_10": 1.0,
+            "recall_at_5": 1.0,
+            "relevant_count": 1,
+            "retrieval_accuracy": 0.0,
+            "source_id": "778164c6",
+            "target_episode_ids": [
+              "778164c6:session_47:answer_ultrachat_399000"
+            ],
+            "target_indices": [
+              47
+            ],
+            "target_ranks": [
+              {
+                "episode_id": "778164c6:session_47:answer_ultrachat_399000",
+                "rank": 2
+              }
+            ],
+            "top1_accuracy": 0.0
+          }
+        ],
+        "reader_context_query_results": [],
+        "seed": 1
+      }
+    ]
+  },
+  "seed_level_summary": {
+    "bm25": {
+      "mrr": {
+        "mean": 0.8699999999999999,
+        "per_seed": [
+          0.8699999999999999,
+          0.8699999999999999
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "precision_at_1": {
+        "mean": 0.8,
+        "per_seed": [
+          0.8,
+          0.8
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "precision_at_10": {
+        "mean": 0.15,
+        "per_seed": [
+          0.15,
+          0.15
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "precision_at_5": {
+        "mean": 0.3,
+        "per_seed": [
+          0.3,
+          0.3
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "recall_at_1": {
+        "mean": 0.5833333333333333,
+        "per_seed": [
+          0.5833333333333333,
+          0.5833333333333333
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "recall_at_10": {
+        "mean": 0.9666666666666666,
+        "per_seed": [
+          0.9666666666666666,
+          0.9666666666666666
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "recall_at_5": {
+        "mean": 0.9666666666666666,
+        "per_seed": [
+          0.9666666666666666,
+          0.9666666666666666
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "retrieval_accuracy": {
+        "mean": 0.8,
+        "per_seed": [
+          0.8,
+          0.8
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      }
+    },
+    "dense_vector_rag": {
+      "mrr": {
+        "mean": 0.38531696273075583,
+        "per_seed": [
+          0.38531696273075583,
+          0.38531696273075583
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "precision_at_1": {
+        "mean": 0.2,
+        "per_seed": [
+          0.2,
+          0.2
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "precision_at_10": {
+        "mean": 0.09,
+        "per_seed": [
+          0.09,
+          0.09
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "precision_at_5": {
+        "mean": 0.16,
+        "per_seed": [
+          0.16,
+          0.16
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "recall_at_1": {
+        "mean": 0.1,
+        "per_seed": [
+          0.1,
+          0.1
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "recall_at_10": {
+        "mean": 0.65,
+        "per_seed": [
+          0.65,
+          0.65
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "recall_at_5": {
+        "mean": 0.55,
+        "per_seed": [
+          0.55,
+          0.55
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      },
+      "retrieval_accuracy": {
+        "mean": 0.2,
+        "per_seed": [
+          0.2,
+          0.2
+        ],
+        "seed_count": 2,
+        "std": 0.0
+      }
+    }
+  },
+  "statistical_comparisons": {
+    "cluster_unit": "explicit cluster_id, then source_id, then query_id",
+    "comparisons": {
+      "dense_vector_rag": {
+        "mrr": {
+          "ci95": [
+            -0.6842446011842565,
+            -0.2797650644374783
+          ],
+          "mean_delta": -0.4846830372692441,
+          "n_paired_clusters": 10,
+          "n_paired_observations": 20,
+          "n_paired_queries": 10,
+          "p_value": 0.0078125,
+          "p_value_bh": 0.0625,
+          "reference_method": "bm25"
+        },
+        "precision_at_1": {
+          "ci95": [
+            -0.9,
+            -0.3
+          ],
+          "mean_delta": -0.6,
+          "n_paired_clusters": 10,
+          "n_paired_observations": 20,
+          "n_paired_queries": 10,
+          "p_value": 0.03125,
+          "p_value_bh": 0.0625,
+          "reference_method": "bm25"
+        },
+        "precision_at_10": {
+          "ci95": [
+            -0.11000000000000001,
+            -0.01
+          ],
+          "mean_delta": -0.06,
+          "n_paired_clusters": 10,
+          "n_paired_observations": 20,
+          "n_paired_queries": 10,
+          "p_value": 0.125,
+          "p_value_bh": 0.125,
+          "reference_method": "bm25"
+        },
+        "precision_at_5": {
+          "ci95": [
+            -0.24000000000000005,
+            -0.04
+          ],
+          "mean_delta": -0.13999999999999999,
+          "n_paired_clusters": 10,
+          "n_paired_observations": 20,
+          "n_paired_queries": 10,
+          "p_value": 0.0625,
+          "p_value_bh": 0.08333333333333333,
+          "reference_method": "bm25"
+        },
+        "recall_at_1": {
+          "ci95": [
+            -0.7666666666666666,
+            -0.2
+          ],
+          "mean_delta": -0.4833333333333333,
+          "n_paired_clusters": 10,
+          "n_paired_observations": 20,
+          "n_paired_queries": 10,
+          "p_value": 0.03125,
+          "p_value_bh": 0.0625,
+          "reference_method": "bm25"
+        },
+        "recall_at_10": {
+          "ci95": [
+            -0.5833333333333333,
+            -0.1
+          ],
+          "mean_delta": -0.31666666666666665,
+          "n_paired_clusters": 10,
+          "n_paired_observations": 20,
+          "n_paired_queries": 10,
+          "p_value": 0.125,
+          "p_value_bh": 0.125,
+          "reference_method": "bm25"
+        },
+        "recall_at_5": {
+          "ci95": [
+            -0.7,
+            -0.15
+          ],
+          "mean_delta": -0.41666666666666663,
+          "n_paired_clusters": 10,
+          "n_paired_observations": 20,
+          "n_paired_queries": 10,
+          "p_value": 0.0625,
+          "p_value_bh": 0.08333333333333333,
+          "reference_method": "bm25"
+        },
+        "retrieval_accuracy": {
+          "ci95": [
+            -0.9,
+            -0.3
+          ],
+          "mean_delta": -0.6,
+          "n_paired_clusters": 10,
+          "n_paired_observations": 20,
+          "n_paired_queries": 10,
+          "p_value": 0.03125,
+          "p_value_bh": 0.0625,
+          "reference_method": "bm25"
+        }
+      }
+    },
+    "confidence_interval": "95% percentile paired-cluster bootstrap",
+    "multiple_testing_correction": "Benjamini-Hochberg across methods and metrics",
+    "reference_method": "bm25",
+    "test": "two-sided paired sign-flip permutation over independent clusters"
+  }
+}

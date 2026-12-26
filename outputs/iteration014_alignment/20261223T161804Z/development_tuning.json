@@ -1,0 +1,1346 @@
+{
+  "cue_only_ambiguity_thresholds": {
+    "ca3_binary_support": 0.03309579979175703,
+    "ca3_rate": 0.038425565142263696,
+    "ca3_temporal_active": 0.06086783845367527,
+    "dg": 0.09662764052870443,
+    "ec": 0.16898159235484356
+  },
+  "development_seeds": [
+    0,
+    1
+  ],
+  "learning_rate_and_update_budget_selection": {
+    "ca3_binary_support/full_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.45718511800004175,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5190175239481344,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5375742920181275,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5265176384831363,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5008331883827295,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5374797822908113,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5217416291993806,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5266647980623724,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.52181672775796,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5180275073310653,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5279804543905593,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5057642764742128,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5278906356045976,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5280787243118766,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5317408937105187,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5693829465694877,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.527554580888617,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5511380382686959,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5716424120148251,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5740469082607587,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5516535943762693,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5732487270750203,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5740712914303613,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5740718188243327,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.45718511800004175,
+        "learning_rate": 0.001,
+        "update_budget": 1
+      }
+    },
+    "ca3_binary_support/masked_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.41032880048973885,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.46439048093471397,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5064299577596734,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5178510844909283,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4383820381861476,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.506335434309551,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5207593843121359,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5093343913923638,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4906711940199079,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5170771130391127,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5177387726499814,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5086841360223384,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5114458940761057,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5177872762438852,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5114146528354919,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5578609958879559,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5097292203716643,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5300422257140216,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5573675918243988,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5563837201928669,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5304055326117684,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5567977447280255,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5563697857382847,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5563694836213076,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.41032880048973885,
+        "learning_rate": 0.001,
+        "update_budget": 1
+      }
+    },
+    "ca3_rate/full_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.5195913780342774,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5655485737945847,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5523906634642974,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5329074130649083,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5552546952394344,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.552295105948202,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5280679429294485,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5178895676226158,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5523473726602242,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5243584201235385,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5190264965547139,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5360739780037497,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5342999829806598,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5191078953993224,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5540760315746465,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5668332053957812,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.518666917215313,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.55754878599128,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5687030733419866,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5703714415114755,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5580254591180311,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5697947159533328,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5703888735302977,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5703892502538169,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.5178895676226158,
+        "learning_rate": 0.003,
+        "update_budget": 32
+      }
+    },
+    "ca3_rate/masked_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.5117872817925497,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5421422160289217,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5446389898623194,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5171814009943725,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5474661911563544,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5445435086642043,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5279352885915365,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5168089438414457,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5367766786935809,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5240331034577228,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.517717608377114,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5270285533071053,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5185820397220561,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5177764465275809,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5458405109733966,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5694357471896765,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5174449446321852,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5577171350920453,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5716354451545953,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5736274872260699,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5582501403553828,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5727951308229156,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5736529068363296,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5736534563574858,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.5117872817925497,
+        "learning_rate": 0.001,
+        "update_budget": 1
+      }
+    },
+    "ca3_temporal_active/full_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.5196787660633218,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5658719242330696,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5530365693093191,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5258265373052959,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5398790300444429,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.552941879140996,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5290114042998144,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5262751183139572,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5451074658972542,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.525442840072718,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5274711870069756,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5287514221845203,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5272085921865319,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5275587462175234,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5471765210114687,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5724340137241497,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5270866084819081,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5594328251691791,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5756458190477061,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5784991133330417,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5600238240487947,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5773544654250582,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5785363167844548,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5785371214616787,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.5196787660633218,
+        "learning_rate": 0.001,
+        "update_budget": 1
+      }
+    },
+    "ca3_temporal_active/masked_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.46504697185959193,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4957600382492861,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5143845920436559,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.525848998966306,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4931601455538692,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5142903636323428,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5211237452382383,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.525687307703543,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5142275808140048,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5174209807837045,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5267374150886086,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5194766006756909,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.527242448838028,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5268123194874219,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5464692081103274,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5709821187602471,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5264005310532784,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5586548202033756,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5733376674451867,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5750612434860093,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5592352354869611,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5744641996334972,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5750793193654753,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5750797100262102,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.46504697185959193,
+        "learning_rate": 0.001,
+        "update_budget": 1
+      }
+    },
+    "dg/full_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.4278273137122219,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4166843087428067,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.3899571107608471,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.4013729002945139,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4281143751894018,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.3898871671702164,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.404198676360221,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.4587564719556868,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.3959327928791074,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.40713734352619013,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.4657309856383512,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.4801993503264651,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.40277566705533907,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4656993986057079,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.4802892294569107,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5021856058427205,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4658631484420585,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4896049050361843,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5054306416264036,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5087815375511517,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4898078163798153,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5076215065560605,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5088139162153595,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5088146164192959,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.3898871671702164,
+        "learning_rate": 0.003,
+        "update_budget": 4
+      }
+    },
+    "dg/masked_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.3728598236937707,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.3609912634896892,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.34054729641490344,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.3429728712529656,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.3648447580950418,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.3404733276591374,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.34554223971987114,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.4095245094252718,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.3467869556964528,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.36386651372741,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.4162189751837363,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.4580200304960931,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.33663745036401793,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.41613097231585316,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.4503607315898075,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.46850447011572494,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4165635466196549,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4522581692304921,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.46922509432374393,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.4697207009187656,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4526272209821024,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4695024466641382,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.46972680199283334,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.4697269335007501,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.33663745036401793,
+        "learning_rate": 0.03,
+        "update_budget": 1
+      }
+    },
+    "ec/full_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.3875989796700286,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.38889480870861615,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.41026028940844744,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.46499001834308695,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.3779068623508158,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4101731602471779,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.4598247800828056,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5028522511363196,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4017629263785013,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4704763470697765,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.510408844987517,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.4796255853155421,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.45864404509027956,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5103753077269757,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.4806567455302241,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.510911233368512,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5105188574020496,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4902274805315417,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5268006234569517,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5272441942804786,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4904818366673268,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5271266318279022,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5272445856617014,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5272445937438024,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.3779068623508158,
+        "learning_rate": 0.003,
+        "update_budget": 1
+      }
+    },
+    "ec/masked_write": {
+      "development_candidates": [
+        {
+          "dev_payload_loss": 0.37177805737115177,
+          "learning_rate": 0.001,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.3569164824599683,
+          "learning_rate": 0.001,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.37732477457700975,
+          "learning_rate": 0.001,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.46373336853155056,
+          "learning_rate": 0.001,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.36172107247764573,
+          "learning_rate": 0.003,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.37723526837942856,
+          "learning_rate": 0.003,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.4663725770112772,
+          "learning_rate": 0.003,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5027121903757551,
+          "learning_rate": 0.003,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.36895443407955425,
+          "learning_rate": 0.01,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.46922149234113464,
+          "learning_rate": 0.01,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.4945198188213824,
+          "learning_rate": 0.01,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.48228473987429077,
+          "learning_rate": 0.01,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.46520544706415534,
+          "learning_rate": 0.03,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4944699394120312,
+          "learning_rate": 0.03,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.48453558150448706,
+          "learning_rate": 0.03,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5195877252738588,
+          "learning_rate": 0.03,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.5025045415728109,
+          "learning_rate": 0.1,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.4877331327837015,
+          "learning_rate": 0.1,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.5362352609556371,
+          "learning_rate": 0.1,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5366930740614752,
+          "learning_rate": 0.1,
+          "update_budget": 32
+        },
+        {
+          "dev_payload_loss": 0.4881524498394127,
+          "learning_rate": 0.3,
+          "update_budget": 1
+        },
+        {
+          "dev_payload_loss": 0.5365720020146507,
+          "learning_rate": 0.3,
+          "update_budget": 4
+        },
+        {
+          "dev_payload_loss": 0.536695987179185,
+          "learning_rate": 0.3,
+          "update_budget": 12
+        },
+        {
+          "dev_payload_loss": 0.5366960496116704,
+          "learning_rate": 0.3,
+          "update_budget": 32
+        }
+      ],
+      "development_seeds": [
+        0,
+        1
+      ],
+      "selected": {
+        "dev_payload_loss": 0.3569164824599683,
+        "learning_rate": 0.001,
+        "update_budget": 4
+      }
+    }
+  },
+  "threshold_selection_source": "development identity labels only; no payload targets used"
+}

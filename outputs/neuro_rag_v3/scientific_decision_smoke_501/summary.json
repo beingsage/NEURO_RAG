@@ -1,0 +1,500 @@
+{
+  "ca1_changed": false,
+  "decision": "scientific decision based on untouched load-24 metrics",
+  "frozen_reference": "v3-synthetic-16 random_features scale 0.75 fixed_count",
+  "higher_loads_run": false,
+  "load": 24,
+  "per_seed": [
+    {
+      "complementary_inference": {
+        "cohorts": {
+          "rate_dg": {
+            "complete": {
+              "energy_selected_hypothesis_counts": {
+                "mask_aware_ec": 0,
+                "precompetition_dg": 0,
+                "sparse_dg": 24
+              },
+              "mask_aware_ec": {
+                "final_energy": 24.57226474018156,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.049335726884841544,
+                "projected_stationarity_residual": 4.415531349146626,
+                "sparse_constraint": 1.0
+              },
+              "precompetition_dg": {
+                "final_energy": 172.6394084871611,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 1.2121407780303928,
+                "projected_stationarity_residual": 218.70346525199892,
+                "sparse_constraint": 1.0
+              },
+              "sparse_dg": {
+                "final_energy": 24.571165422243308,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.04957666397637807,
+                "projected_stationarity_residual": 4.367996608967193,
+                "sparse_constraint": 1.0
+              }
+            },
+            "corrupted": {
+              "energy_selected_hypothesis_counts": {
+                "mask_aware_ec": 24,
+                "precompetition_dg": 0,
+                "sparse_dg": 0
+              },
+              "mask_aware_ec": {
+                "final_energy": 44.35017737620514,
+                "identity_accuracy": 0.9583333333333334,
+                "iterations": 2.3333333333333335,
+                "payload_nre": 0.4854464676534962,
+                "projected_stationarity_residual": 503.7537909668676,
+                "sparse_constraint": 0.2916666666666667
+              },
+              "precompetition_dg": {
+                "final_energy": 276.80333958989763,
+                "identity_accuracy": 0.7916666666666666,
+                "iterations": 7.333333333333333,
+                "payload_nre": 1.7431815814612148,
+                "projected_stationarity_residual": 508.9781939398052,
+                "sparse_constraint": 0.9166666666666666
+              },
+              "sparse_dg": {
+                "final_energy": 64.4448661671561,
+                "identity_accuracy": 0.9166666666666666,
+                "iterations": 8.0,
+                "payload_nre": 0.6232537017636732,
+                "projected_stationarity_residual": 43.51941960876226,
+                "sparse_constraint": 1.0
+              }
+            },
+            "identifying_partial": {
+              "energy_selected_hypothesis_counts": {
+                "mask_aware_ec": 24,
+                "precompetition_dg": 0,
+                "sparse_dg": 0
+              },
+              "mask_aware_ec": {
+                "final_energy": 18.384334471363232,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.0476918876504423,
+                "projected_stationarity_residual": 3.6751686314769128,
+                "sparse_constraint": 1.0
+              },
+              "precompetition_dg": {
+                "final_energy": 122.66146309779147,
+                "identity_accuracy": 0.9583333333333334,
+                "iterations": 8.0,
+                "payload_nre": 1.2491620879386935,
+                "projected_stationarity_residual": 153.48314397433822,
+                "sparse_constraint": 1.0
+              },
+              "sparse_dg": {
+                "final_energy": 29.054580304122155,
+                "identity_accuracy": 0.9583333333333334,
+                "iterations": 8.0,
+                "payload_nre": 0.45474983188206713,
+                "projected_stationarity_residual": 28.023039651772915,
+                "sparse_constraint": 1.0
+              }
+            },
+            "unseen_mask": {
+              "energy_selected_hypothesis_counts": {
+                "mask_aware_ec": 24,
+                "precompetition_dg": 0,
+                "sparse_dg": 0
+              },
+              "mask_aware_ec": {
+                "final_energy": 18.398530083930368,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.050003431272830114,
+                "projected_stationarity_residual": 4.082763059362057,
+                "sparse_constraint": 1.0
+              },
+              "precompetition_dg": {
+                "final_energy": 174.2793352410391,
+                "identity_accuracy": 0.875,
+                "iterations": 7.333333333333333,
+                "payload_nre": 1.4501313914990144,
+                "projected_stationarity_residual": 456.348765799322,
+                "sparse_constraint": 0.9166666666666666
+              },
+              "sparse_dg": {
+                "final_energy": 32.85311675284158,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.5696238571780552,
+                "projected_stationarity_residual": 36.45826534325956,
+                "sparse_constraint": 1.0
+              }
+            }
+          },
+          "spiking_dg": {
+            "complete": {
+              "energy_selected_hypothesis_counts": {
+                "mask_aware_ec": 2,
+                "precompetition_dg": 0,
+                "sparse_dg": 22
+              },
+              "mask_aware_ec": {
+                "final_energy": 24.488519530160396,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.054229634886719516,
+                "projected_stationarity_residual": 5.134385581818643,
+                "sparse_constraint": 1.0
+              },
+              "precompetition_dg": {
+                "final_energy": 248.40775538591447,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 1.4282183561131183,
+                "projected_stationarity_residual": 280.4813819530463,
+                "sparse_constraint": 1.0
+              },
+              "sparse_dg": {
+                "final_energy": 24.487482921660174,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.054493458266640774,
+                "projected_stationarity_residual": 5.038062873594891,
+                "sparse_constraint": 1.0
+              }
+            },
+            "corrupted": {
+              "energy_selected_hypothesis_counts": {
+                "mask_aware_ec": 24,
+                "precompetition_dg": 0,
+                "sparse_dg": 0
+              },
+              "mask_aware_ec": {
+                "final_energy": 44.860971308253575,
+                "identity_accuracy": 1.0,
+                "iterations": 1.0,
+                "payload_nre": 0.5207871886296375,
+                "projected_stationarity_residual": 701.1481239733566,
+                "sparse_constraint": 0.125
+              },
+              "precompetition_dg": {
+                "final_energy": 344.80093813377533,
+                "identity_accuracy": 0.9583333333333334,
+                "iterations": 7.333333333333333,
+                "payload_nre": 1.9816793942720228,
+                "projected_stationarity_residual": 710.9022491362535,
+                "sparse_constraint": 0.9166666666666666
+              },
+              "sparse_dg": {
+                "final_energy": 60.811370349615494,
+                "identity_accuracy": 0.875,
+                "iterations": 8.0,
+                "payload_nre": 0.5611657433554679,
+                "projected_stationarity_residual": 52.61893491335714,
+                "sparse_constraint": 1.0
+              }
+            },
+            "identifying_partial": {
+              "energy_selected_hypothesis_counts": {
+                "mask_aware_ec": 24,
+                "precompetition_dg": 0,
+                "sparse_dg": 0
+              },
+              "mask_aware_ec": {
+                "final_energy": 18.29909479287637,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.05411100462039559,
+                "projected_stationarity_residual": 3.898504700959101,
+                "sparse_constraint": 1.0
+              },
+              "precompetition_dg": {
+                "final_energy": 146.3255340221262,
+                "identity_accuracy": 0.9583333333333334,
+                "iterations": 8.0,
+                "payload_nre": 1.35548981161303,
+                "projected_stationarity_residual": 180.52858081088746,
+                "sparse_constraint": 1.0
+              },
+              "sparse_dg": {
+                "final_energy": 28.15600951656448,
+                "identity_accuracy": 0.9583333333333334,
+                "iterations": 8.0,
+                "payload_nre": 0.4220776125582371,
+                "projected_stationarity_residual": 32.51786875489534,
+                "sparse_constraint": 1.0
+              }
+            },
+            "unseen_mask": {
+              "energy_selected_hypothesis_counts": {
+                "mask_aware_ec": 24,
+                "precompetition_dg": 0,
+                "sparse_dg": 0
+              },
+              "mask_aware_ec": {
+                "final_energy": 18.309411404472538,
+                "identity_accuracy": 1.0,
+                "iterations": 8.0,
+                "payload_nre": 0.05804415999814572,
+                "projected_stationarity_residual": 4.275951374676615,
+                "sparse_constraint": 1.0
+              },
+              "precompetition_dg": {
+                "final_energy": 151.6492325214521,
+                "identity_accuracy": 0.875,
+                "iterations": 8.0,
+                "payload_nre": 1.4819398099695862,
+                "projected_stationarity_residual": 174.94739379162766,
+                "sparse_constraint": 1.0
+              },
+              "sparse_dg": {
+                "final_energy": 28.201168868841958,
+                "identity_accuracy": 0.9583333333333334,
+                "iterations": 8.0,
+                "payload_nre": 0.48244697735471137,
+                "projected_stationarity_residual": 34.312447545040406,
+                "sparse_constraint": 1.0
+              }
+            }
+          }
+        },
+        "seed": 501
+      },
+      "conventional_baselines": {
+        "direct_mask_aware_rls": {
+          "acquisition_seconds": 0.0018487180000192893,
+          "acquisition_updates": 24,
+          "payload_nre_by_cohort": {
+            "complete": 3.386798041397284e-05,
+            "corrupted": 0.5405009096016429,
+            "identifying_partial": 0.4026590926958546,
+            "unseen_mask": 0.39755773389854343
+          },
+          "persistent_acquisition_bytes": 41472,
+          "persistent_inference_bytes": 4608,
+          "recall_seconds_by_cohort": {
+            "complete": 0.026624322000088796,
+            "corrupted": 0.026730627999995704,
+            "identifying_partial": 0.02140654100003303,
+            "unseen_mask": 0.02109281700018073
+          }
+        },
+        "kernel_associative_memory": {
+          "acquisition_protocol": "batch kernel ridge fit",
+          "acquisition_updates": 0,
+          "fit_seconds_batch": 0.0004963320000115345,
+          "payload_nre_by_cohort": {
+            "complete": 0.0017905035554724054,
+            "corrupted": 0.44407483324699076,
+            "identifying_partial": 0.3123498008723167,
+            "unseen_mask": 0.3406087626572371
+          },
+          "persistent_acquisition_bytes": 0,
+          "persistent_inference_bytes": 15368,
+          "recall_seconds_by_cohort": {
+            "complete": 0.026624322000088796,
+            "corrupted": 0.026730627999995704,
+            "identifying_partial": 0.02140654100003303,
+            "unseen_mask": 0.02109281700018073
+          }
+        },
+        "masked_nearest_neighbor": {
+          "acquisition_updates": 24,
+          "inference_uses_candidate_memory": true,
+          "payload_nre_by_cohort": {
+            "complete": 0.0,
+            "corrupted": 0.0,
+            "identifying_partial": 0.0,
+            "unseen_mask": 0.0
+          },
+          "persistent_acquisition_bytes": 0,
+          "persistent_inference_bytes": 15360,
+          "recall_seconds_by_cohort": {
+            "complete": 0.026624322000088796,
+            "corrupted": 0.026730627999995704,
+            "identifying_partial": 0.02140654100003303,
+            "unseen_mask": 0.02109281700018073
+          }
+        }
+      },
+      "oracle": {
+        "ambiguous_rejection_rate_at_tie_boundary": 1.0,
+        "explicit_hypotheses": {
+          "ambiguity_query_compatible_episodes": [
+            1,
+            2
+          ],
+          "ambiguity_query_episode_posterior": [
+            0.0,
+            0.5,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ambiguous_query_minimum_expected_payload_nre": 0.5684509337112962,
+          "corruption_channel": "exact fixed-count sign flips per observed modality/context",
+          "stored_episode_count": 24,
+          "stored_memory_prior": 0.5,
+          "unstored_observation": {
+            "mixture": {
+              "independent_standard_normal": 0.5,
+              "near_duplicate_gaussian_sigma": 0.01
+            },
+            "prior": 0.5
+          }
+        },
+        "frontier": [
+          {
+            "accepted_payload_nre": 0.0,
+            "accepted_queries": 24,
+            "false_acceptance_by_cohort": {
+              "near_duplicate_unstored": 0.0,
+              "valid_unstored": 0.0
+            },
+            "identifying_coverage": 1.0,
+            "posterior_threshold": 0.0
+          },
+          {
+            "accepted_payload_nre": 0.0,
+            "accepted_queries": 24,
+            "false_acceptance_by_cohort": {
+              "near_duplicate_unstored": 0.0,
+              "valid_unstored": 0.0
+            },
+            "identifying_coverage": 1.0,
+            "posterior_threshold": 1.0
+          }
+        ],
+        "minimum_expected_payload_nre_positive": 0.0,
+        "seed": 501,
+        "stored_and_unstored_supports_are_mutually_singular_for_this_generator": true,
+        "stored_hypothesis_prior": 0.5,
+        "unstored_hypothesis_prior": 0.5
+      },
+      "seed": 501,
+      "sparsity_sweep": {
+        "levels": {
+          "0.05": {
+            "active_dg_to_ca3_and_ca1_operations": 648,
+            "active_outgoing_synaptic_operations": 648,
+            "backward_interference_nre": 0.00015836291294843676,
+            "between_episode_cosine_mean": 0.06344119748677461,
+            "ca1_acquisition_seconds": 0.0009918409994043031,
+            "ca1_updates": 24,
+            "complete_payload_nre": 0.0037428213703900267,
+            "corrupted_payload_nre": 0.9940028889357858,
+            "corruption_identity_accuracy": 0.5,
+            "dense_dg_encoder_multiply_adds": 110592,
+            "mean_active_dg_units": 3.0,
+            "nominal_activity": 0.05,
+            "observed_active_fraction_mean": 0.046875,
+            "persistent_acquisition_bytes": 32768,
+            "persistent_inference_bytes": 106496,
+            "same_episode_corruption_cosine_mean": 0.4969101648428385
+          },
+          "0.10": {
+            "active_dg_to_ca3_and_ca1_operations": 1296,
+            "active_outgoing_synaptic_operations": 1296,
+            "backward_interference_nre": 0.0001318738152794992,
+            "between_episode_cosine_mean": 0.12366167614037289,
+            "ca1_acquisition_seconds": 0.0009333640000477317,
+            "ca1_updates": 24,
+            "complete_payload_nre": 0.0032961414984522363,
+            "corrupted_payload_nre": 0.9642712247653277,
+            "corruption_identity_accuracy": 0.7916666666666666,
+            "dense_dg_encoder_multiply_adds": 110592,
+            "mean_active_dg_units": 6.0,
+            "nominal_activity": 0.1,
+            "observed_active_fraction_mean": 0.09375,
+            "persistent_acquisition_bytes": 32768,
+            "persistent_inference_bytes": 106496,
+            "same_episode_corruption_cosine_mean": 0.5713655781330947
+          },
+          "0.20": {
+            "active_dg_to_ca3_and_ca1_operations": 2808,
+            "active_outgoing_synaptic_operations": 2808,
+            "backward_interference_nre": 0.00014110022419673105,
+            "between_episode_cosine_mean": 0.22453885177147725,
+            "ca1_acquisition_seconds": 0.000986264999710329,
+            "ca1_updates": 24,
+            "complete_payload_nre": 0.003461856129885664,
+            "corrupted_payload_nre": 0.8442947731404397,
+            "corruption_identity_accuracy": 0.9166666666666666,
+            "dense_dg_encoder_multiply_adds": 110592,
+            "mean_active_dg_units": 13.0,
+            "nominal_activity": 0.2,
+            "observed_active_fraction_mean": 0.203125,
+            "persistent_acquisition_bytes": 32768,
+            "persistent_inference_bytes": 106496,
+            "same_episode_corruption_cosine_mean": 0.6954870600580284
+          },
+          "0.40": {
+            "active_dg_to_ca3_and_ca1_operations": 5616,
+            "active_outgoing_synaptic_operations": 5616,
+            "backward_interference_nre": 0.00024656901053273053,
+            "between_episode_cosine_mean": 0.33465633873810025,
+            "ca1_acquisition_seconds": 0.0009132500003943278,
+            "ca1_updates": 24,
+            "complete_payload_nre": 0.005173034433870535,
+            "corrupted_payload_nre": 0.7574829457846853,
+            "corruption_identity_accuracy": 0.9166666666666666,
+            "dense_dg_encoder_multiply_adds": 110592,
+            "mean_active_dg_units": 26.0,
+            "nominal_activity": 0.4,
+            "observed_active_fraction_mean": 0.40625,
+            "persistent_acquisition_bytes": 32768,
+            "persistent_inference_bytes": 106496,
+            "same_episode_corruption_cosine_mean": 0.7896041616730723
+          },
+          "1.00": {
+            "active_dg_to_ca3_and_ca1_operations": 13824,
+            "active_outgoing_synaptic_operations": 13824,
+            "backward_interference_nre": 0.0002509841909644272,
+            "between_episode_cosine_mean": 0.3462205487534829,
+            "ca1_acquisition_seconds": 0.0009395169993240415,
+            "ca1_updates": 24,
+            "complete_payload_nre": 0.005258591683317171,
+            "corrupted_payload_nre": 0.7454403257651272,
+            "corruption_identity_accuracy": 0.9583333333333334,
+            "dense_dg_encoder_multiply_adds": 110592,
+            "mean_active_dg_units": 64.0,
+            "nominal_activity": 1.0,
+            "observed_active_fraction_mean": 1.0,
+            "persistent_acquisition_bytes": 32768,
+            "persistent_inference_bytes": 106496,
+            "same_episode_corruption_cosine_mean": 0.798524606139582
+          }
+        },
+        "seed": 501
+      },
+      "stream_sha256": "65018bbd339e5d5ebfaa906108e63e1cdc8fd35d326f0394d8a99d0ae9070140"
+    }
+  ],
+  "protocol_version": "v3-scientific-decision-01",
+  "seeds": [
+    501
+  ],
+  "selection": "fixed from independent development seeds 101 and 103; no sweep selection"
+}

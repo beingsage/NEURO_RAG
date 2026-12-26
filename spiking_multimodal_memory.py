@@ -4,7 +4,7 @@ Unified implementation fixing all prototype gaps.
 """
 
 import numpy as np
-from typing import Dict, List, Tuple, Set, Optional, Any, Iterable, Sequence
+from typing import Dict, List, Tuple, Set, Optional, Any, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from collections import defaultdict
 from itertools import combinations
@@ -187,7 +187,8 @@ class DelayedSynapse:
             # updates to zero and could erase inhibition.
             self.w_min = min(self.w_min, float(weight), -abs(self.w_max))
             self.w_max = min(self.w_max, 0.0)
-        self.w = float(np.clip(weight, self.w_min, self.w_max))
+        self.weight_update_count = 0
+        self._w = float(np.clip(weight, self.w_min, self.w_max))
         self.delay = delay       # ms
         self.learnable_delay = bool(learnable_delay)
         self.delay_learning_rate = max(0.0, float(delay_learning_rate))
@@ -242,6 +243,17 @@ class DelayedSynapse:
         self.tau_post = 20.0
         self._last_trace_t: Optional[float] = None
         self._arrival_stdp_index = 0
+
+    @property
+    def w(self) -> float:
+        return self._w
+
+    @w.setter
+    def w(self, value: float) -> None:
+        updated = float(value)
+        if updated != self._w:
+            self.weight_update_count += 1
+        self._w = updated
         
     def current(self, t: float, membrane_voltage_mv: Optional[float] = None) -> float:
         """Compute a peak-normalized bi-exponential synaptic response in O(1).
@@ -416,6 +428,10 @@ class SQLEncoder:
     FIELDS = ['age', 'salary', 'city', 'role', 'dept']
     N_PER_FIELD = 20
     TOTAL = 100
+    SALARY_CODE_BITS = 10
+    SALARY_CODE_MIN = 1e5
+    SALARY_CODE_MAX = 1e10
+    SALARY_RELATIVE_ERROR_TOLERANCE = 0.02
     
     def __init__(self, duration: float = 10.0, dt: float = 0.1, seed: int = 0,
                  categorical_active_k: int = 3):
@@ -480,10 +496,10 @@ class SQLEncoder:
         }
         self._max_spikes_per_neuron = 5
     
-    def _row_seed(self, row: Dict, field: str) -> int:
-        """Deterministically seed the encoder so identical rows repeat exactly."""
-        items = tuple(sorted((k, row.get(k, None)) for k in self.FIELDS))
-        payload = f"{field}|{items!r}|{self.duration:.3f}"
+    def _row_seed(self, row: Dict, field: str, trial_seed: int = 0) -> int:
+        """Seed each field independently so masking other fields preserves its spikes."""
+        value_field = field.split(":", 1)[0]
+        payload = f"{self.seed}|{field}|{row[value_field]!r}|{int(trial_seed)}|{self.duration:.3f}"
         return int(hashlib.sha1(payload.encode()).hexdigest()[:8], 16)
 
     def _numeric_value(self, field: str, value: Any) -> float:
@@ -505,21 +521,43 @@ class SQLEncoder:
             )
         return self._cat_codebooks[field]
     
-    def encode(self, row: Dict) -> Dict[int, List[float]]:
-        """Return {neuron_id: [spike_times]}."""
+    def encode(self, row: Dict, trial_seed: int = 0) -> Dict[int, List[float]]:
+        """Encode present fields; absent fields emit no spikes."""
         spikes = defaultdict(list)
         base = 0
         for field in self.FIELDS:
-            val = row.get(field, 0)
+            if field not in row:
+                base += self.N_PER_FIELD
+                continue
+            val = row[field]
             if field in self.numeric_profiles:
                 if field == 'salary':
-                    # Two-band multi-resolution encoding: low-range linear
-                    # neurons for normal salaries and a log-scale tail band for
-                    # extreme enterprise values.
+                    # Preserve a population-rate code for common salaries and
+                    # use a deterministic log-quantized code above its range.
                     profile = self.numeric_profiles[field]
                     value_raw = float(val)
+                    if value_raw > self.SALARY_CODE_MIN:
+                        low_log = math.log1p(self.SALARY_CODE_MIN)
+                        high_log = math.log1p(self.SALARY_CODE_MAX)
+                        bounded_log = float(np.clip(
+                            math.log1p(value_raw), low_log, high_log
+                        ))
+                        code = max(1, int(round(
+                            (bounded_log - low_log)
+                            / (high_log - low_log)
+                            * ((1 << self.SALARY_CODE_BITS) - 1)
+                        )))
+                        for bit in range(self.SALARY_CODE_BITS):
+                            if code & (1 << bit):
+                                spikes[base + 10 + bit].append(0.0)
+                        base += self.N_PER_FIELD
+                        continue
                     for band in profile['bands']:
-                        rng = np.random.RandomState(self._row_seed(row, f"{field}:{band['name']}"))
+                        if band['name'] == 'high':
+                            continue
+                        rng = np.random.RandomState(
+                            self._row_seed(row, f"{field}:{band['name']}", trial_seed)
+                        )
                         encoded_value = band['transform'](value_raw)
                         for i, c in enumerate(band['centers']):
                             rate = band['base_rate'] * math.exp(-(encoded_value - c)**2 / (2 * band['sigma']**2))
@@ -532,7 +570,7 @@ class SQLEncoder:
                     base += self.N_PER_FIELD
                     continue
                 # Numeric: population rate coding
-                rng = np.random.RandomState(self._row_seed(row, field))
+                rng = np.random.RandomState(self._row_seed(row, field, trial_seed))
                 profile = self.numeric_profiles[field]
                 encoded_value = self._numeric_value(field, val)
                 for i, c in enumerate(profile['centers']):
@@ -550,6 +588,24 @@ class SQLEncoder:
                     spikes[base + idx].append(0.0)
             base += self.N_PER_FIELD
         return dict(spikes)
+
+    def encode_masked(
+        self,
+        row: Dict,
+        observed_fields: Sequence[str],
+        trial_seed: int = 0,
+    ) -> Dict[int, List[float]]:
+        """Encode the complete available row once, then delete unobserved fields."""
+        unknown = set(observed_fields).difference(self.FIELDS)
+        if unknown:
+            raise ValueError(f"unknown SQL cue fields: {sorted(unknown)}")
+        observed = set(observed_fields)
+        full_spikes = self.encode(row, trial_seed=trial_seed)
+        return {
+            neuron: times
+            for neuron, times in full_spikes.items()
+            if self.FIELDS[neuron // self.N_PER_FIELD] in observed
+        }
     
     def decode_numeric(self, spikes: Dict[int, List[float]], field: str) -> float:
         """Decode numeric field from spike counts."""
@@ -563,20 +619,24 @@ class SQLEncoder:
         if counts.sum() == 0:
             return 0.0
         if field == 'salary':
+            binary_code = sum(
+                (1 << bit)
+                for bit in range(self.SALARY_CODE_BITS)
+                if counts[10 + bit] > 0.0
+            )
+            if binary_code:
+                low_log = math.log1p(self.SALARY_CODE_MIN)
+                high_log = math.log1p(self.SALARY_CODE_MAX)
+                log_value = low_log + (
+                    binary_code / ((1 << self.SALARY_CODE_BITS) - 1)
+                ) * (high_log - low_log)
+                return float(np.expm1(log_value))
             profile = self.numeric_profiles[field]
             low_band = profile['bands'][0]
-            high_band = profile['bands'][1]
             low_counts = counts[:10]
-            high_counts = counts[10:]
             low_total = float(low_counts.sum())
-            high_total = float(high_counts.sum())
             low_est = float(np.average(low_band['centers'], weights=low_counts + 1e-6)) if low_total > 0 else 0.0
-            high_est = float(np.expm1(np.average(high_band['centers'], weights=high_counts + 1e-6))) if high_total > 0 else 0.0
-            if high_total > low_total * 1.1:
-                return high_est
-            if low_total > 0:
-                return low_est
-            return high_est
+            return low_est
         profile = self.numeric_profiles[field]
         transformed = float(np.average(profile['centers'], weights=counts + 1e-6))
         return float(profile['inverse'](transformed))
@@ -602,6 +662,66 @@ class SQLEncoder:
                 row[field] = self.decode_numeric(support, field)
             else:
                 row[field] = self.decode_category(support, field)
+        return row
+
+    def decode_row_from_features(self, features: Dict[int, float]) -> Dict[str, Any]:
+        """Decode a CA1 feature-rate vector without converting rates into fake spikes."""
+        row: Dict[str, Any] = {}
+        for field_index, field in enumerate(self.FIELDS):
+            base = field_index * self.N_PER_FIELD
+            weights = np.asarray(
+                [max(0.0, float(features.get(base + index, 0.0)))
+                 for index in range(self.N_PER_FIELD)],
+                dtype=float,
+            )
+            total = float(weights.sum())
+            if total <= 1e-12:
+                row[field] = 0.0 if field in self.numeric_profiles else ""
+            elif field in self.numeric_profiles:
+                profile = self.numeric_profiles[field]
+                if field == "salary":
+                    low_weights = weights[:10]
+                    high_weights = weights[10:10 + self.SALARY_CODE_BITS]
+                    low_total = float(low_weights.sum())
+                    bit_threshold = max(
+                        0.5,
+                        float(np.max(high_weights, initial=0.0)) * 0.5,
+                    )
+                    binary_code = sum(
+                        (1 << bit)
+                        for bit, value in enumerate(high_weights)
+                        if float(value) >= bit_threshold
+                    )
+                    if binary_code:
+                        low_log = math.log1p(self.SALARY_CODE_MIN)
+                        high_log = math.log1p(self.SALARY_CODE_MAX)
+                        log_value = low_log + (
+                            binary_code / ((1 << self.SALARY_CODE_BITS) - 1)
+                        ) * (high_log - low_log)
+                        row[field] = float(np.expm1(log_value))
+                    elif low_total > 0.0:
+                        low_band = profile["bands"][0]
+                        row[field] = float(np.average(
+                            low_band["centers"], weights=low_weights + 1e-6
+                        ))
+                    else:
+                        row[field] = 0.0
+                else:
+                    transformed = float(np.average(
+                        profile["centers"], weights=weights + 1e-6
+                    ))
+                    row[field] = float(profile["inverse"](transformed))
+            else:
+                codebook = self._categorical_codebook(field)
+                scored_labels = [
+                    (
+                        float(np.sum(weights[list(code)])),
+                        label,
+                    )
+                    for label, code in codebook.label_to_code.items()
+                    if label != codebook.oov_label
+                ]
+                row[field] = max(scored_labels)[1] if scored_labels else ""
         return row
 
 
@@ -1089,17 +1209,20 @@ class DentateGyrus:
         self.unit_usage = np.zeros(output_dim, dtype=np.int64)
         self._recently_recruited: Set[int] = set()
         
-    def encode(self, x: np.ndarray, update_state: bool = True) -> Set[int]:
-        """Project input and compete; retrieval can request a read-only pass."""
+    def encode_with_activity(
+        self, x: np.ndarray, update_state: bool = True
+    ) -> Tuple[Set[int], np.ndarray]:
+        """Project input and return cue-local activity without requiring state mutation."""
         input_vector = np.asarray(x, dtype=float).reshape(-1)
         if input_vector.size != self.input_dim:
             raise ValueError(f"DG expected {self.input_dim} input features, got {input_vector.size}")
         input_norm = float(np.linalg.norm(input_vector))
         if input_norm <= 1e-8:
+            activity = np.zeros(self.output_dim, dtype=float)
             if update_state:
-                self.last_activity = np.zeros(self.output_dim, dtype=float)
+                self.last_activity = activity.copy()
                 self._recently_recruited.clear()
-            return set()
+            return set(), activity
         h = self.W @ input_vector
         activity = np.maximum(h, 0.0)
         for _ in range(self.competition_steps):
@@ -1135,6 +1258,11 @@ class DentateGyrus:
             self.winner_adaptation *= self.adaptation_decay
             if winners:
                 self.winner_adaptation[list(winners)] += self.adaptation_strength
+        return winners, activity.copy()
+
+    def encode(self, x: np.ndarray, update_state: bool = True) -> Set[int]:
+        """Project input and compete; retrieval can request a read-only pass."""
+        winners, _activity = self.encode_with_activity(x, update_state=update_state)
         return winners
 
     def update(self, x: np.ndarray, active: Set[int]):
@@ -1167,10 +1295,18 @@ class DentateGyrus:
                 self.W[nid] = updated / updated_norm
         self._recently_recruited.clear()
     
-    def to_spikes(self, active: Set[int], t_offset: float = 0.0) -> Dict[int, List[float]]:
+    def to_spikes(
+        self,
+        active: Set[int],
+        t_offset: float = 0.0,
+        activity: Optional[np.ndarray] = None,
+    ) -> Dict[int, List[float]]:
         """Encode DG activity rank as input-dependent latency."""
         spikes = {}
-        ordered = sorted(active, key=lambda nid: (-float(self.last_activity[nid]), int(nid)))
+        scores = self.last_activity if activity is None else np.asarray(activity, dtype=float)
+        if scores.shape != (self.output_dim,):
+            raise ValueError(f"DG activity must have shape ({self.output_dim},)")
+        ordered = sorted(active, key=lambda nid: (-float(scores[nid]), int(nid)))
         for rank, nid in enumerate(ordered):
             spikes[int(nid)] = [t_offset + 0.5 + 0.1 * rank]
         return spikes
@@ -1232,7 +1368,7 @@ class CA3Attractor:
         self.last_homeostasis_rates_hz = np.zeros(self.n_e, dtype=float)
         self.assembly_lr = 0.03
         self.last_input_delivery: Dict[str, Dict[str, int]] = {}
-        self.last_run_stats: Dict[str, int] = {
+        self.last_run_stats: Dict[str, Any] = {
             "ca3_spike_events": 0,
             "synaptic_current_evaluations": 0,
             "synaptic_spike_propagations": 0,
@@ -1507,7 +1643,8 @@ class CA3Attractor:
             M: float = 0.0, record: bool = True, apply_homeostasis: bool = False,
             phase: Optional[float] = None, phase_mode: Optional[str] = None,
             background_current_std: float = 0.0,
-            theta_frequency_hz: Optional[float] = None) -> Dict[int, List[float]]:
+            theta_frequency_hz: Optional[float] = None,
+            record_pathway_currents: bool = False) -> Dict[int, List[float]]:
         """
         Run simulation for duration ms.
         input_spikes: {pre_neuron_id: [spike_times]} where pre_id matches synapse.pre
@@ -1569,6 +1706,10 @@ class CA3Attractor:
         spike_events = 0
         synaptic_current_evaluations = 0
         synaptic_spike_propagations = 0
+        pathway_current_time_integral: Optional[Dict[str, Dict[str, float]]] = (
+            defaultdict(lambda: {"signed": 0.0, "absolute": 0.0})
+            if record_pathway_currents else None
+        )
                         
         # Simulation loop
         for step in range(steps):
@@ -1597,7 +1738,23 @@ class CA3Attractor:
                     and getattr(self, "_numpy_state", None) is not None
                     else float(self.neurons[syn.post].v)
                 )
-                I_syn[syn.post] += syn.current(t, membrane_voltage_mv=membrane_voltage)
+                current = syn.current(t, membrane_voltage_mv=membrane_voltage)
+                I_syn[syn.post] += current
+                if pathway_current_time_integral is not None and not syn.pre.isdigit():
+                    if syn.pre.startswith("ec_graph:"):
+                        pathway = "ec_graph"
+                    elif syn.pre.startswith("ec_sql:"):
+                        pathway = "ec_sql"
+                    elif syn.pre.startswith("ec_text:"):
+                        pathway = "ec_text"
+                    elif syn.pre.startswith("ec_context:"):
+                        pathway = "ec_context"
+                    elif syn.pre.startswith("dg:"):
+                        pathway = "dg"
+                    else:
+                        pathway = "other"
+                    pathway_current_time_integral[pathway]["signed"] += float(current) * self.dt
+                    pathway_current_time_integral[pathway]["absolute"] += abs(float(current)) * self.dt
                 if syn.is_quiet(t):
                     self._active_synapses.discard(syn)
             if background_current_std > 0.0:
@@ -1661,6 +1818,13 @@ class CA3Attractor:
             "ca3_spike_events": int(spike_events),
             "synaptic_current_evaluations": int(synaptic_current_evaluations),
             "synaptic_spike_propagations": int(synaptic_spike_propagations),
+            "input_pathway_current_time_integral": (
+                {
+                    pathway: dict(values)
+                    for pathway, values in pathway_current_time_integral.items()
+                }
+                if pathway_current_time_integral is not None else {}
+            ),
         }
         if apply_homeostasis:
             spike_counts_after = np.asarray(
@@ -2022,6 +2186,9 @@ class MultiModalMemory:
                  record_spike_traces: bool = True,
                  dg_neurogenesis: bool = False,
                  dg_recruitment_similarity_threshold: float = 0.55,
+                 masked_cue_replay_modality: Optional[str] = None,
+                 masked_cue_replay_fraction: float = 0.4,
+                 masked_cue_replay_lr: float = 0.01,
                  ca3_neuron_backend: str = "python",
                  learned_text_sparse_code: bool = False,
                  text_sparse_code_lr: float = 0.02,
@@ -2057,6 +2224,18 @@ class MultiModalMemory:
         self.dg_recruitment_similarity_threshold = float(
             np.clip(dg_recruitment_similarity_threshold, -1.0, 1.0)
         )
+        if masked_cue_replay_modality not in {None, "sql", "graph", "text"}:
+            raise ValueError("masked_cue_replay_modality must be None, 'sql', 'graph', or 'text'")
+        if masked_cue_replay_modality == "text" and not use_text:
+            raise ValueError("text masked-cue replay requires use_text=True")
+        self.masked_cue_replay_modality = masked_cue_replay_modality
+        self.masked_cue_replay_fraction = float(
+            np.clip(masked_cue_replay_fraction, 0.0, 1.0)
+        )
+        self.masked_cue_replay_lr = max(0.0, float(masked_cue_replay_lr))
+        self.masked_cue_replay_presentations = 0
+        self.masked_cue_replay_synaptic_updates = 0
+        self.masked_cue_replay_history: List[Dict[str, int]] = []
         self.neural_only = bool(neural_only)
         self.keep_episode_history = bool(keep_episode_history) and not self.neural_only
         self.record_spike_traces = bool(record_spike_traces) and not self.neural_only
@@ -2119,7 +2298,7 @@ class MultiModalMemory:
         # modality boundaries from the active encoder layouts.
         ca1_total = int(ca1_n if ca1_n is not None else ca1_feature_dim + 40)
         self.ca1 = CA1Readout(
-            n_ca3=self.ca3.N,
+            n_ca3=self.ca3.n_e,
             n_ca1=ca1_total,
             seed=seed + 59,
             relation_bins=ca1_relation_bins,
@@ -2155,6 +2334,15 @@ class MultiModalMemory:
             }
         return {
             "sql": "field-specific population rates + deterministic sparse categorical codebook",
+            "sql_numeric_contract": {
+                "salary_above": float(self.sql_enc.SALARY_CODE_MIN),
+                "salary_code_max": float(self.sql_enc.SALARY_CODE_MAX),
+                "salary_code_bits": int(self.sql_enc.SALARY_CODE_BITS),
+                "salary_relative_error_tolerance": float(
+                    self.sql_enc.SALARY_RELATIVE_ERROR_TOLERANCE
+                ),
+                "salary_tolerance_scope": "direct encode/decode of the quantized high-range code, not trained CA1 readout",
+            },
             "graph": "role-separated sparse entity/relation codes + relation timing",
             "text": text,
             "feature_dimensions": {
@@ -2194,6 +2382,15 @@ class MultiModalMemory:
                 "unused_units": int(np.count_nonzero(~self.dg.allocated_units)),
             },
             "dg": "random normalized projection + lateral inhibition + winner adaptation",
+            "masked_cue_replay": {
+                "enabled": self.masked_cue_replay_modality is not None,
+                "modality": self.masked_cue_replay_modality,
+                "sql_field_fraction": self.masked_cue_replay_fraction,
+                "learning_rate": self.masked_cue_replay_lr,
+                "update_rule": "bounded activity-based correction; no spike-arrival eligibility",
+                "internal_presentations": int(self.masked_cue_replay_presentations),
+                "synaptic_updates": int(self.masked_cue_replay_synaptic_updates),
+            },
             "temporal_context": {
                 "enabled": self.enable_temporal_context,
                 "variant": "leaky distributed context; preceding-event state is associated with CA3",
@@ -2246,6 +2443,7 @@ class MultiModalMemory:
         duration: float,
         update_novelty: bool,
         include_dg: bool,
+        update_dg_state: Optional[bool] = None,
         temporal_context_state: Optional[np.ndarray] = None,
     ) -> Dict[str, Any]:
         """Build common EC/DG/CA3 features from already encoded modalities."""
@@ -2263,9 +2461,13 @@ class MultiModalMemory:
             update_state=update_novelty,
         )
         dg_input = x_ec / (float(np.linalg.norm(x_ec)) + 1e-9)
-        dg_active = self.dg.encode(dg_input, update_state=include_dg)
+        if update_dg_state is None:
+            update_dg_state = include_dg
+        dg_active, dg_activity = self.dg.encode_with_activity(
+            dg_input, update_state=bool(update_dg_state)
+        )
         dg_spikes = (
-            self.dg.to_spikes(dg_active, t_offset=0.5)
+            self.dg.to_spikes(dg_active, t_offset=0.5, activity=dg_activity)
             if include_dg else {}
         )
         context_state = (
@@ -2293,6 +2495,7 @@ class MultiModalMemory:
             "energy": energy,
             "M_base": M_base,
             "dg_active": dg_active,
+            "dg_activity": dg_activity,
             "dg_spikes": dg_spikes,
             "temporal_context_before": context_state,
             "temporal_context_spikes": context_spikes,
@@ -2319,8 +2522,14 @@ class MultiModalMemory:
                       graph_cue: Optional[Tuple] = None,
                       text_cue: Optional[str] = None,
                       duration: float = 10.0,
+                      sql_field_mask: Optional[Sequence[str]] = None,
+                      include_dg: bool = False,
                       temporal_context_state: Optional[np.ndarray] = None) -> Dict[str, Any]:
-        sql_spikes = self.sql_enc.encode(sql_cue) if sql_cue else {}
+        sql_spikes = (
+            self.sql_enc.encode_masked(sql_cue, sql_field_mask)
+            if sql_cue and sql_field_mask is not None
+            else self.sql_enc.encode(sql_cue) if sql_cue else {}
+        )
         graph_spikes = self.graph_enc.encode(graph_cue) if graph_cue else {}
         text_spikes: Dict[int, List[float]] = {}
         if text_cue and self.text_enc:
@@ -2329,7 +2538,8 @@ class MultiModalMemory:
             sql_spikes, graph_spikes, text_spikes,
             duration=duration,
             update_novelty=False,
-            include_dg=False,
+            include_dg=include_dg,
+            update_dg_state=False,
             temporal_context_state=temporal_context_state,
         )
 
@@ -2619,6 +2829,103 @@ class MultiModalMemory:
                 if syn.pre in active_pre_ids and syn.w > 0:
                     syn.w = float(np.clip(syn.w + self.dg_bridge_lr * modulation, syn.w_min, syn.w_max))
 
+    def _masked_cue_replay(
+        self,
+        target_assembly: Set[int],
+        sql_row: Dict[str, Any],
+        graph_edge: Optional[Tuple],
+        text: Optional[str],
+    ) -> Dict[str, int]:
+        """Train direct EC→CA3 weights from one internally replayed partial cue."""
+        modality = self.masked_cue_replay_modality
+        if modality is None:
+            return {"presentations": 0, "synaptic_updates": 0, "recruited_cells": 0}
+
+        if modality == "sql":
+            selected_fields = self._partial_sql_fields(
+                sql_row, self.masked_cue_replay_fraction
+            )
+            sql_spikes = self.sql_enc.encode_masked(sql_row, selected_fields)
+            graph_spikes: Dict[int, List[float]] = {}
+            text_spikes: Dict[int, List[float]] = {}
+        elif modality == "graph":
+            sql_spikes = {}
+            graph_spikes = self.graph_enc.encode(graph_edge) if graph_edge else {}
+            text_spikes = {}
+        else:
+            sql_spikes = {}
+            graph_spikes = {}
+            text_spikes = (
+                self.text_enc.encode(text, update_state=False)
+                if self.text_enc is not None and text
+                else {}
+            )
+
+        cue_inputs = self._build_ca3_inputs(
+            sql_spikes,
+            graph_spikes,
+            text_spikes,
+            {},
+            include_ec=True,
+            include_dg=False,
+        )["ca3_inputs"]
+        if not cue_inputs:
+            return {"presentations": 0, "synaptic_updates": 0, "recruited_cells": 0}
+
+        self.ca3.reset()
+        cue_duration = self._cue_window_ms(cue_inputs)
+        self.ca3.run(cue_duration, cue_inputs, M=0.0)
+        replay_duration = max(0.0, 50.0 - cue_duration)
+        if replay_duration > 0.0:
+            self.ca3.run(replay_duration, {}, M=0.0)
+        recruited = self.ca3.get_active_neurons(threshold=1)
+
+        target = set(int(neuron) for neuron in target_assembly)
+        missed = target - recruited
+        incorrect = recruited - target
+        updates = 0
+        for pre_id in cue_inputs:
+            for synapse in self.ca3.input_synapses.get(pre_id, ()):
+                if synapse.post in missed:
+                    updated_weight = min(synapse.w_max, synapse.w + self.masked_cue_replay_lr)
+                elif synapse.post in incorrect:
+                    updated_weight = max(synapse.w_min, synapse.w - self.masked_cue_replay_lr)
+                else:
+                    continue
+                if updated_weight != synapse.w:
+                    synapse.w = float(updated_weight)
+                    updates += 1
+
+        self.masked_cue_replay_presentations += 1
+        self.masked_cue_replay_synaptic_updates += updates
+        return {
+            "presentations": 1,
+            "synaptic_updates": int(updates),
+            "recruited_cells": int(len(recruited)),
+        }
+
+    def input_pathway_profile(
+        self, input_spikes: Mapping[str, Sequence[float]]
+    ) -> Dict[str, Dict[str, float]]:
+        """Report realized fan-out and effective drive for active input sources."""
+        profile: Dict[str, Dict[str, float]] = {}
+        for source, times in input_spikes.items():
+            if not times:
+                continue
+            synapses = self.ca3.input_synapses.get(str(source), ())
+            profile[str(source)] = {
+                "source_spike_events": int(len(times)),
+                "realized_edge_count": int(len(synapses)),
+                "weight_sum": float(sum(synapse.w for synapse in synapses)),
+                "effective_weight_sum": float(sum(
+                    synapse.w * synapse.gain for synapse in synapses
+                )),
+                "absolute_effective_weight_sum": float(sum(
+                    abs(synapse.w * synapse.gain) for synapse in synapses
+                )),
+            }
+        return profile
+
     def _build_input_pathways(self):
         """Create DG storage and direct EC perforant-path synapses."""
         rng = np.random.RandomState(self.seed)
@@ -2887,6 +3194,15 @@ class MultiModalMemory:
                 self.episode_records[-1].temporal_context_after = context_after
             
         self.episode_count += 1
+        masked_replay = self._masked_cue_replay(
+            ca3_active, sql_row, graph_edge, text
+        )
+        if masked_replay["presentations"]:
+            history_row = {
+                "episode_id": int(episode_id),
+                **masked_replay,
+            }
+            self.masked_cue_replay_history.append(history_row)
         
         return {
             'energy': float(energy),
@@ -2900,6 +3216,7 @@ class MultiModalMemory:
             'dg_active': dg_active,
             'engram_id': engram_id,
             'episode_id': episode_id,
+            'masked_cue_replay': masked_replay,
         }
     
     def retrieve(self, sql_cue: Optional[Dict] = None, 
@@ -2907,6 +3224,8 @@ class MultiModalMemory:
                  text_cue: Optional[str] = None,
                  duration: float = 50.0,
                  temporal_context_state: Optional[np.ndarray] = None,
+                 sql_field_mask: Optional[Sequence[str]] = None,
+                 use_dg: bool = False,
                  theta_phase: Optional[float] = None,
                  input_spike_dropout: float = 0.0,
                  input_spike_jitter_ms: float = 0.0,
@@ -2936,6 +3255,8 @@ class MultiModalMemory:
 
         prepared = self._prepare_cues(
             perturbed_sql or None, graph_cue, text_cue, duration=duration,
+            sql_field_mask=sql_field_mask,
+            include_dg=bool(use_dg),
             temporal_context_state=temporal_context_state,
         )
         inputs: Dict[str, List[float]] = {}
@@ -2992,6 +3313,10 @@ class MultiModalMemory:
             phase=phase_argument, phase_mode="retrieve",
             theta_frequency_hz=theta_frequency,
         )
+        cue_window_spikes = {
+            neuron: [time for time in times if 0.0 <= time < pre_duration]
+            for neuron, times in ca3_spikes.items()
+        }
         activity_runs = [dict(self.ca3.last_run_stats)]
         accumulate_delivery(self.ca3.last_input_delivery)
         # Duration is the requested total simulation time. Extend it when
@@ -2999,15 +3324,35 @@ class MultiModalMemory:
         effective_duration = max(requested_duration, pre_duration)
         completion_duration = effective_duration - pre_duration
         simulated_duration_total = effective_duration
+        early_post_cue_spikes: Dict[int, List[float]] = {}
+        late_post_cue_spikes: Dict[int, List[float]] = {}
         if completion_duration > 0:
-            # Cue once, then remove it so the second interval measures
-            # recurrent completion rather than continued feedforward drive.
+            # Cue once, then separate early and late blank periods so their
+            # activity cannot be mistaken for cue-driven firing.
+            early_duration = completion_duration / 2.0
             ca3_spikes = self.ca3.run(
-                completion_duration, {}, M=0.0,
+                early_duration, {}, M=0.0,
                 phase=phase_argument, phase_mode="retrieve",
                 theta_frequency_hz=theta_frequency,
             )
             activity_runs.append(dict(self.ca3.last_run_stats))
+            early_end = pre_duration + early_duration
+            early_post_cue_spikes = {
+                neuron: [time for time in times if pre_duration <= time < early_end]
+                for neuron, times in ca3_spikes.items()
+            }
+            late_duration = completion_duration - early_duration
+            if late_duration > 0.0:
+                ca3_spikes = self.ca3.run(
+                    late_duration, {}, M=0.0,
+                    phase=phase_argument, phase_mode="retrieve",
+                    theta_frequency_hz=theta_frequency,
+                )
+                activity_runs.append(dict(self.ca3.last_run_stats))
+                late_post_cue_spikes = {
+                    neuron: [time for time in times if early_end <= time < effective_duration]
+                    for neuron, times in ca3_spikes.items()
+                }
 
         reconstruction = decode_current(ca3_spikes, effective_duration)
         iterations_completed = 0
@@ -3092,6 +3437,20 @@ class MultiModalMemory:
         return {
             'ca3_active': self.ca3.get_active_neurons(threshold=1),
             'ca3_spikes': ca3_spikes,
+            'ca3_cue_spikes': cue_window_spikes,
+            'ca3_early_post_cue_spikes': early_post_cue_spikes,
+            'ca3_late_post_cue_spikes': late_post_cue_spikes,
+            'retrieval_stage_windows_ms': {
+                'cue': [0.0, float(pre_duration)],
+                'early_post_cue': [
+                    float(pre_duration),
+                    float(pre_duration + completion_duration / 2.0),
+                ],
+                'late_post_cue': [
+                    float(pre_duration + completion_duration / 2.0),
+                    float(effective_duration),
+                ],
+            },
             **reconstruction,
             'dg_active': dg_active,
             'energy': float(energy),
@@ -3160,11 +3519,23 @@ class MultiModalMemory:
             if not expected:
                 return 0.0
             k = min(len(expected), len(slice_vec))
-            if k <= 0:
+            if k <= 0 or not np.any(slice_vec > 0.0):
                 return 0.0
-            pred = set(int(i) for i in np.argsort(slice_vec)[-k:])
             expected_local = set(int(i % self.graph_enc.N_PER_NODE) for i in expected)
-            return len(pred & expected_local) / max(1, len(expected_local))
+            threshold = float(np.partition(slice_vec, -k)[-k])
+            above = {
+                int(index) for index, value in enumerate(slice_vec)
+                if float(value) > threshold
+            }
+            tied = {
+                int(index) for index, value in enumerate(slice_vec)
+                if np.isclose(float(value), threshold, rtol=0.0, atol=1e-12)
+            }
+            slots = max(0, k - len(above))
+            expected_hits = len(above & expected_local)
+            if tied:
+                expected_hits += slots * len(tied & expected_local) / len(tied)
+            return expected_hits / max(1, len(expected_local))
 
         source_node_accuracy = top_k_overlap(source_slice, expected_source)
         target_node_accuracy = top_k_overlap(target_slice, expected_target)
@@ -3177,8 +3548,26 @@ class MultiModalMemory:
             node: float(np.sum(target_slice[list(code)]))
             for node, code in self.graph_enc.node_codes.items()
         }
-        predicted_source_node = max(source_scores, key=source_scores.get) if source_scores else -1
-        predicted_target_node = max(target_scores, key=target_scores.get) if target_scores else -1
+        def classify_node(
+            scores: Dict[Any, float], expected_node: Any
+        ) -> Tuple[Optional[Any], float, int]:
+            if not scores:
+                return None, 0.0, 0
+            best_score = max(scores.values())
+            if best_score <= 0.0:
+                return None, 0.0, 0
+            winners = [node for node, score in scores.items()
+                       if np.isclose(score, best_score, rtol=0.0, atol=1e-12)]
+            accuracy = 1.0 / len(winners) if expected_node in winners else 0.0
+            winner = min(winners, key=lambda node: (type(node).__name__, repr(node)))
+            return winner, accuracy, len(winners)
+
+        predicted_source_node, source_node_classification, source_node_tie_count = classify_node(
+            source_scores, node_a
+        )
+        predicted_target_node, target_node_classification, target_node_tie_count = classify_node(
+            target_scores, node_b
+        )
 
         # Timing score is relation decoding from CA3 spike features alone. It
         # no longer compares arbitrary numeric relation labels or delays.
@@ -3187,14 +3576,51 @@ class MultiModalMemory:
         )
 
         relation_accuracy = float(relation_pred == rel)
-        source_node_classification = float(predicted_source_node == node_a)
-        target_node_classification = float(predicted_target_node == node_b)
         edge_accuracy = source_node_classification * target_node_classification * relation_accuracy
         structure_accuracy = float(np.mean([source_node_accuracy, target_node_accuracy, relation_accuracy]))
 
-        graph_recon_top = set(sorted(graph_recon, key=graph_recon.get, reverse=True)[:10]) if graph_recon else set()
         target_graph_outputs = {graph_offset + nid for nid in expected_target}
-        graph_top_overlap = len(graph_recon_top & target_graph_outputs) / max(1, len(target_graph_outputs))
+        graph_values = np.asarray([
+            float(graph_recon.get(index, 0.0))
+            for index in range(graph_offset, graph_offset + self.graph_enc.TOTAL)
+        ])
+        graph_k = min(10, len(graph_values))
+        if graph_k and np.any(graph_values > 0.0):
+            threshold = float(np.partition(graph_values, -graph_k)[-graph_k])
+            above = {
+                graph_offset + int(index)
+                for index, value in enumerate(graph_values)
+                if float(value) > threshold
+            }
+            tied = {
+                graph_offset + int(index)
+                for index, value in enumerate(graph_values)
+                if np.isclose(float(value), threshold, rtol=0.0, atol=1e-12)
+            }
+            slots = max(0, graph_k - len(above))
+            overlap_count = len(above & target_graph_outputs)
+            overlap_count += (
+                slots * len(tied & target_graph_outputs) / len(tied)
+                if tied else 0.0
+            )
+            graph_top_overlap = overlap_count / max(1, len(target_graph_outputs))
+        else:
+            graph_top_overlap = 0.0
+        matching_records = [record for record in self.episode_records
+                            if record.graph_edge == target_edge]
+        ca3_active = {
+            int(neuron) for neuron in retrieved.get('ca3_active', set())
+            if 0 <= int(neuron) < self.ca3.n_e
+        }
+        target_assembly_overlap: Optional[float] = None
+        target_assembly_precision: Optional[float] = None
+        target_assembly_jaccard: Optional[float] = None
+        if len(matching_records) == 1 and matching_records[0].ca3_assembly:
+            assembly = matching_records[0].ca3_assembly
+            shared = len(ca3_active & assembly)
+            target_assembly_overlap = shared / len(assembly)
+            target_assembly_precision = shared / len(ca3_active) if ca3_active else 0.0
+            target_assembly_jaccard = shared / len(ca3_active | assembly)
         
         return {
             'src_neurons_active': int(round(source_node_accuracy * max(1, len(expected_source)))),
@@ -3203,13 +3629,22 @@ class MultiModalMemory:
             'target_node_accuracy': float(target_node_accuracy),
             'source_node_classification': source_node_classification,
             'target_node_classification': target_node_classification,
+            'predicted_source_node': predicted_source_node,
+            'predicted_target_node': predicted_target_node,
+            'source_node_top_tie_count': source_node_tie_count,
+            'target_node_top_tie_count': target_node_tie_count,
+            'source_node_silent': predicted_source_node is None,
+            'target_node_silent': predicted_target_node is None,
             'relation_accuracy': relation_accuracy,
             'edge_accuracy': float(edge_accuracy),
             'temporal_delay_accuracy': float(relation_accuracy),
             'temporal_relation_accuracy': float(relation_accuracy),
             'temporal_metric_definition': 'exact relation decoding from CA3 temporal/rate features; graph reconstruction excluded',
             'structure_accuracy': structure_accuracy,
-            'ca3_overlap_pct': len(retrieved.get('ca3_active', set())) / self.ca3.n_e * 100,
+            'ca3_population_activity_pct': len(ca3_active) / self.ca3.n_e * 100,
+            'ca3_target_assembly_recall': target_assembly_overlap,
+            'ca3_target_assembly_precision': target_assembly_precision,
+            'ca3_target_assembly_jaccard': target_assembly_jaccard,
             'graph_recon_top_overlap': float(graph_top_overlap),
             'relation_prediction': relation_pred,
             'relation_confidence': relation_conf,
@@ -3223,6 +3658,10 @@ class MultiModalMemory:
                 'best_impostor_overlap_mean': 0.0,
                 'separation_margin_mean': 0.0,
                 'separation_top1_accuracy': 0.0,
+                'separation_strict_top1_accuracy': 0.0,
+                'top_tie_count': 0,
+                'silent_query_count': 0,
+                'retrieval_stage_metrics': {},
                 'mean_pairwise_assembly_overlap': 0.0,
                 'max_pairwise_assembly_overlap': 0.0,
                 'num_records': 0,
@@ -3231,8 +3670,15 @@ class MultiModalMemory:
         target_overlaps: List[float] = []
         best_impostor_overlaps: List[float] = []
         margins: List[float] = []
-        top1_hits = 0
+        expected_top1: List[float] = []
+        strict_wins = 0
+        top_tie_count = 0
+        silent_query_count = 0
         pairwise_overlaps: List[float] = []
+        stage_metrics: Dict[str, Dict[str, List[float]]] = {
+            stage: {"margins": [], "recall": [], "strict_wins": [], "ties": [], "silent": []}
+            for stage in ("cue", "early_post_cue", "late_post_cue")
+        }
 
         for idx, record in enumerate(self.episode_records):
             retrieved = self.retrieve(
@@ -3253,19 +3699,79 @@ class MultiModalMemory:
             target_overlaps.append(target_overlap)
             best_impostor_overlaps.append(best_impostor)
             margins.append(target_overlap - best_impostor)
-            if target_overlap >= best_impostor:
-                top1_hits += 1
+            silent = not retrieved['ca3_active']
+            tied_top_count = 1 + sum(
+                np.isclose(score, target_overlap, rtol=0.0, atol=1e-12)
+                for score in impostor_scores
+            )
+            target_is_top = target_overlap >= best_impostor - 1e-12
+            expected_top1.append(
+                (1.0 / tied_top_count) if target_is_top and not silent else 0.0
+            )
+            strict_wins += int(target_overlap > best_impostor + 1e-12 and not silent)
+            top_tie_count += int(target_is_top and tied_top_count > 1)
+            silent_query_count += int(silent)
+            for stage, spikes_key in (
+                ("cue", "ca3_cue_spikes"),
+                ("early_post_cue", "ca3_early_post_cue_spikes"),
+                ("late_post_cue", "ca3_late_post_cue_spikes"),
+            ):
+                stage_spikes = retrieved.get(spikes_key, {})
+                stage_active = {
+                    int(neuron)
+                    for neuron, times in stage_spikes.items()
+                    if 0 <= int(neuron) < self.ca3.n_e and times
+                }
+                stage_target = self._jaccard(stage_active, record.ca3_assembly)
+                stage_impostors = [
+                    self._jaccard(stage_active, other.ca3_assembly)
+                    for other_index, other in enumerate(self.episode_records)
+                    if other_index != idx
+                ]
+                stage_best = max(stage_impostors) if stage_impostors else 0.0
+                stage_is_silent = not stage_active
+                stage_tied = 1 + sum(
+                    np.isclose(score, stage_target, rtol=0.0, atol=1e-12)
+                    for score in stage_impostors
+                )
+                stage_is_top = stage_target >= stage_best - 1e-12
+                stage_metrics[stage]["margins"].append(stage_target - stage_best)
+                stage_metrics[stage]["recall"].append(
+                    (1.0 / stage_tied) if stage_is_top and not stage_is_silent else 0.0
+                )
+                stage_metrics[stage]["strict_wins"].append(
+                    float(stage_target > stage_best + 1e-12 and not stage_is_silent)
+                )
+                stage_metrics[stage]["ties"].append(
+                    float(stage_is_top and stage_tied > 1)
+                )
+                stage_metrics[stage]["silent"].append(float(stage_is_silent))
 
         for i, record_i in enumerate(self.episode_records):
             for j in range(i + 1, len(self.episode_records)):
                 pairwise_overlaps.append(self._jaccard(record_i.ca3_assembly, self.episode_records[j].ca3_assembly))
 
+        stage_summary = {
+            stage: {
+                "mean_target_margin": float(np.mean(values["margins"])) if values["margins"] else 0.0,
+                "expected_recall_at_1": float(np.mean(values["recall"])) if values["recall"] else 0.0,
+                "strict_top1_accuracy": float(np.mean(values["strict_wins"])) if values["strict_wins"] else 0.0,
+                "top_tie_count": int(sum(values["ties"])),
+                "silent_query_count": int(sum(values["silent"])),
+                "query_count": int(len(values["recall"])),
+            }
+            for stage, values in stage_metrics.items()
+        }
         return {
             'target_overlap_mean': float(np.mean(target_overlaps)),
             'best_impostor_overlap_mean': float(np.mean(best_impostor_overlaps)),
             'separation_margin_mean': float(np.mean(margins)),
-            'separation_top1_accuracy': float(top1_hits / len(self.episode_records)),
-            'false_retrieval_rate': float(1.0 - (top1_hits / len(self.episode_records))),
+            'separation_top1_accuracy': float(np.mean(expected_top1)),
+            'separation_strict_top1_accuracy': float(strict_wins / len(self.episode_records)),
+            'false_retrieval_rate': float(1.0 - np.mean(expected_top1)),
+            'top_tie_count': int(top_tie_count),
+            'silent_query_count': int(silent_query_count),
+            'retrieval_stage_metrics': stage_summary,
             'mean_pairwise_assembly_overlap': float(np.mean(pairwise_overlaps)) if pairwise_overlaps else 0.0,
             'max_pairwise_assembly_overlap': float(np.max(pairwise_overlaps)) if pairwise_overlaps else 0.0,
             'num_records': len(self.episode_records),
@@ -3332,6 +3838,11 @@ class MultiModalMemory:
             rng=rng,
         )
 
+    def _partial_sql_fields(self, sql_row: Dict[str, Any], fraction: float,
+                            rng: Optional[np.random.RandomState] = None) -> List[str]:
+        """Return the deterministic field subset selected by the cue protocol."""
+        return list(self._partial_sql_row(sql_row, fraction, rng=rng))
+
     def evaluate_completion_curve(self, cue_fractions: Tuple[float, ...] = (0.2, 0.4, 0.6, 0.8),
                                   replicates: int = 5, seed: int = 42) -> Dict[str, Any]:
         """Measure completion over repeated random SQL-field subsets."""
@@ -3346,8 +3857,14 @@ class MultiModalMemory:
                     payload = f"{seed}|{record.episode_id}|{frac}|{replicate}".encode("utf-8")
                     local_seed = int(hashlib.sha256(payload).hexdigest()[:8], 16)
                     rng = np.random.RandomState(local_seed)
-                    partial_row = self._partial_sql_row(record.sql_row, frac, rng=rng)
-                    retrieved = self.retrieve(sql_cue=partial_row, graph_cue=None, text_cue=None, duration=50.0)
+                    selected_fields = self._partial_sql_fields(record.sql_row, frac, rng=rng)
+                    retrieved = self.retrieve(
+                        sql_cue=record.sql_row,
+                        sql_field_mask=selected_fields,
+                        graph_cue=None,
+                        text_cue=None,
+                        duration=50.0,
+                    )
                     scores.append(self._jaccard(retrieved['ca3_active'], record.ca3_assembly))
             curve[float(frac)] = float(np.mean(scores)) if scores else 0.0
         return {

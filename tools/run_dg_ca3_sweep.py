@@ -188,7 +188,11 @@ def _evaluate_seed(seed: int, cfg: BaseConfig) -> Dict[str, Any]:
     relation_predictions: List[str] = []
     for record in mem.episode_records:
         partial_sql = _partial_sql_row(mem, record.sql_row, cfg.cue_fraction)
-        retrieved = mem.retrieve(sql_cue=partial_sql, duration=cfg.duration_ms)
+        retrieved = mem.retrieve(
+            sql_cue=record.sql_row,
+            sql_field_mask=list(partial_sql),
+            duration=cfg.duration_ms,
+        )
         graph_metrics = mem.compute_graph_retrieval_accuracy(retrieved, record.graph_edge)
         relation_scores.append(float(graph_metrics.get("relation_accuracy", 0.0)))
         relation_predictions.append(str(graph_metrics.get("relation_prediction", "")))

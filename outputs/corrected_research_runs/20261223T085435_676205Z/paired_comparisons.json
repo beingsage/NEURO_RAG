@@ -1,0 +1,810 @@
+{
+  "analysis": "paired query-level differences with source-group hierarchical bootstrap",
+  "run_id": "20261223T085435_676205Z",
+  "run_source_sha256": {
+    "spiking_multimodal_memory.py": "26d254ac5ce0ac36ba67ac987c30fc9d3176b8695b43feb52d3da1a7af3cf063",
+    "tools/analyze_paired_synthetic_run.py": "ab7657c93914005f82b18a2e74c64aa8956030bf013fc3715c0ea6625f21d1af",
+    "tools/feature_metrics.py": "1f56e9e631c0103e969a8b43f514b52350a0f5ac062e51f75aeb13355efa96cb",
+    "tools/run_corrected_research_suite.py": "e0a0ccb5831033fc917095f5f00a4188e4b9a7dcca5b5ecbfd62f312e9a65cc7"
+  },
+  "postprocessing_source_sha256": "ab7657c93914005f82b18a2e74c64aa8956030bf013fc3715c0ea6625f21d1af",
+  "generated_at": "2026-12-23T08:57:33+00:00",
+  "comparisons": {
+    "ec_only_minus_associative": {
+      "left_condition": "graph_only_ec",
+      "right_condition": "hebbian_associative_baseline",
+      "difference_direction": "graph_only_ec minus hebbian_associative_baseline",
+      "metrics": {
+        "expected_recall_at_1": {
+          "mean_difference": -0.12499999999999999,
+          "paired_query_bootstrap_ci95": [
+            -0.3333333333333333,
+            0.20833333333333337
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.3333333333333333,
+            0.16666666666666669
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_reciprocal_rank": {
+          "mean_difference": -0.09374999999999996,
+          "paired_query_bootstrap_ci95": [
+            -0.24999999999999994,
+            0.15625000000000003
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.24999999999999994,
+            0.125
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_rank": {
+          "mean_difference": 0.375,
+          "paired_query_bootstrap_ci95": [
+            -0.625,
+            1.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.5,
+            1.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "target_margin": {
+          "mean_difference": -0.015512146284902106,
+          "paired_query_bootstrap_ci95": [
+            -0.02631288452545294,
+            -0.003262543069295354
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.026751328867111887,
+            -0.002808238562343787
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "query_latency_ms": {
+          "mean_difference": 348.2757153751663,
+          "paired_query_bootstrap_ci95": [
+            300.5131483879893,
+            397.4957785001152
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            271.4070513752631,
+            415.6644322501961
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        }
+      }
+    },
+    "ec_only_minus_nearest_neighbor": {
+      "left_condition": "graph_only_ec",
+      "right_condition": "graph_cue_nearest_neighbor",
+      "difference_direction": "graph_only_ec minus graph_cue_nearest_neighbor",
+      "metrics": {
+        "expected_recall_at_1": {
+          "mean_difference": -0.875,
+          "paired_query_bootstrap_ci95": [
+            -1.0,
+            -0.625
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -1.0,
+            -0.625
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_reciprocal_rank": {
+          "mean_difference": -0.5729166666666666,
+          "paired_query_bootstrap_ci95": [
+            -0.6805555555555556,
+            -0.3993055555555555
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.6805555555555556,
+            -0.3993055555555555
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_rank": {
+          "mean_difference": 1.875,
+          "paired_query_bootstrap_ci95": [
+            1.25,
+            2.375
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            1.25,
+            2.375
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "target_margin": {
+          "mean_difference": -0.28571820370502143,
+          "paired_query_bootstrap_ci95": [
+            -0.34385010003053906,
+            -0.23961761575227114
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.3734313476956284,
+            -0.2349248158756137
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "query_latency_ms": {
+          "mean_difference": 348.3836692502109,
+          "paired_query_bootstrap_ci95": [
+            299.88638087513664,
+            395.79074502529465
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            271.5504148752643,
+            415.75080737504777
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        }
+      }
+    },
+    "read_only_dg_minus_ec_only": {
+      "left_condition": "graph_only_read_only_dg",
+      "right_condition": "graph_only_ec",
+      "difference_direction": "graph_only_read_only_dg minus graph_only_ec",
+      "metrics": {
+        "expected_recall_at_1": {
+          "mean_difference": -0.08333333333333334,
+          "paired_query_bootstrap_ci95": [
+            -0.375,
+            0.125
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.25,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_reciprocal_rank": {
+          "mean_difference": -0.0625,
+          "paired_query_bootstrap_ci95": [
+            -0.28125,
+            0.09374999999999997
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.1875,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_rank": {
+          "mean_difference": 0.25,
+          "paired_query_bootstrap_ci95": [
+            -0.375,
+            1.125
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.75
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "target_margin": {
+          "mean_difference": -0.004295309127351238,
+          "paired_query_bootstrap_ci95": [
+            -0.015090194264569895,
+            0.004129687981806951
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.008200354609929114,
+            -0.0015706907184705743
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "query_latency_ms": {
+          "mean_difference": 32.731819999867184,
+          "paired_query_bootstrap_ci95": [
+            -18.66559486258552,
+            80.35618475014417
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -29.71096937517359,
+            102.82296712500738
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_expected_recall_at_1": {
+          "mean_difference": -0.08333333333333334,
+          "paired_query_bootstrap_ci95": [
+            -0.375,
+            0.125
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.25,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_expected_reciprocal_rank": {
+          "mean_difference": -0.0625,
+          "paired_query_bootstrap_ci95": [
+            -0.28125,
+            0.09374999999999997
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.1875,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_target_margin": {
+          "mean_difference": -0.004295309127351238,
+          "paired_query_bootstrap_ci95": [
+            -0.01492397086031455,
+            0.0040712688868331515
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.008200354609929114,
+            -0.0015706907184705743
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_expected_recall_at_1": {
+          "mean_difference": -0.08333333333333333,
+          "paired_query_bootstrap_ci95": [
+            -0.20833333333333331,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.25,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_expected_reciprocal_rank": {
+          "mean_difference": -0.062499999999999986,
+          "paired_query_bootstrap_ci95": [
+            -0.15624999999999994,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.18749999999999994,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_target_margin": {
+          "mean_difference": -0.00017696474517886474,
+          "paired_query_bootstrap_ci95": [
+            -0.0005908806245670337,
+            0.00022702667037396092
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.0005841015050593867,
+            0.0003200447788760663
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_top_score_spread": {
+          "mean_difference": 0.0002948192071582645,
+          "paired_query_bootstrap_ci95": [
+            -9.324973892598128e-05,
+            0.000678951071214226
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.00026015706172452524,
+            0.000774746202056642
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        }
+      }
+    },
+    "no_ca3_recurrence_minus_ec_only": {
+      "left_condition": "no_ca3_recurrence",
+      "right_condition": "graph_only_ec",
+      "difference_direction": "no_ca3_recurrence minus graph_only_ec",
+      "metrics": {
+        "expected_recall_at_1": {
+          "mean_difference": 0.20833333333333331,
+          "paired_query_bootstrap_ci95": [
+            -0.11458333333333337,
+            0.5104166666666666
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -4.163336342344337e-17,
+            0.375
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_reciprocal_rank": {
+          "mean_difference": 0.15624999999999994,
+          "paired_query_bootstrap_ci95": [
+            -0.04340277777777782,
+            0.34461805555555547
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.027777777777777728,
+            0.26736111111111105
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_rank": {
+          "mean_difference": -0.625,
+          "paired_query_bootstrap_ci95": [
+            -1.1875,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -1.0,
+            -0.25
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "target_margin": {
+          "mean_difference": 0.01648743447425223,
+          "paired_query_bootstrap_ci95": [
+            0.002378018520659892,
+            0.029252910114091882
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.004155585106382975,
+            0.02727750154178228
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "query_latency_ms": {
+          "mean_difference": -286.88520062507905,
+          "paired_query_bootstrap_ci95": [
+            -331.752613243458,
+            -239.3084790409489
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -351.58082537498103,
+            -211.70283300034498
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_expected_recall_at_1": {
+          "mean_difference": 0.20833333333333331,
+          "paired_query_bootstrap_ci95": [
+            -0.09375000000000003,
+            0.47916666666666663
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -4.163336342344337e-17,
+            0.375
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_expected_reciprocal_rank": {
+          "mean_difference": 0.15624999999999994,
+          "paired_query_bootstrap_ci95": [
+            -0.026041666666666706,
+            0.3360243055555558
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.027777777777777728,
+            0.26736111111111105
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_target_margin": {
+          "mean_difference": 0.01648743447425223,
+          "paired_query_bootstrap_ci95": [
+            0.0029671479918285735,
+            0.029807590386987343
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.004155585106382975,
+            0.02727750154178228
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_expected_recall_at_1": {
+          "mean_difference": 1.3877787807814457e-17,
+          "paired_query_bootstrap_ci95": [
+            -0.29166666666666663,
+            0.2916666666666667
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.20833333333333331,
+            0.20833333333333337
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_expected_reciprocal_rank": {
+          "mean_difference": -1.3877787807814457e-17,
+          "paired_query_bootstrap_ci95": [
+            -0.18836805555555558,
+            0.18229166666666663
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.11458333333333336,
+            0.11458333333333333
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_target_margin": {
+          "mean_difference": 0.00046220085304857217,
+          "paired_query_bootstrap_ci95": [
+            -0.0013870015793125256,
+            0.002360152910201959
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.0010268007878467544,
+            0.0017820082512966517
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_top_score_spread": {
+          "mean_difference": 0.000295819162754965,
+          "paired_query_bootstrap_ci95": [
+            -0.0014629897967530783,
+            0.002217659066716088
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.0021021031954485125,
+            0.0033705650694870054
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        }
+      }
+    },
+    "timing_shuffle_minus_ec_only": {
+      "left_condition": "count_preserving_timing_shuffle",
+      "right_condition": "graph_only_ec",
+      "difference_direction": "count_preserving_timing_shuffle minus graph_only_ec",
+      "metrics": {
+        "expected_recall_at_1": {
+          "mean_difference": 0.125,
+          "paired_query_bootstrap_ci95": [
+            -0.1875,
+            0.4375
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.125,
+            0.375
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_reciprocal_rank": {
+          "mean_difference": 0.09374999999999997,
+          "paired_query_bootstrap_ci95": [
+            -0.11979166666666673,
+            0.3211805555555555
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.07986111111111119,
+            0.28125
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_rank": {
+          "mean_difference": -0.375,
+          "paired_query_bootstrap_ci95": [
+            -1.25,
+            0.375
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -1.125,
+            0.25
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "target_margin": {
+          "mean_difference": 0.00822203592352759,
+          "paired_query_bootstrap_ci95": [
+            -0.00256893453206908,
+            0.01974457003546098
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.0015851449275362528,
+            0.018029216774591433
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "query_latency_ms": {
+          "mean_difference": -47.560213000224394,
+          "paired_query_bootstrap_ci95": [
+            -92.37772821591932,
+            -0.6281102905660408
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -105.68687087550188,
+            22.854942875142115
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_expected_recall_at_1": {
+          "mean_difference": 0.125,
+          "paired_query_bootstrap_ci95": [
+            -0.1875,
+            0.4375
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.125,
+            0.375
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_expected_reciprocal_rank": {
+          "mean_difference": 0.09374999999999997,
+          "paired_query_bootstrap_ci95": [
+            -0.1258680555555556,
+            0.3211805555555555
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.07986111111111119,
+            0.28125
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_target_margin": {
+          "mean_difference": 0.00822203592352759,
+          "paired_query_bootstrap_ci95": [
+            -0.00251394831174839,
+            0.01994024389068763
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.0015851449275362528,
+            0.018029216774591433
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_expected_recall_at_1": {
+          "mean_difference": 6.938893903907228e-18,
+          "paired_query_bootstrap_ci95": [
+            -0.062499999999999986,
+            0.08333333333333334
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.04166666666666666,
+            0.04166666666666668
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_expected_reciprocal_rank": {
+          "mean_difference": -1.3877787807814457e-17,
+          "paired_query_bootstrap_ci95": [
+            -0.05642361111111112,
+            0.07899305555555552
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.04513888888888891,
+            0.04513888888888887
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_target_margin": {
+          "mean_difference": 0.00027365530327382037,
+          "paired_query_bootstrap_ci95": [
+            5.1598281721756956e-05,
+            0.0005538614346772691
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            6.121332481595632e-05,
+            0.0005092584602560402
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_top_score_spread": {
+          "mean_difference": -0.00037108533493404594,
+          "paired_query_bootstrap_ci95": [
+            -0.0007209455577168872,
+            -6.21342241383586e-05
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.0007656086094655346,
+            2.343793959744267e-05
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        }
+      }
+    },
+    "masked_replay_minus_ec_only": {
+      "left_condition": "masked_graph_replay",
+      "right_condition": "graph_only_ec",
+      "difference_direction": "masked_graph_replay minus graph_only_ec",
+      "metrics": {
+        "expected_recall_at_1": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_reciprocal_rank": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "expected_rank": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "target_margin": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            -0.0001662234042553168,
+            0.0001662234042553168
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "query_latency_ms": {
+          "mean_difference": -75.16106925004351,
+          "paired_query_bootstrap_ci95": [
+            -109.07161475656437,
+            -38.767732081373644
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -120.54999574968406,
+            -16.73801700042077
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_expected_recall_at_1": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_expected_reciprocal_rank": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca3_target_margin": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            -0.0001662234042553168,
+            0.0001662234042553168
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_expected_recall_at_1": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_expected_reciprocal_rank": {
+          "mean_difference": 0.0,
+          "paired_query_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            0.0,
+            0.0
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_target_margin": {
+          "mean_difference": -6.844545208106734e-05,
+          "paired_query_bootstrap_ci95": [
+            -0.00014918063756830247,
+            -1.0220404935173955e-05
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -0.00013174658087081181,
+            -5.144323291322861e-06
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        },
+        "ca1_top_score_spread": {
+          "mean_difference": 6.00169569669462e-05,
+          "paired_query_bootstrap_ci95": [
+            -2.447090541088173e-05,
+            0.00015114562522850587
+          ],
+          "paired_source_group_hierarchical_ci95": [
+            -2.010068034599688e-05,
+            0.00013025602274585601
+          ],
+          "paired_query_count": 8,
+          "paired_source_group_count": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "episodes_per_seed": 8,
+  "fresh_seed_rule": "Fresh seeds run only when shared-cell count uniquely wins queries that Jaccard loses in the original group.",
+  "model_frozen": true,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:00:33) [GCC 14.3.0]",
+  "run_id": "20261223T145031_461594Z",
+  "seed_groups": {
+    "fresh": {
+      "seeds": [
+        3,
+        4,
+        5
+      ],
+      "summary": {
+        "ordinary_count_tie_oracle_count_unique": [
+          "s3-e001",
+          "s3-e002",
+          "s3-e003",
+          "s3-e004",
+          "s3-e005",
+          "s4-e005",
+          "s4-e007",
+          "s5-e004"
+        ],
+        "ordinary_count_tie_oracle_count_unique_count": 8,
+        "ordinary_jaccard_not_unique_oracle_jaccard_unique": [
+          "s3-e000",
+          "s3-e001",
+          "s3-e002",
+          "s3-e003",
+          "s3-e005",
+          "s3-e006",
+          "s4-e000",
+          "s4-e001",
+          "s4-e002",
+          "s4-e005",
+          "s5-e001",
+          "s5-e002",
+          "s5-e006"
+        ],
+        "ordinary_jaccard_not_unique_oracle_jaccard_unique_count": 13,
+        "outcome_counts": {
+          "oracle": {
+            "jaccard": {
+              "loss": 1,
+              "tie_for_first": 0,
+              "unique_win": 23
+            },
+            "shared_cell_count": {
+              "loss": 0,
+              "tie_for_first": 5,
+              "unique_win": 19
+            }
+          },
+          "ordinary": {
+            "jaccard": {
+              "loss": 14,
+              "tie_for_first": 0,
+              "unique_win": 10
+            },
+            "shared_cell_count": {
+              "loss": 4,
+              "tie_for_first": 12,
+              "unique_win": 8
+            }
+          }
+        },
+        "perfect_precision_jaccard_loss_count": 12,
+        "perfect_precision_jaccard_losses": [
+          {
+            "active_cell_count": 24,
+            "best_distractor_shared_cell_count": 23,
+            "episode_id": "s3-e000",
+            "jaccard_target_rank": 2,
+            "jaccard_top_distractor_ids": [
+              "e004"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 91,
+            "target_shared_cell_count": 24
+          },
+          {
+            "active_cell_count": 19,
+            "best_distractor_shared_cell_count": 19,
+            "episode_id": "s3-e001",
+            "jaccard_target_rank": 4,
+            "jaccard_top_distractor_ids": [
+              "e007"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 96,
+            "target_shared_cell_count": 19
+          },
+          {
+            "active_cell_count": 16,
+            "best_distractor_shared_cell_count": 16,
+            "episode_id": "s3-e002",
+            "jaccard_target_rank": 3,
+            "jaccard_top_distractor_ids": [
+              "e003"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 91,
+            "target_shared_cell_count": 16
+          },
+          {
+            "active_cell_count": 22,
+            "best_distractor_shared_cell_count": 22,
+            "episode_id": "s3-e003",
+            "jaccard_target_rank": 2,
+            "jaccard_top_distractor_ids": [
+              "e007"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 84,
+            "target_shared_cell_count": 22
+          },
+          {
+            "active_cell_count": 17,
+            "best_distractor_shared_cell_count": 17,
+            "episode_id": "s3-e005",
+            "jaccard_target_rank": 2,
+            "jaccard_top_distractor_ids": [
+              "e007"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 75,
+            "target_shared_cell_count": 17
+          },
+          {
+            "active_cell_count": 30,
+            "best_distractor_shared_cell_count": 28,
+            "episode_id": "s4-e000",
+            "jaccard_target_rank": 5,
+            "jaccard_top_distractor_ids": [
+              "e006"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 100,
+            "target_shared_cell_count": 30
+          },
+          {
+            "active_cell_count": 24,
+            "best_distractor_shared_cell_count": 23,
+            "episode_id": "s4-e001",
+            "jaccard_target_rank": 6,
+            "jaccard_top_distractor_ids": [
+              "e005"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 99,
+            "target_shared_cell_count": 24
+          },
+          {
+            "active_cell_count": 19,
+            "best_distractor_shared_cell_count": 18,
+            "episode_id": "s4-e002",
+            "jaccard_target_rank": 4,
+            "jaccard_top_distractor_ids": [
+              "e006"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 96,
+            "target_shared_cell_count": 19
+          },
+          {
+            "active_cell_count": 19,
+            "best_distractor_shared_cell_count": 19,
+            "episode_id": "s4-e005",
+            "jaccard_target_rank": 2,
+            "jaccard_top_distractor_ids": [
+              "e006"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 75,
+            "target_shared_cell_count": 19
+          },
+          {
+            "active_cell_count": 26,
+            "best_distractor_shared_cell_count": 25,
+            "episode_id": "s5-e000",
+            "jaccard_target_rank": 6,
+            "jaccard_top_distractor_ids": [
+              "e006"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 106,
+            "target_shared_cell_count": 26
+          },
+          {
+            "active_cell_count": 22,
+            "best_distractor_shared_cell_count": 21,
+            "episode_id": "s5-e001",
+            "jaccard_target_rank": 4,
+            "jaccard_top_distractor_ids": [
+              "e005"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 97,
+            "target_shared_cell_count": 22
+          },
+          {
+            "active_cell_count": 21,
+            "best_distractor_shared_cell_count": 21,
+            "episode_id": "s5-e002",
+            "jaccard_target_rank": 3,
+            "jaccard_top_distractor_ids": [
+              "e003"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 87,
+            "target_shared_cell_count": 21
+          }
+        ],
+        "query_count": 24,
+        "shared_count_unique_win_jaccard_loss": 6
+      }
+    },
+    "original": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "summary": {
+        "ordinary_count_tie_oracle_count_unique": [
+          "s0-e001",
+          "s0-e003",
+          "s0-e004",
+          "s1-e000",
+          "s1-e004",
+          "s1-e006",
+          "s2-e000",
+          "s2-e001",
+          "s2-e003",
+          "s2-e004",
+          "s2-e006",
+          "s2-e007"
+        ],
+        "ordinary_count_tie_oracle_count_unique_count": 12,
+        "ordinary_jaccard_not_unique_oracle_jaccard_unique": [
+          "s0-e001",
+          "s0-e007",
+          "s1-e002",
+          "s1-e003",
+          "s1-e006",
+          "s2-e000",
+          "s2-e001",
+          "s2-e004",
+          "s2-e006"
+        ],
+        "ordinary_jaccard_not_unique_oracle_jaccard_unique_count": 9,
+        "outcome_counts": {
+          "oracle": {
+            "jaccard": {
+              "loss": 4,
+              "tie_for_first": 0,
+              "unique_win": 20
+            },
+            "shared_cell_count": {
+              "loss": 0,
+              "tie_for_first": 3,
+              "unique_win": 21
+            }
+          },
+          "ordinary": {
+            "jaccard": {
+              "loss": 13,
+              "tie_for_first": 0,
+              "unique_win": 11
+            },
+            "shared_cell_count": {
+              "loss": 5,
+              "tie_for_first": 13,
+              "unique_win": 6
+            }
+          }
+        },
+        "perfect_precision_jaccard_loss_count": 10,
+        "perfect_precision_jaccard_losses": [
+          {
+            "active_cell_count": 28,
+            "best_distractor_shared_cell_count": 27,
+            "episode_id": "s0-e000",
+            "jaccard_target_rank": 3,
+            "jaccard_top_distractor_ids": [
+              "e003"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 104,
+            "target_shared_cell_count": 28
+          },
+          {
+            "active_cell_count": 24,
+            "best_distractor_shared_cell_count": 24,
+            "episode_id": "s0-e001",
+            "jaccard_target_rank": 6,
+            "jaccard_top_distractor_ids": [
+              "e003"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 103,
+            "target_shared_cell_count": 24
+          },
+          {
+            "active_cell_count": 23,
+            "best_distractor_shared_cell_count": 22,
+            "episode_id": "s1-e002",
+            "jaccard_target_rank": 4,
+            "jaccard_top_distractor_ids": [
+              "e007"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 96,
+            "target_shared_cell_count": 23
+          },
+          {
+            "active_cell_count": 25,
+            "best_distractor_shared_cell_count": 24,
+            "episode_id": "s1-e003",
+            "jaccard_target_rank": 2,
+            "jaccard_top_distractor_ids": [
+              "e007"
+            ],
+            "shared_count_status": "unique_win",
+            "target_assembly_size": 88,
+            "target_shared_cell_count": 25
+          },
+          {
+            "active_cell_count": 18,
+            "best_distractor_shared_cell_count": 18,
+            "episode_id": "s1-e006",
+            "jaccard_target_rank": 2,
+            "jaccard_top_distractor_ids": [
+              "e007"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 82,
+            "target_shared_cell_count": 18
+          },
+          {
+            "active_cell_count": 23,
+            "best_distractor_shared_cell_count": 23,
+            "episode_id": "s2-e000",
+            "jaccard_target_rank": 5,
+            "jaccard_top_distractor_ids": [
+              "e003",
+              "e004"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 95,
+            "target_shared_cell_count": 23
+          },
+          {
+            "active_cell_count": 24,
+            "best_distractor_shared_cell_count": 24,
+            "episode_id": "s2-e001",
+            "jaccard_target_rank": 8,
+            "jaccard_top_distractor_ids": [
+              "e003",
+              "e004"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 104,
+            "target_shared_cell_count": 24
+          },
+          {
+            "active_cell_count": 17,
+            "best_distractor_shared_cell_count": 17,
+            "episode_id": "s2-e002",
+            "jaccard_target_rank": 3,
+            "jaccard_top_distractor_ids": [
+              "e003"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 84,
+            "target_shared_cell_count": 17
+          },
+          {
+            "active_cell_count": 20,
+            "best_distractor_shared_cell_count": 20,
+            "episode_id": "s2-e004",
+            "jaccard_target_rank": 2,
+            "jaccard_top_distractor_ids": [
+              "e007"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 80,
+            "target_shared_cell_count": 20
+          },
+          {
+            "active_cell_count": 10,
+            "best_distractor_shared_cell_count": 10,
+            "episode_id": "s2-e006",
+            "jaccard_target_rank": 4,
+            "jaccard_top_distractor_ids": [
+              "e007"
+            ],
+            "shared_count_status": "tie_for_first",
+            "target_assembly_size": 83,
+            "target_shared_cell_count": 10
+          }
+        ],
+        "query_count": 24,
+        "shared_count_unique_win_jaccard_loss": 3
+      }
+    }
+  },
+  "status": "FROZEN_CUE_SCORING_AUDIT"
+}

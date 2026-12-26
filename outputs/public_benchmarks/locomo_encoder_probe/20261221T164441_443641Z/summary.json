@@ -1,0 +1,312 @@
+{
+  "comparisons": {
+    "bm25": {
+      "delta_probe_minus_reference": {
+        "mrr_delta": {
+          "conversation_cluster_ci95": [
+            -0.9063449792960663,
+            -0.7404090838509317
+          ],
+          "mean": -0.8319497929606625
+        },
+        "recall_at_1_delta": {
+          "conversation_cluster_ci95": [
+            -1.0,
+            -1.0
+          ],
+          "mean": -1.0
+        }
+      },
+      "paired_query_count": 10,
+      "paired_source_count": 10
+    },
+    "dense_vector_rag": {
+      "delta_probe_minus_reference": {
+        "mrr_delta": {
+          "conversation_cluster_ci95": [
+            -0.7353799430641822,
+            -0.24117857142857146
+          ],
+          "mean": -0.4886164596273292
+        },
+        "recall_at_1_delta": {
+          "conversation_cluster_ci95": [
+            -0.8,
+            -0.2
+          ],
+          "mean": -0.5
+        }
+      },
+      "paired_query_count": 10,
+      "paired_source_count": 10
+    },
+    "semantic_vector_rag": {
+      "delta_probe_minus_reference": {
+        "mrr_delta": {
+          "conversation_cluster_ci95": [
+            -0.42402530350084705,
+            0.019369337094065214
+          ],
+          "mean": -0.1836139621248317
+        },
+        "recall_at_1_delta": {
+          "conversation_cluster_ci95": [
+            -0.5,
+            0.0
+          ],
+          "mean": -0.2
+        }
+      },
+      "paired_query_count": 10,
+      "paired_source_count": 10
+    },
+    "spiking_multimodal_memory": {
+      "delta_probe_minus_reference": {
+        "mrr_delta": {
+          "conversation_cluster_ci95": [
+            -0.08630028899240856,
+            0.16155539317176135
+          ],
+          "mean": 0.03488610806641496
+        },
+        "recall_at_1_delta": {
+          "conversation_cluster_ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      "paired_query_count": 10,
+      "paired_source_count": 10
+    }
+  },
+  "metadata": {
+    "answerable_query_count": 10,
+    "available_query_count": 1986,
+    "candidate_unit": "same-session candidates from one conversation, same evidence-session IDs",
+    "claim_limit": "An encoder-only cosine control isolates text representation from spiking memory dynamics; it is not a full memory-system comparison.",
+    "conversation_count": 10,
+    "dataset": "LoCoMo-10",
+    "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "encoder": "TextEncoder(seed=seed+17,use_pretrained=False), exact normalized spike-count vectors from the same deterministic pooled-character-ngram/token-phase encoder used by SpikingMultimodalMemoryBaseline; cosine ranking omits CA3/CA1 dynamics.",
+    "fit_seconds": 24.82144751099986,
+    "full_split_evaluated": false,
+    "query_count": 10,
+    "query_latency_ms_mean": 1.3994201002788031,
+    "query_seconds_total": 0.013994201002788031,
+    "reference_run": "/media/sagesujal/DEV2/bytes/research/outputs/public_benchmarks/locomo/20261221T151120_401368Z",
+    "seeds": [
+      0
+    ],
+    "task": "text-only retrieval using the spiking model's exact text-encoder spike-count representation"
+  },
+  "metrics": {
+    "mrr": {
+      "conversation_cluster_ci95": [
+        0.09012990424430642,
+        0.26125847567287774
+      ],
+      "mean": 0.16805020703933746
+    },
+    "recall_at_1": {
+      "conversation_cluster_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0
+    },
+    "recall_at_10": {
+      "conversation_cluster_ci95": [
+        0.3,
+        0.9
+      ],
+      "mean": 0.6
+    },
+    "recall_at_5": {
+      "conversation_cluster_ci95": [
+        0.0,
+        0.6
+      ],
+      "mean": 0.3
+    }
+  },
+  "per_query": [
+    {
+      "answerable": true,
+      "candidate_count": 19,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.5,
+      "query_encoder_norm": 9.797958971132712,
+      "query_id": "conv-26:qa_0",
+      "query_latency_ms": 1.2055600000167033,
+      "recall_at_1": 0.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-26",
+      "target_rank": 2.0,
+      "top1_episode_id": "conv-26:session_17",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 19,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.2,
+      "query_encoder_norm": 8.660254037844387,
+      "query_id": "conv-30:qa_21",
+      "query_latency_ms": 1.1101899999630405,
+      "recall_at_1": 0.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-30",
+      "target_rank": 5.0,
+      "top1_episode_id": "conv-30:session_10",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 32,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.14285714285714285,
+      "query_encoder_norm": 8.94427190999916,
+      "query_id": "conv-41:qa_137",
+      "query_latency_ms": 1.1051680012315046,
+      "recall_at_1": 0.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-41",
+      "target_rank": 7.0,
+      "top1_episode_id": "conv-41:session_31",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 29,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.3333333333333333,
+      "query_encoder_norm": 13.490737563232042,
+      "query_id": "conv-42:qa_164",
+      "query_latency_ms": 2.257674001157284,
+      "recall_at_1": 0.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "seed": 0,
+      "source_id": "conv-42",
+      "target_rank": 3.0,
+      "top1_episode_id": "conv-42:session_21",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 29,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.125,
+      "query_encoder_norm": 8.602325267042627,
+      "query_id": "conv-43:qa_125",
+      "query_latency_ms": 1.4084610011195764,
+      "recall_at_1": 0.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-43",
+      "target_rank": 8.0,
+      "top1_episode_id": "conv-43:session_16",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 28,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.06666666666666667,
+      "query_encoder_norm": 10.392304845413264,
+      "query_id": "conv-44:qa_103",
+      "query_latency_ms": 1.57912699978624,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-44",
+      "target_rank": 15.0,
+      "top1_episode_id": "conv-44:session_7",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 31,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.0625,
+      "query_encoder_norm": 10.862780491200215,
+      "query_id": "conv-47:qa_166",
+      "query_latency_ms": 1.567744999192655,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-47",
+      "target_rank": 16.0,
+      "top1_episode_id": "conv-47:session_23",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 30,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.043478260869565216,
+      "query_encoder_norm": 8.0,
+      "query_id": "conv-48:qa_196",
+      "query_latency_ms": 0.9785620004549855,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-48",
+      "target_rank": 23.0,
+      "top1_episode_id": "conv-48:session_17",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 25,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.04,
+      "query_encoder_norm": 9.219544457292887,
+      "query_id": "conv-49:qa_178",
+      "query_latency_ms": 1.3260870000522118,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-49",
+      "target_rank": 25.0,
+      "top1_episode_id": "conv-49:session_14",
+      "top1_relevant": false
+    },
+    {
+      "answerable": true,
+      "candidate_count": 30,
+      "method": "spiking_text_encoder_cosine",
+      "mrr": 0.16666666666666666,
+      "query_encoder_norm": 9.746794344808963,
+      "query_id": "conv-50:qa_203",
+      "query_latency_ms": 1.4556269998138305,
+      "recall_at_1": 0.0,
+      "recall_at_10": 1.0,
+      "recall_at_5": 0.0,
+      "seed": 0,
+      "source_id": "conv-50",
+      "target_rank": 6.0,
+      "top1_episode_id": "conv-50:session_22",
+      "top1_relevant": false
+    }
+  ],
+  "run_id": "20261221T164441_443641Z",
+  "source_hashes": {
+    "spiking_multimodal_memory.py": "26d254ac5ce0ac36ba67ac987c30fc9d3176b8695b43feb52d3da1a7af3cf063",
+    "tools/public_dataset_runners.py": "4c4f7c97c7d9d46f0407415de4f89ac3ec7c7a67e0a2d73d7676fb08869082d8",
+    "tools/run_locomo_encoder_probe.py": "945b8b87c3b1b661b693d9d8fb446a1a3d85ce842c7b39b1d9758dc447dcf802"
+  }
+}

@@ -1,0 +1,4376 @@
+{
+  "corruption_intensity": 0.0,
+  "development_seed": 0,
+  "dimension": 128,
+  "elapsed_seconds": 172.0270366099976,
+  "feature_dimension": 128,
+  "load": 32,
+  "mirp_enabled": false,
+  "process_peak_rss_bytes": 63938560,
+  "recurrence_scale": 0.0,
+  "representations": {
+    "learned_sparse_competitive": {
+      "exposure_results": {
+        "1": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.004742776013808388,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8138139978574808,
+              "score_std": 0.24414840916658423,
+              "threshold": 0.3131596332285716
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3125,
+              "accepted_count": 179,
+              "false_acceptance_rate": 0.90625,
+              "false_rejection_rate": 0.041666666666666664,
+              "identifying_coverage": 0.9583333333333334
+            },
+            "serialization": {
+              "bytes": 25388,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.23958333333333334,
+                "mean_nre": 0.49281381162571963
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.4836523613639716,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8042706895242892,
+              "score_std": 0.26022572560290436,
+              "threshold": 0.2422600632159767
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6666666666666666,
+              "accepted_count": 189,
+              "false_acceptance_rate": 0.96875,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25391,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.46875,
+                "mean_nre": 0.528831678664532,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.815473406666704,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.815473406666704,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.7537535871428137,
+              "score_std": 0.3019067521875433,
+              "threshold": 0.1937777170615143
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.19791666666666666,
+              "accepted_count": 172,
+              "false_acceptance_rate": 0.9270833333333334,
+              "false_rejection_rate": 0.13541666666666666,
+              "identifying_coverage": 0.8645833333333334
+            },
+            "serialization": {
+              "bytes": 25387,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.46875,
+                "mean_nre": 0.42588706645612606,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.6929578493738673,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.6929578493738673,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.781449782687856,
+              "score_std": 0.28900712547164914,
+              "threshold": 0.1509442129770239
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.23958333333333334,
+              "accepted_count": 182,
+              "false_acceptance_rate": 0.9895833333333334,
+              "false_rejection_rate": 0.09375,
+              "identifying_coverage": 0.90625
+            },
+            "serialization": {
+              "bytes": 25385,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "16": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.004742776013808388,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8138139978574808,
+              "score_std": 0.24414840916658423,
+              "threshold": 0.3131596332285716
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3020833333333333,
+              "accepted_count": 161,
+              "false_acceptance_rate": 0.8333333333333334,
+              "false_rejection_rate": 0.15625,
+              "identifying_coverage": 0.84375
+            },
+            "serialization": {
+              "bytes": 25388,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.9791666666666666,
+                "mean_nre": 0.006674909035566199
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.4836523613639716,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8042706895242892,
+              "score_std": 0.26022572560290436,
+              "threshold": 0.2422600632159767
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6041666666666666,
+              "accepted_count": 182,
+              "false_acceptance_rate": 0.9895833333333334,
+              "false_rejection_rate": 0.09375,
+              "identifying_coverage": 0.90625
+            },
+            "serialization": {
+              "bytes": 25391,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.96875,
+                "mean_nre": 0.11029926256147068,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.23726018334187288,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.23726018334187288,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6866744973663569,
+              "score_std": 0.37009559886194193,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6979166666666666,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25387,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.06567318708932632,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.71875,
+                "mean_nre": 0.17976448080409071,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.71875,
+                "mean_nre": 0.17976448080409071,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.7062564507268225,
+              "score_std": 0.3689252769205037,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.8125,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25385,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "2": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.004742776013808388,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8138139978574808,
+              "score_std": 0.24414840916658423,
+              "threshold": 0.3131596332285716
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3333333333333333,
+              "accepted_count": 183,
+              "false_acceptance_rate": 0.9479166666666666,
+              "false_rejection_rate": 0.041666666666666664,
+              "identifying_coverage": 0.9583333333333334
+            },
+            "serialization": {
+              "bytes": 25388,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.375,
+                "mean_nre": 0.3539146416443349
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.4836523613639716,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8042706895242892,
+              "score_std": 0.26022572560290436,
+              "threshold": 0.2422600632159767
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.5833333333333334,
+              "accepted_count": 171,
+              "false_acceptance_rate": 0.90625,
+              "false_rejection_rate": 0.125,
+              "identifying_coverage": 0.875
+            },
+            "serialization": {
+              "bytes": 25391,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.59375,
+                "mean_nre": 0.3961423633479335,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.712081866562489,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.712081866562489,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6903563647895112,
+              "score_std": 0.3798715673207428,
+              "threshold": 0.005245435707751734
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3645833333333333,
+              "accepted_count": 186,
+              "false_acceptance_rate": 0.9583333333333334,
+              "false_rejection_rate": 0.020833333333333332,
+              "identifying_coverage": 0.9791666666666666
+            },
+            "serialization": {
+              "bytes": 25387,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.59375,
+                "mean_nre": 0.2947783476301344,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.6207414080242585,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.6207414080242585,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.7480400345897309,
+              "score_std": 0.3165397470086237,
+              "threshold": 0.18092859174192866
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.34375,
+              "accepted_count": 174,
+              "false_acceptance_rate": 0.9166666666666666,
+              "false_rejection_rate": 0.10416666666666667,
+              "identifying_coverage": 0.8958333333333334
+            },
+            "serialization": {
+              "bytes": 25385,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "4": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.004742776013808388,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8138139978574808,
+              "score_std": 0.24414840916658423,
+              "threshold": 0.3131596332285716
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3125,
+              "accepted_count": 174,
+              "false_acceptance_rate": 0.8541666666666666,
+              "false_rejection_rate": 0.041666666666666664,
+              "identifying_coverage": 0.9583333333333334
+            },
+            "serialization": {
+              "bytes": 25388,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.6770833333333334,
+                "mean_nre": 0.13883537821168354
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.4836523613639716,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8042706895242892,
+              "score_std": 0.26022572560290436,
+              "threshold": 0.2422600632159767
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6666666666666666,
+              "accepted_count": 190,
+              "false_acceptance_rate": 0.9791666666666666,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25391,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.90625,
+                "mean_nre": 0.13820638242536792,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.4687557094003816,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.4687557094003816,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.704414599202364,
+              "score_std": 0.36629731320563624,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6770833333333334,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25387,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.90625,
+                "mean_nre": 0.07546737738810333,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.3977219434881264,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.3977219434881264,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.7305293274712773,
+              "score_std": 0.32203389404239596,
+              "threshold": 0.18114409656744515
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.5416666666666666,
+              "accepted_count": 148,
+              "false_acceptance_rate": 0.6875,
+              "false_rejection_rate": 0.14583333333333334,
+              "identifying_coverage": 0.8541666666666666
+            },
+            "serialization": {
+              "bytes": 25385,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "8": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.004742776013808388,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.5161551721045784,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8138139978574808,
+              "score_std": 0.24414840916658423,
+              "threshold": 0.3131596332285716
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3333333333333333,
+              "accepted_count": 185,
+              "false_acceptance_rate": 0.9895833333333334,
+              "false_rejection_rate": 0.0625,
+              "identifying_coverage": 0.9375
+            },
+            "serialization": {
+              "bytes": 25388,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.8333333333333334,
+                "mean_nre": 0.06590715519874019
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.4836523613639716,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0044457674042311926,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.8042706895242892,
+              "score_std": 0.26022572560290436,
+              "threshold": 0.2422600632159767
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.625,
+              "accepted_count": 186,
+              "false_acceptance_rate": 0.9895833333333334,
+              "false_rejection_rate": 0.052083333333333336,
+              "identifying_coverage": 0.9479166666666666
+            },
+            "serialization": {
+              "bytes": 25391,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.96875,
+                "mean_nre": 0.09489194560353792,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.4375,
+                "mean_nre": 0.3698662090106797,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.4375,
+                "mean_nre": 0.3698662090106797,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6707735086181443,
+              "score_std": 0.38951181816178043,
+              "threshold": 0.00576162643776968
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6041666666666666,
+              "accepted_count": 181,
+              "false_acceptance_rate": 0.9583333333333334,
+              "false_rejection_rate": 0.07291666666666667,
+              "identifying_coverage": 0.9270833333333334
+            },
+            "serialization": {
+              "bytes": 25387,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.028598173495349676,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.30908129137088725,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.30908129137088725,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.7013453662228812,
+              "score_std": 0.35582612116993867,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.8333333333333334,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25385,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        }
+      },
+      "familiarity": {
+        "diagonal_frequency_mean": 1.6530046248934423e-05,
+        "mahalanobis_mean": 172.90897952214922,
+        "negative_training_required": false,
+        "persistent_state_scalars": 4096,
+        "positive_only": true,
+        "random_feature_density_mean": 0.005208343143184402,
+        "regularized_leverage_mean": 0.8485752341488855
+      },
+      "persistent_model_bytes": 57536
+    },
+    "maskaware_raw": {
+      "exposure_results": {
+        "1": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.1562627845763516,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.597097087094174,
+              "score_std": 0.2870603153943025,
+              "threshold": 0.19531201121001954
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.0625,
+              "accepted_count": 114,
+              "false_acceptance_rate": 0.9583333333333334,
+              "false_rejection_rate": 0.7708333333333334,
+              "identifying_coverage": 0.22916666666666666
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.23958333333333334,
+                "mean_nre": 0.5506514814152926
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.40625,
+                "mean_nre": 0.29237879647829434,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5812620045132146,
+              "score_std": 0.27304000551100793,
+              "threshold": 0.16769572998703922
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.23958333333333334,
+              "accepted_count": 120,
+              "false_acceptance_rate": 0.9895833333333334,
+              "false_rejection_rate": 0.7395833333333334,
+              "identifying_coverage": 0.2604166666666667
+            },
+            "serialization": {
+              "bytes": 25378,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.46875,
+                "mean_nre": 0.5432974540359915,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.868290474985233,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.868290474985233,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6968880828432528,
+              "score_std": 0.13712905995975383,
+              "threshold": 0.5009623780628955
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.1875,
+              "accepted_count": 152,
+              "false_acceptance_rate": 0.6770833333333334,
+              "false_rejection_rate": 0.09375,
+              "identifying_coverage": 0.90625
+            },
+            "serialization": {
+              "bytes": 25374,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.46875,
+                "mean_nre": 0.4410845784789421,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.7776215805342478,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.7776215805342478,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.7257942454763062,
+              "score_std": 0.13661485343419202,
+              "threshold": 0.5382223130397088
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.17708333333333334,
+              "accepted_count": 146,
+              "false_acceptance_rate": 0.75,
+              "false_rejection_rate": 0.22916666666666666,
+              "identifying_coverage": 0.7708333333333334
+            },
+            "serialization": {
+              "bytes": 25372,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "16": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.1562627845763516,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.597097087094174,
+              "score_std": 0.2870603153943025,
+              "threshold": 0.19531201121001954
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.25,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.9791666666666666,
+                "mean_nre": 0.007759174225512556
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.40625,
+                "mean_nre": 0.29237879647829434,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5812620045132146,
+              "score_std": 0.27304000551100793,
+              "threshold": 0.16769572998703922
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6354166666666666,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25378,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.08701609733367208,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.625,
+                "mean_nre": 0.20315729820386202,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.625,
+                "mean_nre": 0.20315729820386202,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.45854405897963635,
+              "score_std": 0.2676924301881617,
+              "threshold": 0.025526687086035286
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.71875,
+              "accepted_count": 132,
+              "false_acceptance_rate": 0.40625,
+              "false_rejection_rate": 0.03125,
+              "identifying_coverage": 0.96875
+            },
+            "serialization": {
+              "bytes": 25374,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.05313019067448466,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.84375,
+                "mean_nre": 0.11288490816264041,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.84375,
+                "mean_nre": 0.11288490816264041,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.42775297375559085,
+              "score_std": 0.2874241141268679,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.8958333333333334,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25372,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "2": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.1562627845763516,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.597097087094174,
+              "score_std": 0.2870603153943025,
+              "threshold": 0.19531201121001954
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.25,
+              "accepted_count": 190,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.020833333333333332,
+              "identifying_coverage": 0.9791666666666666
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.3854166666666667,
+                "mean_nre": 0.3522301377075378
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.40625,
+                "mean_nre": 0.29237879647829434,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5812620045132146,
+              "score_std": 0.27304000551100793,
+              "threshold": 0.16769572998703922
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6354166666666666,
+              "accepted_count": 187,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.052083333333333336,
+              "identifying_coverage": 0.9479166666666666
+            },
+            "serialization": {
+              "bytes": 25378,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.59375,
+                "mean_nre": 0.3437401463670221,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.6773656555428434,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.6773656555428434,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6141939982477236,
+              "score_std": 0.19124995246220092,
+              "threshold": 0.37701812303756643
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.125,
+              "accepted_count": 81,
+              "false_acceptance_rate": 0.3958333333333333,
+              "false_rejection_rate": 0.5520833333333334,
+              "identifying_coverage": 0.4479166666666667
+            },
+            "serialization": {
+              "bytes": 25374,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.59375,
+                "mean_nre": 0.31183547725556027,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.6713161507634315,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.6713161507634315,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6321087149089044,
+              "score_std": 0.1838798758629367,
+              "threshold": 0.3740470861280997
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3333333333333333,
+              "accepted_count": 170,
+              "false_acceptance_rate": 0.8958333333333334,
+              "false_rejection_rate": 0.125,
+              "identifying_coverage": 0.875
+            },
+            "serialization": {
+              "bytes": 25372,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "4": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.1562627845763516,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.597097087094174,
+              "score_std": 0.2870603153943025,
+              "threshold": 0.19531201121001954
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.0,
+              "accepted_count": 80,
+              "false_acceptance_rate": 0.8333333333333334,
+              "false_rejection_rate": 1.0,
+              "identifying_coverage": 0.0
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.71875,
+                "mean_nre": 0.14509640947558933
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.40625,
+                "mean_nre": 0.29237879647829434,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5812620045132146,
+              "score_std": 0.27304000551100793,
+              "threshold": 0.16769572998703922
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.0,
+              "accepted_count": 88,
+              "false_acceptance_rate": 0.9166666666666666,
+              "false_rejection_rate": 1.0,
+              "identifying_coverage": 0.0
+            },
+            "serialization": {
+              "bytes": 25378,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.90625,
+                "mean_nre": 0.12801615699609573,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.42065362571801856,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.42065362571801856,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5490889902678378,
+              "score_std": 0.23594115621407083,
+              "threshold": 0.1741209922553393
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3958333333333333,
+              "accepted_count": 144,
+              "false_acceptance_rate": 0.8958333333333334,
+              "false_rejection_rate": 0.3958333333333333,
+              "identifying_coverage": 0.6041666666666666
+            },
+            "serialization": {
+              "bytes": 25374,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.90625,
+                "mean_nre": 0.07787930303105595,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.4072187927329233,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.4072187927329233,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5368191146513446,
+              "score_std": 0.22609621463881893,
+              "threshold": 0.2310566645298932
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.4791666666666667,
+              "accepted_count": 160,
+              "false_acceptance_rate": 0.96875,
+              "false_rejection_rate": 0.3020833333333333,
+              "identifying_coverage": 0.6979166666666666
+            },
+            "serialization": {
+              "bytes": 25372,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "8": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.1562627845763516,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6240636947618958,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.597097087094174,
+              "score_std": 0.2870603153943025,
+              "threshold": 0.19531201121001954
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.25,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.8541666666666666,
+                "mean_nre": 0.08113992137308935
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.40625,
+                "mean_nre": 0.29237879647829434,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.15086477440858653,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5812620045132146,
+              "score_std": 0.27304000551100793,
+              "threshold": 0.16769572998703922
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6354166666666666,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25378,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.08965097433509889,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.59375,
+                "mean_nre": 0.33498465557844787,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.59375,
+                "mean_nre": 0.33498465557844787,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.4910486786166922,
+              "score_std": 0.2700680119295273,
+              "threshold": 0.04543348155580054
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.53125,
+              "accepted_count": 92,
+              "false_acceptance_rate": 0.15625,
+              "false_rejection_rate": 0.19791666666666666,
+              "identifying_coverage": 0.8020833333333334
+            },
+            "serialization": {
+              "bytes": 25374,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.039587722460016725,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.26988647583458825,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.26988647583458825,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.4761086719919024,
+              "score_std": 0.26179800837112566,
+              "threshold": 0.041433698303098496
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6145833333333334,
+              "accepted_count": 110,
+              "false_acceptance_rate": 0.3854166666666667,
+              "false_rejection_rate": 0.23958333333333334,
+              "identifying_coverage": 0.7604166666666666
+            },
+            "serialization": {
+              "bytes": 25372,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        }
+      },
+      "familiarity": {
+        "diagonal_frequency_mean": 6.894021448528949e-05,
+        "mahalanobis_mean": 156.38157345246447,
+        "negative_training_required": false,
+        "persistent_state_scalars": 4096,
+        "positive_only": true,
+        "random_feature_density_mean": 0.00520833333340404,
+        "regularized_leverage_mean": 0.8814141307940463
+      },
+      "persistent_model_bytes": 57536
+    },
+    "random_fourier": {
+      "exposure_results": {
+        "1": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.00930357706894363,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6322447855657195,
+              "score_std": 0.12530722349537926,
+              "threshold": 0.4178047706028584
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.20833333333333334,
+              "accepted_count": 63,
+              "false_acceptance_rate": 0.19791666666666666,
+              "false_rejection_rate": 0.5416666666666666,
+              "identifying_coverage": 0.4583333333333333
+            },
+            "serialization": {
+              "bytes": 25376,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.23958333333333334,
+                "mean_nre": 0.6045185294957439
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6866843372962548,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6147684818753958,
+              "score_std": 0.1593362426200109,
+              "threshold": 0.332679590853359
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.375,
+              "accepted_count": 116,
+              "false_acceptance_rate": 0.5729166666666666,
+              "false_rejection_rate": 0.3645833333333333,
+              "identifying_coverage": 0.6354166666666666
+            },
+            "serialization": {
+              "bytes": 25379,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.46875,
+                "mean_nre": 0.5706317859963268,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.9524318518218109,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.9524318518218109,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5307886714312904,
+              "score_std": 0.17032897791061044,
+              "threshold": 0.2263202223109761
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.23958333333333334,
+              "accepted_count": 185,
+              "false_acceptance_rate": 0.9479166666666666,
+              "false_rejection_rate": 0.020833333333333332,
+              "identifying_coverage": 0.9791666666666666
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.46875,
+                "mean_nre": 0.5128731685852904,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.834237658224392,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.125,
+                "mean_nre": 0.834237658224392,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.5180803868034121,
+              "score_std": 0.16612690973661126,
+              "threshold": 0.23274607162569502
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.23958333333333334,
+              "accepted_count": 177,
+              "false_acceptance_rate": 0.90625,
+              "false_rejection_rate": 0.0625,
+              "identifying_coverage": 0.9375
+            },
+            "serialization": {
+              "bytes": 25373,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "16": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.00930357706894363,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6322447855657195,
+              "score_std": 0.12530722349537926,
+              "threshold": 0.4178047706028584
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3229166666666667,
+              "accepted_count": 174,
+              "false_acceptance_rate": 0.8229166666666666,
+              "false_rejection_rate": 0.010416666666666666,
+              "identifying_coverage": 0.9895833333333334
+            },
+            "serialization": {
+              "bytes": 25376,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.010124289504177693
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6866843372962548,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6147684818753958,
+              "score_std": 0.1593362426200109,
+              "threshold": 0.332679590853359
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6666666666666666,
+              "accepted_count": 184,
+              "false_acceptance_rate": 0.9166666666666666,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25379,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.9375,
+                "mean_nre": 0.10532431035772206,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.375,
+                "mean_nre": 0.2580891333585355,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.375,
+                "mean_nre": 0.2580891333585355,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.33826512370271444,
+              "score_std": 0.2581420183687686,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.5625,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.04399615653054563,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.8125,
+                "mean_nre": 0.15060618062239187,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.8125,
+                "mean_nre": 0.15060618062239187,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.25442125889393163,
+              "score_std": 0.22055448567930788,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.875,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25373,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "2": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.00930357706894363,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6322447855657195,
+              "score_std": 0.12530722349537926,
+              "threshold": 0.4178047706028584
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3229166666666667,
+              "accepted_count": 160,
+              "false_acceptance_rate": 0.71875,
+              "false_rejection_rate": 0.052083333333333336,
+              "identifying_coverage": 0.9479166666666666
+            },
+            "serialization": {
+              "bytes": 25376,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.3645833333333333,
+                "mean_nre": 0.4241958631550327
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6866843372962548,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6147684818753958,
+              "score_std": 0.1593362426200109,
+              "threshold": 0.332679590853359
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6458333333333334,
+              "accepted_count": 182,
+              "false_acceptance_rate": 0.9270833333333334,
+              "false_rejection_rate": 0.03125,
+              "identifying_coverage": 0.96875
+            },
+            "serialization": {
+              "bytes": 25379,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.59375,
+                "mean_nre": 0.44087061944177575,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.7727305862072709,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.7727305862072709,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.3741554763383046,
+              "score_std": 0.23899333608992387,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3645833333333333,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.59375,
+                "mean_nre": 0.3915923452160296,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.6900374616292093,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.25,
+                "mean_nre": 0.6900374616292093,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.39106687709032817,
+              "score_std": 0.23168090526439233,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.3645833333333333,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25373,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "4": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.00930357706894363,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6322447855657195,
+              "score_std": 0.12530722349537926,
+              "threshold": 0.4178047706028584
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.19791666666666666,
+              "accepted_count": 75,
+              "false_acceptance_rate": 0.1875,
+              "false_rejection_rate": 0.40625,
+              "identifying_coverage": 0.59375
+            },
+            "serialization": {
+              "bytes": 25376,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.6770833333333334,
+                "mean_nre": 0.1998691524186793
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6866843372962548,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6147684818753958,
+              "score_std": 0.1593362426200109,
+              "threshold": 0.332679590853359
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.2708333333333333,
+              "accepted_count": 88,
+              "false_acceptance_rate": 0.4375,
+              "false_rejection_rate": 0.5208333333333334,
+              "identifying_coverage": 0.4791666666666667
+            },
+            "serialization": {
+              "bytes": 25379,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.78125,
+                "mean_nre": 0.18379438166928216,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.53125,
+                "mean_nre": 0.5256813155401079,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.53125,
+                "mean_nre": 0.5256813155401079,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.29485080606715386,
+              "score_std": 0.2326513788446207,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6145833333333334,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.90625,
+                "mean_nre": 0.12244327789258386,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.5226789026882417,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.5625,
+                "mean_nre": 0.5226789026882417,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.32008397750544654,
+              "score_std": 0.21708558597558103,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6770833333333334,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25373,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        },
+        "8": {
+          "complete_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.00930357706894363,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6022770698546103,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6322447855657195,
+              "score_std": 0.12530722349537926,
+              "threshold": 0.4178047706028584
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.2916666666666667,
+              "accepted_count": 151,
+              "false_acceptance_rate": 0.65625,
+              "false_rejection_rate": 0.08333333333333333,
+              "identifying_coverage": 0.9166666666666666
+            },
+            "serialization": {
+              "bytes": 25376,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "exact_kernel_ridge": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.8333333333333334,
+                "mean_nre": 0.11245182524033868
+              }
+            }
+          },
+          "identifying_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": 0.6866843372962548,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.011634803071330264,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.6147684818753958,
+              "score_std": 0.1593362426200109,
+              "threshold": 0.332679590853359
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.6666666666666666,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25379,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "masked_nearest_neighbor": {
+            "bank_assisted": true,
+            "cohorts": {
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.0
+              }
+            }
+          },
+          "random_relu_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 0.9375,
+                "mean_nre": 0.11200368902211835,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.3125,
+                "mean_nre": 0.40248412935384825,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.3125,
+                "mean_nre": 0.40248412935384825,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.35546972680729366,
+              "score_std": 0.25223030610427305,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.5208333333333334,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25375,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          },
+          "random_rff_ridge": {
+            "cohorts": {
+              "complete_clean": {
+                "fraction_below_0_20": 1.0,
+                "mean_nre": 0.039774532612306915,
+                "query_count": 32
+              },
+              "conflicting": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "fundamentally_ambiguous": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              },
+              "identifying_partial_clean": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.30930263311422007,
+                "query_count": 32
+              },
+              "identifying_partial_corrupted": {
+                "fraction_below_0_20": 0.75,
+                "mean_nre": 0.30930263311422007,
+                "query_count": 32
+              },
+              "valid_unstored": {
+                "fraction_below_0_20": 0.0,
+                "mean_nre": null,
+                "query_count": 32
+              }
+            },
+            "confidence": {
+              "method": "perturbation_prediction_consistency",
+              "score_mean": 0.22912651883909446,
+              "score_std": 0.23764092258960795,
+              "threshold": 0.0
+            },
+            "reload_match": true,
+            "risk": {
+              "accepted_correct_rate": 0.8333333333333334,
+              "accepted_count": 192,
+              "false_acceptance_rate": 1.0,
+              "false_rejection_rate": 0.0,
+              "identifying_coverage": 1.0
+            },
+            "serialization": {
+              "bytes": 25373,
+              "keys": [
+                "confidence_parameters",
+                "decoder",
+                "decoder_parameters",
+                "dimension",
+                "encoder",
+                "exposure",
+                "feature_dimension",
+                "feature_expansion",
+                "load",
+                "representation",
+                "run_id",
+                "schema_version",
+                "seed"
+              ],
+              "schema": "neuro-rag-020e-v1"
+            }
+          }
+        }
+      },
+      "familiarity": {
+        "diagonal_frequency_mean": 1.9149112623586657e-05,
+        "mahalanobis_mean": 102.014171984085,
+        "negative_training_required": false,
+        "persistent_state_scalars": 4096,
+        "positive_only": true,
+        "random_feature_density_mean": 0.005208333333395389,
+        "regularized_leverage_mean": 0.9202489385961611
+      },
+      "persistent_model_bytes": 57536
+    }
+  },
+  "seed": 20
+}

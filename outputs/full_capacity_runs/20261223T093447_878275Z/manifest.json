@@ -1,0 +1,37 @@
+{
+  "ca3_capacity_only": true,
+  "checkpoint_replay": {
+    "biological_swr_validated": false,
+    "duration_ms": 5.0,
+    "mode": "none",
+    "passes": 1,
+    "spontaneous_noise_std": 0.5
+  },
+  "consolidate": false,
+  "corpus": "diverse_entities",
+  "episode_history_enabled": true,
+  "git_sha": "unknown",
+  "memory_overrides": {},
+  "model_path": "full_multimodal_memory_exact",
+  "noise_phase_diagram": false,
+  "preset": "fast",
+  "run_id": "20261223T093447_878275Z",
+  "sample_size": 64,
+  "sampled_query_anchor_history_enabled": true,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "shared_retrieval_schema": "schema v1 JSONL; one episodes.jsonl and queries.jsonl pair per seed/checkpoint under schema/",
+  "sizes": [
+    100,
+    500,
+    1000
+  ],
+  "source_sha256": "a3a9a9903ea4333503ed3cb6bf892fc387dd6ce60dd99c5fd955d545c95de62a",
+  "spike_trace_storage_enabled": false,
+  "text_use_pretrained": false,
+  "timestamp_utc": "2026-12-23T09:34:47.878447+00:00",
+  "use_text": true
+}

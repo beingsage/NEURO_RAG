@@ -1,0 +1,1730 @@
+{
+  "config": {
+    "buffer_size": 16,
+    "candidate_budget": 8,
+    "erasures": [
+      0.25
+    ],
+    "fanouts": [
+      4,
+      8
+    ],
+    "feature_dimension_policy": "max(ceil(load*(16*uint16+int16)/(fanout*6)), 32-overlap_count); rejects settings whose fresh-feature universe cannot fit the matched byte budget",
+    "frozen_prediction": "fixed-fanout no-repair model with paired and random feature overlap and tie-aware expected Recall@1",
+    "held_out_load": 128,
+    "key_size": 16,
+    "loads": [
+      64,
+      128
+    ],
+    "modern_hopfield_beta": 8.0,
+    "output_dim": 512,
+    "overlaps": [
+      0.0,
+      0.5
+    ],
+    "selected_score_device": "cpu",
+    "stage": "stage2_capacity_surface",
+    "streams_per_condition": 2
+  },
+  "result": {
+    "condition_count": 8,
+    "conditions": [
+      {
+        "erasure": 0.25,
+        "fanout": 4,
+        "frozen_prediction": {
+          "cue_ambiguity_probability": 0.0,
+          "direct_target_access_probability": 0.08982476268514739,
+          "erased_count": 4,
+          "erasure": 0.25,
+          "fanout": 4,
+          "feature_dim": 91,
+          "load": 64,
+          "overlap": 0.0,
+          "overlap_count": 0,
+          "predicted_recall_at_1": 0.05538874139997865
+        },
+        "load": 64,
+        "methods": {
+          "gradient_rewiring": {
+            "final_old_recall_at_1": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean_query_latency_ms": 0.056799406280561016,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.390625,
+              "stream_bootstrap_ci95": [
+                0.34375,
+                0.4375
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.09375
+              ]
+            }
+          },
+          "key_value_nn": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.05157645313147441,
+            "memory_bytes": 2176,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "modern_hopfield": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.06602454692483661,
+            "memory_bytes": 2176,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "random_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.09375
+              ]
+            },
+            "mean_query_latency_ms": 0.0564303907140129,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.078125,
+              "stream_bootstrap_ci95": [
+                0.0625,
+                0.09375
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sparse_no_repair": {
+            "final_old_recall_at_1": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.09375
+              ]
+            },
+            "mean_query_latency_ms": 0.06587870311136612,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "targeted_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.0625
+              ]
+            },
+            "mean_query_latency_ms": 0.05799395299277421,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.15625,
+              "stream_bootstrap_ci95": [
+                0.09375,
+                0.21875
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            }
+          },
+          "weight_only_replay": {
+            "final_old_recall_at_1": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.050193484383953546,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.09375
+              ]
+            }
+          }
+        },
+        "overlap": 0.0,
+        "stream_count": 2
+      },
+      {
+        "erasure": 0.25,
+        "fanout": 8,
+        "frozen_prediction": {
+          "cue_ambiguity_probability": 0.0,
+          "direct_target_access_probability": 0.17219717218911657,
+          "erased_count": 4,
+          "erasure": 0.25,
+          "fanout": 8,
+          "feature_dim": 46,
+          "load": 64,
+          "overlap": 0.0,
+          "overlap_count": 0,
+          "predicted_recall_at_1": 0.03954412555434046
+        },
+        "load": 64,
+        "methods": {
+          "gradient_rewiring": {
+            "final_old_recall_at_1": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean_query_latency_ms": 0.05791512504060847,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.234375,
+              "stream_bootstrap_ci95": [
+                0.21875,
+                0.25
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            }
+          },
+          "key_value_nn": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.0513289687944507,
+            "memory_bytes": 2176,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "modern_hopfield": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.06458526561914368,
+            "memory_bytes": 2176,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "random_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.05543496874338416,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.078125,
+              "stream_bootstrap_ci95": [
+                0.0625,
+                0.09375
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": -0.015625,
+              "stream_bootstrap_ci95": [
+                -0.03125,
+                0.0
+              ]
+            }
+          },
+          "sparse_no_repair": {
+            "final_old_recall_at_1": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.05540335936871088,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.03125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "targeted_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.05531760930921337,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.109375,
+              "stream_bootstrap_ci95": [
+                0.09375,
+                0.125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "weight_only_replay": {
+            "final_old_recall_at_1": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.055460296835008194,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.0625,
+                0.0625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            }
+          }
+        },
+        "overlap": 0.0,
+        "stream_count": 2
+      },
+      {
+        "erasure": 0.25,
+        "fanout": 4,
+        "frozen_prediction": {
+          "cue_ambiguity_probability": 0.0,
+          "direct_target_access_probability": 0.08982476268514739,
+          "erased_count": 4,
+          "erasure": 0.25,
+          "fanout": 4,
+          "feature_dim": 91,
+          "load": 64,
+          "overlap": 0.5,
+          "overlap_count": 8,
+          "predicted_recall_at_1": 0.05429906010442478
+        },
+        "load": 64,
+        "methods": {
+          "gradient_rewiring": {
+            "final_old_recall_at_1": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean_query_latency_ms": 0.055540687526445254,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.390625,
+              "stream_bootstrap_ci95": [
+                0.375,
+                0.40625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.09375
+              ]
+            }
+          },
+          "key_value_nn": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.0497194530453271,
+            "memory_bytes": 2176,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "modern_hopfield": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.06331621875688143,
+            "memory_bytes": 2176,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "random_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.09375
+              ]
+            },
+            "mean_query_latency_ms": 0.05699900017930304,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.140625,
+              "stream_bootstrap_ci95": [
+                0.09375,
+                0.1875
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sparse_no_repair": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.09375
+              ]
+            },
+            "mean_query_latency_ms": 0.05834257808601251,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.109375,
+              "stream_bootstrap_ci95": [
+                0.09375,
+                0.125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "targeted_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.09375
+              ]
+            },
+            "mean_query_latency_ms": 0.05617995304874057,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.21875,
+              "stream_bootstrap_ci95": [
+                0.1875,
+                0.25
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "weight_only_replay": {
+            "final_old_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.05475753121686466,
+            "memory_bytes": 2184,
+            "new_recall_at_1": {
+              "mean": 0.109375,
+              "stream_bootstrap_ci95": [
+                0.0625,
+                0.15625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                -0.03125,
+                0.0625
+              ]
+            }
+          }
+        },
+        "overlap": 0.5,
+        "stream_count": 2
+      },
+      {
+        "erasure": 0.25,
+        "fanout": 8,
+        "frozen_prediction": {
+          "cue_ambiguity_probability": 0.0,
+          "direct_target_access_probability": 0.17219717218911657,
+          "erased_count": 4,
+          "erasure": 0.25,
+          "fanout": 8,
+          "feature_dim": 46,
+          "load": 64,
+          "overlap": 0.5,
+          "overlap_count": 8,
+          "predicted_recall_at_1": 0.03870971670638156
+        },
+        "load": 64,
+        "methods": {
+          "gradient_rewiring": {
+            "final_old_recall_at_1": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.057810781214584495,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.203125,
+              "stream_bootstrap_ci95": [
+                0.1875,
+                0.21875
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.09375
+              ]
+            }
+          },
+          "key_value_nn": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.05125973444819465,
+            "memory_bytes": 2176,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "modern_hopfield": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.06631226574427274,
+            "memory_bytes": 2176,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "random_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.125
+              ]
+            },
+            "mean_query_latency_ms": 0.05776053100703393,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sparse_no_repair": {
+            "final_old_recall_at_1": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.125
+              ]
+            },
+            "mean_query_latency_ms": 0.05831242182807728,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "targeted_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.09375
+              ]
+            },
+            "mean_query_latency_ms": 0.056579531218403645,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.09375
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "weight_only_replay": {
+            "final_old_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0625
+              ]
+            },
+            "mean_query_latency_ms": 0.056141531388220756,
+            "memory_bytes": 2208,
+            "new_recall_at_1": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.0625,
+                0.0625
+              ]
+            }
+          }
+        },
+        "overlap": 0.5,
+        "stream_count": 2
+      },
+      {
+        "erasure": 0.25,
+        "fanout": 4,
+        "frozen_prediction": {
+          "cue_ambiguity_probability": 0.0,
+          "direct_target_access_probability": 0.08982476268514739,
+          "erased_count": 4,
+          "erasure": 0.25,
+          "fanout": 4,
+          "feature_dim": 182,
+          "load": 128,
+          "overlap": 0.0,
+          "overlap_count": 0,
+          "predicted_recall_at_1": 0.054836144187582
+        },
+        "load": 128,
+        "methods": {
+          "gradient_rewiring": {
+            "final_old_recall_at_1": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean_query_latency_ms": 0.052457296987995505,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.3125,
+              "stream_bootstrap_ci95": [
+                0.296875,
+                0.328125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0546875,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.078125
+              ]
+            }
+          },
+          "key_value_nn": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.047018726419878476,
+            "memory_bytes": 4352,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "modern_hopfield": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.06064792187032708,
+            "memory_bytes": 4352,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "random_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.046875
+              ]
+            },
+            "mean_query_latency_ms": 0.05188171877534842,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.1171875,
+              "stream_bootstrap_ci95": [
+                0.109375,
+                0.125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.015625
+              ]
+            }
+          },
+          "sparse_no_repair": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.0625
+              ]
+            },
+            "mean_query_latency_ms": 0.051678242243724526,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.0703125,
+              "stream_bootstrap_ci95": [
+                0.0625,
+                0.078125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "targeted_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.0078125,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.015625
+              ]
+            },
+            "mean_query_latency_ms": 0.05262359380253656,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.1640625,
+              "stream_bootstrap_ci95": [
+                0.140625,
+                0.1875
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0390625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.046875
+              ]
+            }
+          },
+          "weight_only_replay": {
+            "final_old_recall_at_1": {
+              "mean": 0.0078125,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.015625
+              ]
+            },
+            "mean_query_latency_ms": 0.05165780470406389,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.0546875,
+              "stream_bootstrap_ci95": [
+                0.046875,
+                0.0625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.046875
+              ]
+            }
+          }
+        },
+        "overlap": 0.0,
+        "stream_count": 2
+      },
+      {
+        "erasure": 0.25,
+        "fanout": 8,
+        "frozen_prediction": {
+          "cue_ambiguity_probability": 0.0,
+          "direct_target_access_probability": 0.17219717218911657,
+          "erased_count": 4,
+          "erasure": 0.25,
+          "fanout": 8,
+          "feature_dim": 91,
+          "load": 128,
+          "overlap": 0.0,
+          "overlap_count": 0,
+          "predicted_recall_at_1": 0.037782771273305885
+        },
+        "load": 128,
+        "methods": {
+          "gradient_rewiring": {
+            "final_old_recall_at_1": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean_query_latency_ms": 0.08780396099439258,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.15625,
+              "stream_bootstrap_ci95": [
+                0.15625,
+                0.15625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0390625,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.0625
+              ]
+            }
+          },
+          "key_value_nn": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.072407124960705,
+            "memory_bytes": 4352,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "modern_hopfield": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.09071742974242625,
+            "memory_bytes": 4352,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "random_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.0390625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.046875
+              ]
+            },
+            "mean_query_latency_ms": 0.0820844217486183,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.125,
+              "stream_bootstrap_ci95": [
+                0.109375,
+                0.140625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "sparse_no_repair": {
+            "final_old_recall_at_1": {
+              "mean": 0.0390625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.046875
+              ]
+            },
+            "mean_query_latency_ms": 0.08090321091458463,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.0390625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.046875
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "targeted_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.0625
+              ]
+            },
+            "mean_query_latency_ms": 0.08201168749621957,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.109375,
+              "stream_bootstrap_ci95": [
+                0.078125,
+                0.140625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": -0.0078125,
+              "stream_bootstrap_ci95": [
+                -0.03125,
+                0.015625
+              ]
+            }
+          },
+          "weight_only_replay": {
+            "final_old_recall_at_1": {
+              "mean": 0.0234375,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.08138996872730786,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.0390625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.046875
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                -0.015625,
+                0.015625
+              ]
+            }
+          }
+        },
+        "overlap": 0.0,
+        "stream_count": 2
+      },
+      {
+        "erasure": 0.25,
+        "fanout": 4,
+        "frozen_prediction": {
+          "cue_ambiguity_probability": 0.0,
+          "direct_target_access_probability": 0.08982476268514739,
+          "erased_count": 4,
+          "erasure": 0.25,
+          "fanout": 4,
+          "feature_dim": 182,
+          "load": 128,
+          "overlap": 0.5,
+          "overlap_count": 8,
+          "predicted_recall_at_1": 0.053759440552491475
+        },
+        "load": 128,
+        "methods": {
+          "gradient_rewiring": {
+            "final_old_recall_at_1": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean_query_latency_ms": 0.06877744533539953,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.328125,
+              "stream_bootstrap_ci95": [
+                0.328125,
+                0.328125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.0625
+              ]
+            }
+          },
+          "key_value_nn": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.06488633596291038,
+            "memory_bytes": 4352,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "modern_hopfield": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.0809013437219619,
+            "memory_bytes": 4352,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "random_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.0625
+              ]
+            },
+            "mean_query_latency_ms": 0.06767243746708118,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.1015625,
+              "stream_bootstrap_ci95": [
+                0.078125,
+                0.125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": -0.0078125,
+              "stream_bootstrap_ci95": [
+                -0.015625,
+                0.0
+              ]
+            }
+          },
+          "sparse_no_repair": {
+            "final_old_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.0625
+              ]
+            },
+            "mean_query_latency_ms": 0.0682694608684642,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.0703125,
+              "stream_bootstrap_ci95": [
+                0.0625,
+                0.078125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "targeted_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.046875
+              ]
+            },
+            "mean_query_latency_ms": 0.0685223437244531,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.1796875,
+              "stream_bootstrap_ci95": [
+                0.15625,
+                0.203125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0078125,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.015625
+              ]
+            }
+          },
+          "weight_only_replay": {
+            "final_old_recall_at_1": {
+              "mean": 0.0234375,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.06780663279926102,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.046875,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.078125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0234375,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.03125
+              ]
+            }
+          }
+        },
+        "overlap": 0.5,
+        "stream_count": 2
+      },
+      {
+        "erasure": 0.25,
+        "fanout": 8,
+        "frozen_prediction": {
+          "cue_ambiguity_probability": 0.0,
+          "direct_target_access_probability": 0.17219717218911657,
+          "erased_count": 4,
+          "erasure": 0.25,
+          "fanout": 8,
+          "feature_dim": 91,
+          "load": 128,
+          "overlap": 0.5,
+          "overlap_count": 8,
+          "predicted_recall_at_1": 0.03701856944057063
+        },
+        "load": 128,
+        "methods": {
+          "gradient_rewiring": {
+            "final_old_recall_at_1": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean_query_latency_ms": 0.055204093882821326,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.15625,
+              "stream_bootstrap_ci95": [
+                0.125,
+                0.1875
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.03125
+              ]
+            }
+          },
+          "key_value_nn": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.04789539839578083,
+            "memory_bytes": 4352,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "modern_hopfield": {
+            "final_old_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mean_query_latency_ms": 0.06135481253011221,
+            "memory_bytes": 4352,
+            "new_recall_at_1": {
+              "mean": 1.0,
+              "stream_bootstrap_ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "random_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.015625,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.03125
+              ]
+            },
+            "mean_query_latency_ms": 0.05313907814752383,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.0859375,
+              "stream_bootstrap_ci95": [
+                0.046875,
+                0.125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": -0.015625,
+              "stream_bootstrap_ci95": [
+                -0.03125,
+                0.0
+              ]
+            }
+          },
+          "sparse_no_repair": {
+            "final_old_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.015625,
+                0.046875
+              ]
+            },
+            "mean_query_latency_ms": 0.05268754692622224,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.03125,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.03125
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "targeted_swaps": {
+            "final_old_recall_at_1": {
+              "mean": 0.0234375,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.046875
+              ]
+            },
+            "mean_query_latency_ms": 0.0527352343056009,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.109375,
+              "stream_bootstrap_ci95": [
+                0.0625,
+                0.15625
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": -0.015625,
+              "stream_bootstrap_ci95": [
+                -0.015625,
+                -0.015625
+              ]
+            }
+          },
+          "weight_only_replay": {
+            "final_old_recall_at_1": {
+              "mean": 0.0078125,
+              "stream_bootstrap_ci95": [
+                0.0,
+                0.015625
+              ]
+            },
+            "mean_query_latency_ms": 0.05205645318540064,
+            "memory_bytes": 4368,
+            "new_recall_at_1": {
+              "mean": 0.0625,
+              "stream_bootstrap_ci95": [
+                0.03125,
+                0.09375
+              ]
+            },
+            "old_pool_forgetting": {
+              "mean": 0.0,
+              "stream_bootstrap_ci95": [
+                -0.015625,
+                0.015625
+              ]
+            }
+          }
+        },
+        "overlap": 0.5,
+        "stream_count": 2
+      }
+    ],
+    "frozen_prediction_errors": [
+      {
+        "absolute_error": 0.007111258600021347,
+        "erasure": 0.25,
+        "fanout": 4,
+        "held_out_load": false,
+        "load": 64,
+        "observed_static_sparse": 0.0625,
+        "overlap": 0.0,
+        "predicted": 0.05538874139997865
+      },
+      {
+        "absolute_error": 0.023919125554340462,
+        "erasure": 0.25,
+        "fanout": 8,
+        "held_out_load": false,
+        "load": 64,
+        "observed_static_sparse": 0.015625,
+        "overlap": 0.0,
+        "predicted": 0.03954412555434046
+      },
+      {
+        "absolute_error": 0.0074240601044247775,
+        "erasure": 0.25,
+        "fanout": 4,
+        "held_out_load": false,
+        "load": 64,
+        "observed_static_sparse": 0.046875,
+        "overlap": 0.5,
+        "predicted": 0.05429906010442478
+      },
+      {
+        "absolute_error": 0.023790283293618437,
+        "erasure": 0.25,
+        "fanout": 8,
+        "held_out_load": false,
+        "load": 64,
+        "observed_static_sparse": 0.0625,
+        "overlap": 0.5,
+        "predicted": 0.03870971670638156
+      },
+      {
+        "absolute_error": 0.007961144187582002,
+        "erasure": 0.25,
+        "fanout": 4,
+        "held_out_load": true,
+        "load": 128,
+        "observed_static_sparse": 0.046875,
+        "overlap": 0.0,
+        "predicted": 0.054836144187582
+      },
+      {
+        "absolute_error": 0.0012797287266941154,
+        "erasure": 0.25,
+        "fanout": 8,
+        "held_out_load": true,
+        "load": 128,
+        "observed_static_sparse": 0.0390625,
+        "overlap": 0.0,
+        "predicted": 0.037782771273305885
+      },
+      {
+        "absolute_error": 0.006884440552491475,
+        "erasure": 0.25,
+        "fanout": 4,
+        "held_out_load": true,
+        "load": 128,
+        "observed_static_sparse": 0.046875,
+        "overlap": 0.5,
+        "predicted": 0.053759440552491475
+      },
+      {
+        "absolute_error": 0.00576856944057063,
+        "erasure": 0.25,
+        "fanout": 8,
+        "held_out_load": true,
+        "load": 128,
+        "observed_static_sparse": 0.03125,
+        "overlap": 0.5,
+        "predicted": 0.03701856944057063
+      }
+    ],
+    "largest_load_at_80_percent": {
+      "gradient_rewiring": {
+        "o=0.00|e=0.25|f=4": null,
+        "o=0.00|e=0.25|f=8": null,
+        "o=0.50|e=0.25|f=4": null,
+        "o=0.50|e=0.25|f=8": null
+      },
+      "key_value_nn": {
+        "o=0.00|e=0.25|f=4": 128,
+        "o=0.00|e=0.25|f=8": 128,
+        "o=0.50|e=0.25|f=4": 128,
+        "o=0.50|e=0.25|f=8": 128
+      },
+      "modern_hopfield": {
+        "o=0.00|e=0.25|f=4": 128,
+        "o=0.00|e=0.25|f=8": 128,
+        "o=0.50|e=0.25|f=4": 128,
+        "o=0.50|e=0.25|f=8": 128
+      },
+      "random_swaps": {
+        "o=0.00|e=0.25|f=4": null,
+        "o=0.00|e=0.25|f=8": null,
+        "o=0.50|e=0.25|f=4": null,
+        "o=0.50|e=0.25|f=8": null
+      },
+      "sparse_no_repair": {
+        "o=0.00|e=0.25|f=4": null,
+        "o=0.00|e=0.25|f=8": null,
+        "o=0.50|e=0.25|f=4": null,
+        "o=0.50|e=0.25|f=8": null
+      },
+      "targeted_swaps": {
+        "o=0.00|e=0.25|f=4": null,
+        "o=0.00|e=0.25|f=8": null,
+        "o=0.50|e=0.25|f=4": null,
+        "o=0.50|e=0.25|f=8": null
+      },
+      "weight_only_replay": {
+        "o=0.00|e=0.25|f=4": null,
+        "o=0.00|e=0.25|f=8": null,
+        "o=0.50|e=0.25|f=4": null,
+        "o=0.50|e=0.25|f=8": null
+      }
+    }
+  },
+  "run_id": "20261223T114501_928095Z"
+}
